@@ -21,14 +21,14 @@ The sensor is made for 3.5 V or more. The XIAO gives 3.3 V. If the sensor works 
 1. Connect the red wire to the 3V3 pin, the black wire to GND and the yellow wire to D1. Add a 10 kOhm resistor between D1 and 3V3. This is safe, because the signal cannot go above the supply of the sensor.
 2. Count the pulses while 1 l of water flows through at full speed, from the funnel with the valve fully open. The result should be about 360.
 3. Repeat with a slow trickle and with water from the fridge, because beer is cold.
-4. Repeat all three runs with a 1N4007 diode in the red wire, with its stripe towards the sensor. The diode takes away about 0.7 V, so the sensor gets about 2.6 V. This run shows if the sensor has a reserve for a nearly empty battery, when the 3.3 V falls.
-5. The test is passed if every run gives between 325 and 395 pulses per litre. That is 360 plus or minus 10%, the accuracy from the shop page.
+4. Repeat all three runs with a 1N4007 diode in the red wire, with its stripe towards the sensor. Move the resistor too: it now goes between D1 and the red wire on the sensor side of the diode, so the signal never goes above the supply of the sensor. The diode takes away about 0.7 V, so the sensor gets about 2.6 V. This run shows if the sensor has a reserve for a nearly empty battery, when the 3.3 V falls.
+5. The test is passed if every run gives between 324 and 396 pulses per litre. That is 360 plus or minus 10%, the accuracy from the shop page.
 
 If the test is passed, build the simple version below, without the diode. If one run fails, build the 5 V version.
 
 ## Mechanical part
 
-1. Cut the hose as close above the valve as the connectors allow, and not more than 10 cm. When the funnel is filled, the beer that fills this piece flows through the sensor. A piece of 10 cm holds 28 ml, which is 10 pulses. The firmware ignores a series shorter than 18 pulses, so 10 cm leaves a reserve for bubbles. A piece longer than 17 cm would start the timer during filling.
+1. Cut the hose as close above the valve as the connectors allow. A piece of about 4 cm is enough for the two hose ends. When the funnel is filled, the beer that fills the space between the sensor and the valve flows through the sensor. Each centimetre of hose holds 2.8 ml, which is one pulse. The lower half of the sensor, the connector and the valve hold some more, and we do not know how much. The firmware starts the timer only on a series of at least 18 pulses. After the build, fill the funnel a few times and read the pulse count. If it comes close to 18, raise the start limit in the firmware to at least one and a half times the highest count.
 2. Wrap PTFE tape on both threads of the flow sensor. The threads are straight, so a flat 3/4 inch rubber washer inside each connector seals better, if you have one.
 3. Screw one brass connector on each end of the sensor by hand. The sensor is plastic, so do not use a wrench.
 4. Push the hose ends on the connectors and tighten the worm clamps.
@@ -82,14 +82,14 @@ Pin D1 is free of the boot function. Pins D0, D8 and D9 are used during boot and
 
 ## Layout in the box
 
-The inside of the box is 90 x 40.4 mm and 17.65 mm high. The layout below is our estimate from the Kradex drawing. Try it with the real parts before gluing anything.
+The inside of the box is 90 x 40.4 mm and 17.65 mm high. The layout below is our estimate from the Kradex drawing. It is tight, mostly in the 5 V version, and it leaves little room for the wires and the antenna cable. Try it with the real parts and wires before gluing anything. If it does not fit, use the spare box Kradex Z76 from the parts list. Its inside is about 105 x 55 mm and 22.65 mm high, so the same layout fits with room on every side.
 
 1. Cut off the four posts on the floor of the box. The battery is 34 mm wide and does not fit between them. File the stumps flat and cover them with tape, because the battery is a soft pouch and a sharp edge can pierce it.
-2. Put the battery flat on the floor in the middle. It takes 50 mm of the length.
-3. Put the XIAO at one end, between the two corner posts. They are 22.8 mm apart and the XIAO is 17.8 mm wide. Cut a hole in the end wall for the USB-C plug.
-4. The other end has about 19 mm left for the step-up converter and the level converter.
+2. Put the battery flat on the floor in the middle and fix it with double-sided tape, so it cannot move. Its data sheet allows up to 52.5 x 35 x 9.5 mm, so plan with these numbers.
+3. Put the XIAO at one end, between the two corner posts. They are 22.8 mm apart and the XIAO is 17.8 mm wide. It takes 21 mm of the length. Cut a hole in the end wall for the USB-C plug.
+4. The other end has about 16 mm left for the step-up converter and the level converter.
 5. Remove the pin header from the display and solder the wires straight to its board.
-6. Cut a window for the display in the lid and cover it with clear foil. Glue the display to the lid behind the window, above the battery. The battery is 9 mm high and the display about 4 mm, so about 4 mm is left between them. Cover the solder points on the back of the display with tape, so they cannot press into the battery.
+6. Cut a window for the display in the lid and cover it with clear foil. Glue the display to the lid behind the window, above the battery. The battery is up to 9.5 mm high and the display about 4 mm, so about 4 mm is left between them. Cover the solder points on the back of the display with tape, so they cannot press into the battery.
 7. Cut a slot for the slide switch in the lid, above the free end of the box, and glue the switch behind it with epoxy, so the whole body sits in glue.
 8. The XIAO comes with an antenna on a short cable. Plug it in and stick it to the inside of the lid above the XIAO, away from the battery. The foil of the battery weakens the signal.
 
@@ -102,11 +102,13 @@ The XIAO cannot measure its battery by itself. Two 10 kOhm resistors from the pa
 | First 10 kOhm resistor | between the BAT+ pad of the XIAO and XIAO D2 |
 | Second 10 kOhm resistor | between XIAO D2 and ground |
 
-Pin D2 then sees half of the battery voltage, at most 2.1 V. The two resistors take 0.2 mA, and only when the switch is on. With this the display can show the battery level. In the simple version the device can also warn before the battery gets too low for the sensor.
+Pin D2 then sees half of the battery voltage, at most 2.1 V. The two resistors take 0.2 mA, and only when the switch is on. With this the display can show the battery level. In the simple version the device can also warn before the battery gets too low for the sensor. The level does not show the exact end of charging, because the voltage is already at its top during the last phase.
+
+One case gives a wrong reading. With the switch off and a USB cable plugged in, the pads carry the voltage of the charger and not of the battery, so the display shows a full battery.
 
 ## Things to watch
 
 - The battery pads on the back of the XIAO are small. Use thin wire and fix it with a drop of glue, so a pull on the wire does not tear the pad off.
 - The battery charges through the USB-C port of the XIAO. It charges only when the switch is on, because the switch disconnects the battery.
-- The red charge light of the XIAO is hidden inside the black box. Without the optional battery level there is no sign that charging has ended. A full charge of the empty battery takes about 5 hours. This is our estimate: 1600 mAh at 380 mA, plus the slow last phase.
+- The red charge light of the XIAO is hidden inside the black box. By the schematic it is on while the battery charges and goes off at the end. A 2 mm hole in the lid above the light, closed with a drop of clear glue, makes it visible. A full charge of the empty battery takes about 5 hours. This is our estimate: 1600 mAh at 380 mA, plus the slow last phase.
 - The box is not sealed after cutting the window and the slot. Mount it above the sensor, where beer does not reach it.

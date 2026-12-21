@@ -19,10 +19,14 @@ Each product page showed the status "Dostępny, wysyłka w środę" (available, 
 | 9 | Heat shrink tubes, 100 pieces | insulation of solder joints | 9.95 | https://botland.com.pl/rurki-termokurczliwe/5375-zestaw-rurek-termokurczliwych-100szt-rozne-kolory-5901969414615.html |
 | 10 | Resistors 10 kOhm, pack of 30 | pull-up for the sensor signal and the optional battery level, up to three pieces are used | 2.60 | https://botland.com.pl/rezystory-przewlekane/20150-rezystor-justpi-tht-cf-weglowy-14w-10k-30szt-5904422329280.html |
 | 11 | Diodes 1N4007, pack of 10 | lowers the sensor supply in the 3.3 V test, one piece is used | 1.00 | https://botland.com.pl/diody-prostownicze/1803-dioda-prostownicza-1n4007-1a-1000v-10szt-5903351244435.html |
+| 12 | Enclosure Kradex Z76, 109 x 59.5 x 28 mm, black ABS | spare box, used if the parts do not fit in the Z75 | 9.90 | https://botland.com.pl/obudowy/6188-obudowa-plastikowa-kradex-z76-109x59x28mm-czarna-5905275013753.html |
 
-Botland total: 173.75 PLN.
+Botland total: 183.65 PLN.
 
-Parts 4 and 5 cost 36.80 PLN together. We order them anyway, because a second order costs delivery and a few days. If the sensor passes the 3.3 V test from [wiring.md](wiring.md), they stay in the drawer.
+Three parts are a reserve, 46.70 PLN together. We order them anyway, because a second order costs delivery and a few days.
+
+- Parts 4 and 5 (36.80 PLN) stay in the drawer if the sensor passes the 3.3 V test from [wiring.md](wiring.md).
+- Part 12 (9.90 PLN) stays in the drawer if everything fits in the small box.
 
 Parts 10 and 11 are not needed if a 10 kOhm resistor and any small diode are already at hand.
 
@@ -39,7 +43,7 @@ Hookup wire, solder and a USB-C cable are not on the list. We assume they are at
 
 Castorama total for items 1 to 3: 21.39 PLN. The cable ties are not in the total, because the pack price was not confirmed.
 
-Whole project: 195.14 PLN without delivery.
+Whole project: 205.04 PLN without delivery. Without the three reserve parts it is 158.34 PLN.
 
 ## Facts from the sources
 
@@ -62,11 +66,13 @@ Seeed XIAO ESP32-C3 (https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/ 
 - with a USB cable plugged in, the board runs from USB and the charger feeds only what is connected to the BAT pads
 - the boot pins are GPIO2, GPIO8 and GPIO9, which are D0, D8 and D9. Pin D1 is GPIO3. Pins D4 and D5 are the I2C pins.
 
-Li-Pol battery Akyga 1600 mAh (Botland page and the Akyga data sheet): protection circuit built in, standard charging current 0.8 A, maximum 1.6 A. The 380 mA of the XIAO charger is well below both.
+Li-Pol battery Akyga 1600 mAh (Botland page and the Akyga data sheet): protection circuit built in, standard charging current 0.8 A, maximum 1.6 A. The 380 mA of the XIAO charger is well below both. The data sheet allows a size of up to 52.5 x 35 x 9.5 mm, a bit more than the 50 x 34 x 9 mm from the shop page.
 
 Slide switch ESP1010 (Botland page): one pole, two positions, 12 V / 0.5 A. That is above the 380 mA charging current, which is the largest current in the battery wire.
 
 Enclosure Kradex Z75 (Kradex drawing, https://botland.cz/attachment/3672-z75pdf): the inside is 90 x 40.4 mm and 17.65 mm high. There are four posts in the corners and four more posts on the floor.
+
+Enclosure Kradex Z76 (Kradex drawing, https://botland.com.pl/attachment/3673-z76pdf): the inside is about 105 x 55 mm and 22.65 mm high.
 
 OLED display (Botland page): works from 3.3 V to 5 V and has a pin header.
 
