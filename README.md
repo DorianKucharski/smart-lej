@@ -2,7 +2,7 @@
 
 A beer bong is a funnel with a hose and a valve at the end. This project adds electronics that measure the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players.
 
-Status on 2026-12-21: design only. No parts were bought yet, and nothing was built or tested.
+Status on 2026-12-21: design only. No parts were bought yet, and nothing was built or tested. The design was reviewed once by two other AI models. The confirmed points are already in the documents, and the list is in [docs/decisions.md](docs/decisions.md).
 
 ## How it works
 
@@ -24,17 +24,18 @@ The electronics are in one small box strapped to the hose above the sensor:
 - Seeed XIAO ESP32-C3, a thumb-sized controller with Bluetooth and a battery charger
 - 0.96 inch OLED display
 - flat Li-Pol battery, 1600 mAh
-- 5 V step-up converter for the flow sensor
-- logic level converter between the sensor (5 V) and the controller (3.3 V)
-- power switch
+- small slide switch for power
+- 5 V step-up converter and logic level converter for the flow sensor
+
+The last two parts are needed only if the sensor does not work at 3.3 V. A short test decides it before soldering. The test is in [docs/wiring.md](docs/wiring.md).
 
 ## Measurement
 
 There is no button. The device works like this:
 
-1. The first pulse from the sensor starts the timer.
-2. The measurement ends after 3 seconds without pulses.
-3. The time is counted from the first pulse to the last one, so the 3 seconds of waiting are not in the result.
+1. A steady flow of at least 50 ml starts the timer. A stray pulse or the filling of the hose does not.
+2. The measurement ends after 3 seconds without flow.
+3. The time is counted from the first pulse of the flow to the last one, so the 3 seconds of waiting are not in the result.
 4. The result stays on the display. The next flow starts a new measurement.
 
 The sensor gives 360 pulses per litre, so the device also knows the volume. A measurement below 100 ml is dropped as dripping.
@@ -42,6 +43,6 @@ The sensor gives 360 pulses per litre, so the device also knows the volume. A me
 ## Documents
 
 - [docs/parts.md](docs/parts.md) - parts list with links, prices and availability
-- [docs/wiring.md](docs/wiring.md) - how to connect the parts
+- [docs/wiring.md](docs/wiring.md) - tests before soldering, connections and the layout in the box
 - [docs/firmware-and-app.md](docs/firmware-and-app.md) - planned firmware logic, Bluetooth interface and Android app
-- [docs/decisions.md](docs/decisions.md) - decisions, rejected variants and open risks
+- [docs/decisions.md](docs/decisions.md) - decisions, review results, rejected variants and open risks

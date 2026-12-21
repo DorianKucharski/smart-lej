@@ -11,14 +11,20 @@ Each product page showed the status "Dostępny, wysyłka w środę" (available, 
 | 1 | Flow sensor FS300A, 3/4 inch thread, 1-60 l/min | detects the flow and counts the volume | 42.90 | https://botland.com.pl/czujniki-przeplywu/8895-czujnik-przeplywu-cieczy-fs300a-60lmin-gwint-34--5904422366186.html |
 | 2 | Seeed XIAO ESP32-C3 | controller with Bluetooth 5.0 and a battery charger | 27.90 | https://botland.com.pl/xiao/21859-seeed-xiao-esp32-c3-wifibluetooth-seeedstudio-113991054.html |
 | 3 | OLED display 0.96 inch, I2C, SSD1306, 28 x 27 mm | shows the time | 14.90 | https://botland.com.pl/wyswietlacze-i-ekrany/8866-wyswietlacz-oled-niebieski-graficzny-096-128x64px-i2c-niebieski-5904422337421.html |
-| 4 | Step-up converter Pololu U1V10F5, 5 V | makes 5 V for the sensor from the battery | 23.90 | https://botland.com.pl/przetwornice-step-up/1891-u1v10f5-przetwornica-step-up-5v-12a-pololu-2564-5904422308209.html |
-| 5 | Logic level converter Pololu 2595 | lowers the 5 V sensor signal to 3.3 V | 12.90 | https://botland.com.pl/konwertery-napiec/2523-konwerter-poziomow-logicznych-dwukierunkowy-4-kanalowy-pololu-2595-5903351248709.html |
+| 4 | Step-up converter Pololu U1V10F5, 5 V | makes 5 V for the sensor, spare if the sensor works at 3.3 V | 23.90 | https://botland.com.pl/przetwornice-step-up/1891-u1v10f5-przetwornica-step-up-5v-12a-pololu-2564-5904422308209.html |
+| 5 | Logic level converter Pololu 2595 | lowers the 5 V sensor signal to 3.3 V, spare if the sensor works at 3.3 V | 12.90 | https://botland.com.pl/konwertery-napiec/2523-konwerter-poziomow-logicznych-dwukierunkowy-4-kanalowy-pololu-2595-5903351248709.html |
 | 6 | Li-Pol battery Akyga 1600 mAh, 3.7 V, 50 x 34 x 9 mm | power | 23.90 | https://botland.com.pl/akumulatory-li-pol-1s-37v/14407-akumulator-li-pol-akyga-37v-1s-1600mah-przewody-150-mm-50x34x9mm-5904422322113.html |
-| 7 | Toggle switch 250 V / 3 A, pack of 5 | power switch | 11.90 | https://botland.com.pl/przelaczniki-dzwigienkowe/2478-przelacznik-dzwigniowy-on-on-250v-3a-5szt-5904422356361.html |
+| 7 | Slide switch ESP1010, 12 V / 0.5 A, 10 x 2.5 x 6.5 mm | power switch | 4.90 | https://botland.com.pl/przelaczniki-suwakowe-i-przesuwne/255-przelacznik-suwakowy-esp1010-prosty-5904422372774.html |
 | 8 | Enclosure Kradex Z75, 95 x 45 x 23 mm, black ABS, IP54 | box for the electronics | 8.90 | https://botland.com.pl/obudowy/5323-obudowa-plastikowa-kradex-z75-95x45x23mm-czarna-5905275013739.html |
 | 9 | Heat shrink tubes, 100 pieces | insulation of solder joints | 9.95 | https://botland.com.pl/rurki-termokurczliwe/5375-zestaw-rurek-termokurczliwych-100szt-rozne-kolory-5901969414615.html |
+| 10 | Resistors 10 kOhm, pack of 30 | pull-up for the sensor signal and the optional battery level, up to three pieces are used | 2.60 | https://botland.com.pl/rezystory-przewlekane/20150-rezystor-justpi-tht-cf-weglowy-14w-10k-30szt-5904422329280.html |
+| 11 | Diodes 1N4007, pack of 10 | lowers the sensor supply in the 3.3 V test, one piece is used | 1.00 | https://botland.com.pl/diody-prostownicze/1803-dioda-prostownicza-1n4007-1a-1000v-10szt-5903351244435.html |
 
-Botland total: 177.15 PLN.
+Botland total: 173.75 PLN.
+
+Parts 4 and 5 cost 36.80 PLN together. We order them anyway, because a second order costs delivery and a few days. If the sensor passes the 3.3 V test from [wiring.md](wiring.md), they stay in the drawer.
+
+Parts 10 and 11 are not needed if a 10 kOhm resistor and any small diode are already at hand.
 
 Hookup wire, solder and a USB-C cable are not on the list. We assume they are at hand.
 
@@ -33,24 +39,40 @@ Hookup wire, solder and a USB-C cable are not on the list. We assume they are at
 
 Castorama total for items 1 to 3: 21.39 PLN. The cable ties are not in the total, because the pack price was not confirmed.
 
-Whole project: 198.54 PLN without delivery.
+Whole project: 195.14 PLN without delivery.
 
-## Facts from the shop pages
+## Facts from the sources
 
-Flow sensor FS300A (Botland):
+Flow sensor FS300A:
 
-- supply voltage 3.5 V to 24 V, 15 mA at 5 V
-- range 1 to 60 l/min
-- pulse frequency f = 6 x Q, where Q is the flow in l/min, so 360 pulses per litre
-- accuracy good for hobby use, not better than 10%
-- plastic body, 65 x 40 x 40 mm
-- three wires: red is supply, black is ground, yellow is the pulse output
+- Botland page: supply voltage 3.5 V to 24 V, 15 mA at 5 V, range 1 to 60 l/min, working pressure below 1.2 MPa
+- Botland page: pulse frequency f = 6 x Q, where Q is the flow in l/min, so 360 pulses per litre
+- Botland page: accuracy good for hobby use, not better than 10%
+- Manufacturer drawing (Foshan Shunde Zhongjiang, https://www.fszjjn.com/lang/tl/productsdetail/19.html): male G3/4 threads on both ends, thread diameter 26.1 mm, length 66 mm, width 38 mm
+- Manufacturer drawing: 150 mm cable with a three-pin plug. Red is supply, black is ground, yellow is the pulse output.
+- Seeed sells a sensor of the same kind and gives a minimum of 4.5 V for it (https://wiki.seeedstudio.com/G3-4_Water_Flow_sensor/). So 3.5 V is the best case, and 3.3 V is below every published value.
 
-Seeed XIAO ESP32-C3 (Botland): 21 x 17.5 mm, Bluetooth 5.0, built-in Li-Pol charger, 44 uA in deep sleep. The set has the module and an antenna. Pin headers are not needed, because the wires are soldered directly to the module.
+Seeed XIAO ESP32-C3 (https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/ and the schematic v1.3 linked there):
 
-Enclosure Kradex Z75 (Botland): the page gives only the outer size. The inner size was not checked against the technical drawing.
+- 21 x 17.8 mm, Bluetooth 5.0, 44 uA in deep sleep
+- the antenna is a separate part on a short cable and comes with the board
+- built-in Li-Pol charger with a charging current of 380 mA
+- no battery level measurement on the board. Seeed shows a way with two resistors on an analog pin.
+- the 5V pin is connected to the USB port only. A diode blocks the battery from it, so the pin has no voltage on battery power.
+- with a USB cable plugged in, the board runs from USB and the charger feeds only what is connected to the BAT pads
+- the boot pins are GPIO2, GPIO8 and GPIO9, which are D0, D8 and D9. Pin D1 is GPIO3. Pins D4 and D5 are the I2C pins.
+
+Li-Pol battery Akyga 1600 mAh (Botland page and the Akyga data sheet): protection circuit built in, standard charging current 0.8 A, maximum 1.6 A. The 380 mA of the XIAO charger is well below both.
+
+Slide switch ESP1010 (Botland page): one pole, two positions, 12 V / 0.5 A. That is above the 380 mA charging current, which is the largest current in the battery wire.
+
+Enclosure Kradex Z75 (Kradex drawing, https://botland.cz/attachment/3672-z75pdf): the inside is 90 x 40.4 mm and 17.65 mm high. There are four posts in the corners and four more posts on the floor.
+
+OLED display (Botland page): works from 3.3 V to 5 V and has a pin header.
 
 ## Not confirmed yet
 
-- The sensor thread. The shop page says "3/4 inch thread". We assume male threads on both ends, which is typical for this sensor, so the connectors have female threads.
 - The worm clamps fit a hose with an outer diameter up to 27 mm. Measure the hose before buying.
+- The height of the slider on the switch is not on the shop page. If it is too short to reach through the lid, the slot needs a wider recess.
+- The thickness of the display is not on the shop page. We assume about 4 mm without the pin header.
+- The size of the XIAO antenna is not on the shop page.
