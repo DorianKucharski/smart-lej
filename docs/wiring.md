@@ -65,8 +65,10 @@ The resistor pulls the signal up to 3.3 V. The pull-up inside the XIAO pin is ab
 |---|---|
 | XIAO 3V3 | VIN of the step-up converter and LV of the level converter |
 | Step-up converter VOUT (5 V) | red wire of the sensor and HV of the level converter |
-| Yellow wire of the sensor | HV1 of the level converter |
-| LV1 of the level converter | XIAO D1 |
+| Yellow wire of the sensor | H1 of the level converter |
+| L1 of the level converter | XIAO D1 |
+
+The level converter has no ground pin. It has its own 10 kOhm pull-up resistors, so the extra resistor of the simple version is left out.
 
 ## Why it is connected this way
 
@@ -82,16 +84,23 @@ Pin D1 is free of the boot function. Pins D0, D8 and D9 are used during boot and
 
 ## Layout in the box
 
-The inside of the box is 90 x 40.4 mm and 17.65 mm high. The layout below is our estimate from the Kradex drawing. It is tight, mostly in the 5 V version, and it leaves little room for the wires and the antenna cable. Try it with the real parts and wires before gluing anything. If it does not fit, use the spare box Kradex Z76 from the parts list. Its inside is about 105 x 55 mm and 22.65 mm high, so the same layout fits with room on every side.
+The drawings are in [build-guide.html](build-guide.html): the finished device, the wiring, scale plans of the base and the lid, a section and the order of the work. Open the file in a browser.
+
+The inside of the box is 90 x 40.4 mm and 17.65 mm high, and the lid is about 3 mm thick. The layout is our design from the Kradex drawing. It is tight, mostly in the 5 V version. Try it with the real parts and wires before gluing anything. If it does not fit, use the spare box Kradex Z76 from the parts list. Its inside is about 105 x 55 mm and 22.65 mm high, so the same layout fits with room on every side.
+
+The box hangs on the hose with one end down, towards the sensor. This is the sensor end. The other one is the far end.
 
 1. Cut off the four posts on the floor of the box. The battery is 34 mm wide and does not fit between them. File the stumps flat and cover them with tape, because the battery is a soft pouch and a sharp edge can pierce it.
-2. Put the battery flat on the floor in the middle and fix it with double-sided tape, so it cannot move. Its data sheet allows up to 52.5 x 35 x 9.5 mm, so plan with these numbers.
-3. Put the XIAO at one end, between the two corner posts. They are 22.8 mm apart and the XIAO is 17.8 mm wide. It takes 21 mm of the length. Cut a hole in the end wall for the USB-C plug.
-4. The other end has about 16 mm left for the step-up converter and the level converter.
+2. Put the XIAO at the sensor end, between the two screw posts. They are 22.8 mm apart and the XIAO is 17.8 mm wide. It takes 21 mm of the length. Cut an opening of about 13 x 7 mm in the end wall for the USB-C plug. The wall is 2.5 mm thick, so the whole head of the plug must pass through it.
+3. Drill a hole of about 4 mm for the sensor cable in the left side wall, 16 mm from the sensor end. Both wall openings are then at the lower end, away from beer that runs down the hose.
+4. Put the battery flat on the floor behind the XIAO, pushed against the right wall, and fix it with double-sided tape. Its data sheet allows up to 52.5 x 35 x 9.5 mm, so plan with these numbers. The room is 58.6 mm long. A channel of about 4.5 mm stays along the left wall for the battery wires.
 5. Remove the pin header from the display and solder the wires straight to its board.
-6. Cut a window for the display in the lid and cover it with clear foil. Glue the display to the lid behind the window, above the battery. The battery is up to 9.5 mm high and the display about 4 mm, so about 4 mm is left between them. Cover the solder points on the back of the display with tape, so they cannot press into the battery.
-7. Cut a slot for the slide switch in the lid, above the free end of the box, and glue the switch behind it with epoxy, so the whole body sits in glue.
-8. The XIAO comes with an antenna on a short cable. Plug it in and stick it to the inside of the lid above the XIAO, away from the battery. The foil of the battery weakens the signal.
+6. Cut a window of about 24 x 13 mm in the lid, above the far half of the battery, and cover it with clear foil. Glue the display behind it with the pads towards the far end. The battery is up to 9.5 mm high and the display about 4 mm, so about 3.6 mm is left between them. Cover the solder points on the back of the display with tape, so they cannot press into the battery.
+7. Cut a slot of about 6 x 2.5 mm for the slide switch in the lid, above the free far end of the box, and glue the switch behind it with epoxy, so the whole body sits in glue.
+8. Drill a hole of 2 mm in the lid above the charge light of the XIAO.
+9. The XIAO comes with an antenna on a short cable. Plug it in and stick it to the inside of the lid near the sensor end. In the drawings it is 40 x 20 mm, and about half of it lies above the battery. The foil of the battery weakens the signal, so test the range before gluing.
+10. Lead all wires from the lid down along the left long side, so the lid opens like a book.
+11. In the 5 V version the two converter boards lie in the pockets beside the XIAO: the step-up converter on the left, the level converter on the right. The level converter has 0.3 mm to the XIAO and 0.1 mm to the wall ribs. File the ribs off or stack the two boards with tape between them.
 
 ## Optional: battery level
 

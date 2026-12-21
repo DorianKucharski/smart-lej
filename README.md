@@ -44,5 +44,6 @@ The sensor gives 360 pulses per litre, so the device also knows the volume. A me
 
 - [docs/parts.md](docs/parts.md) - parts list with links, prices and availability
 - [docs/wiring.md](docs/wiring.md) - tests before soldering, connections and the layout in the box
+- [docs/build-guide.html](docs/build-guide.html) - drawings: the finished device, the wiring, the layout in the box and the order of the work
 - [docs/firmware-and-app.md](docs/firmware-and-app.md) - planned firmware logic, Bluetooth interface and Android app
 - [docs/decisions.md](docs/decisions.md) - decisions, review results, rejected variants and open risks
