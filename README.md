@@ -1,0 +1,47 @@
+# Electronic beer bong
+
+A beer bong is a funnel with a hose and a valve at the end. This project adds electronics that measure the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players.
+
+Status on 2026-12-21: design only. No parts were bought yet, and nothing was built or tested.
+
+## How it works
+
+The hose has an inner diameter of 19 mm. The parts sit on it in this order, from the top:
+
+1. Funnel
+2. Hose
+3. Hose connector
+4. Flow sensor, with its arrow pointing down
+5. Hose connector
+6. Short piece of hose
+7. Valve
+8. Mouthpiece
+
+The sensor sits above the valve, so it is full of beer before the start. The first pulse comes right after the valve opens.
+
+The electronics are in one small box strapped to the hose above the sensor:
+
+- Seeed XIAO ESP32-C3, a thumb-sized controller with Bluetooth and a battery charger
+- 0.96 inch OLED display
+- flat Li-Pol battery, 1600 mAh
+- 5 V step-up converter for the flow sensor
+- logic level converter between the sensor (5 V) and the controller (3.3 V)
+- power switch
+
+## Measurement
+
+There is no button. The device works like this:
+
+1. The first pulse from the sensor starts the timer.
+2. The measurement ends after 3 seconds without pulses.
+3. The time is counted from the first pulse to the last one, so the 3 seconds of waiting are not in the result.
+4. The result stays on the display. The next flow starts a new measurement.
+
+The sensor gives 360 pulses per litre, so the device also knows the volume. A measurement below 100 ml is dropped as dripping.
+
+## Documents
+
+- [docs/parts.md](docs/parts.md) - parts list with links, prices and availability
+- [docs/wiring.md](docs/wiring.md) - how to connect the parts
+- [docs/firmware-and-app.md](docs/firmware-and-app.md) - planned firmware logic, Bluetooth interface and Android app
+- [docs/decisions.md](docs/decisions.md) - decisions, rejected variants and open risks
