@@ -75,6 +75,9 @@ Prices are from the shop pages on 2026-12-21.
 | M5StickC Plus SE, 48 x 24 x 13.5 mm, with display, battery and case in one piece | 101.30 PLN at Kamami for the module alone | its battery has 120 mAh, and the sensor alone takes 15 mA |
 | Toggle switch 250 V / 3 A, pack of 5 | 11.90 PLN | 31 mm high, and the largest current in the battery wire is only 380 mA. It has a nut, so it holds better than a glued switch. It is the choice if the slide switch turns out too weak. |
 | 1 inch flow sensor ZJ-G1 | 56.90 PLN | 60 pulses per litre, so the time resolution is six times worse |
+| Sonoff Hydro ONE garden valve with flow meter (SWV-ZFE), which we already own | 0 PLN | made for a water pressure of 0.6 to 8 bar, and the bong gives below 0.1 bar. Its flow meter starts at 2 l/min and the pulses per litre are not published. The maker does not recommend it for drinking water. Its Telink chip has Bluetooth, but new firmware needs the Telink tools and a port by hand, and the device has no display. At 152 x 100 x 46 mm it is bigger than the whole planned box. |
+
+The Hydro ONE values come from the Sonoff help page (https://help.sonoff.tech/docs/SWVZFU-SWVZFE): chip TLSR8656, Zigbee 3.0 and Bluetooth Low Energy, four AA batteries, working water pressure 0.06 to 0.8 MPa, flow meter range 2 to 45 l/min.
 
 What the Expansion Board did, checked in the Seeed schematic: an ETA1038 converter makes 5 V from the battery rail, an ETA6003 chip charges the battery, and the board has a power switch, a 0.96 inch OLED, a buzzer and a button.
 
