@@ -1,6 +1,6 @@
 # Firmware and app
 
-Nothing here is written yet. This is the plan.
+The firmware is written and is in `firmware/beer_bong_timer`. It was compiled and its measurement logic passes tests on a computer, but it never ran on the real board, because no parts were bought yet. The Android app is not written.
 
 ## Measurement logic
 
@@ -34,14 +34,67 @@ At 15 l/min the sensor gives 90 pulses per second, so the time resolution is abo
 
 ## Bluetooth interface
 
-The device is a Bluetooth Low Energy peripheral with one service:
+### How the phone connects
 
-- result (notify): measurement number, time in milliseconds, volume in millilitres, and the player that was set when the run started
-- player (write): name of the player, shown on the display
+There is no button and no pairing mode. The device is a Bluetooth Low Energy peripheral.
+
+1. After power on, the device advertises all the time, under the name `BeerBong` and with the identifier of its service. Advertising costs little next to the board and the display, so it never stops.
+2. The app scans for the service identifier, finds the device and connects by itself. There is no pairing in the phone settings and no PIN. Android asks once if the app may use Bluetooth.
+3. After connecting, the app turns on notifications of the result. From then on the device sends each finished run at once.
+4. When the connection is lost, the device advertises again and the app connects again by itself.
+5. Runs measured without a phone wait in the device. It keeps the last 20 and sends them, oldest first, when a phone connects and turns on notifications. They are kept in working memory only, so they are lost when the device is switched off.
+
+The display shows `BT` when a phone is connected. Without a phone it shows `no BT`, or `kept 3` when three runs wait for a phone.
+
+Two limits follow from this. Any phone in range with the app can connect, because there is no pairing. Only one phone is served at a time.
+
+### Service
+
+Service identifier: `7b1d0001-5c3a-4e2b-9f6a-2d8c41e0b7a5`
+
+| Characteristic | Identifier | Access | Content |
+|---|---|---|---|
+| result | `7b1d0002-5c3a-4e2b-9f6a-2d8c41e0b7a5` | read, notify | one finished run |
+| player | `7b1d0003-5c3a-4e2b-9f6a-2d8c41e0b7a5` | read, write | name of the player in UTF-8, shown on the display |
+
+Bytes of the result, numbers with the lowest byte first:
+
+| Bytes | Content |
+|---|---|
+| 0-1 | measurement number, counted from 1 after power on |
+| 2-5 | time in milliseconds |
+| 6-7 | volume in millilitres |
+| 8-19 | player that was set when the run started, 0 to 12 bytes of UTF-8 |
+
+The result is at most 20 bytes, so it fits one notification without any setting on the phone. For this reason the device cuts the player name to 12 bytes, between two characters. Letters with Polish marks take 2 bytes each.
 
 The device keeps the player from the start of the run and sends it back with the result. This way a change of the player during the run cannot move the result to the wrong person.
 
-Not decided yet: whether the device keeps results in memory when the phone is not connected.
+A run is removed from the device when it is sent. The device does not wait for a confirmation from the app, so a run sent in the moment the connection breaks can be lost.
+
+## Building the firmware
+
+The code is an Arduino sketch for the board `esp32:esp32:XIAO_ESP32C3`. It needs the ESP32 board package and one library, U8g2, for the display. The Bluetooth library is part of the board package. The code was compiled with version 3.3.12 of the board package and version 2.36.19 of U8g2. It uses the subscription event of the Bluetooth library in this version, so an older board package may not compile it.
+
+With the Arduino command line tool, from the repository root:
+
+```
+arduino-cli core install esp32:esp32
+arduino-cli lib install U8g2
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware/beer_bong_timer
+arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 firmware/beer_bong_timer
+```
+
+The measurement rules and the result bytes have tests that run on a computer:
+
+```
+g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/beer_bong_timer/RunDetector.cpp firmware/beer_bong_timer/ResultPayload.cpp
+/tmp/host_tests
+```
+
+Over USB the firmware prints the time of every pulse and every finished run at 115200 baud. This is the test log for tuning the limits.
+
+The firmware does not read the battery level yet.
 
 ## Android app
 

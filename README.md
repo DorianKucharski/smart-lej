@@ -2,7 +2,7 @@
 
 A beer bong is a funnel with a hose and a valve at the end. This project adds electronics that measure the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players.
 
-Status on 2026-12-21: design only. No parts were bought yet, and nothing was built or tested. Two other AI models reviewed the design in three rounds. The confirmed points are already in the documents. The list of them and the decisions still open are in [docs/decisions.md](docs/decisions.md).
+Status on 2026-12-22: design and firmware. No parts were bought yet, and nothing was built. The firmware compiles and its measurement logic passes tests on a computer, but it never ran on the real board. Two other AI models reviewed the design in three rounds. The confirmed points are already in the documents. The list of them and the decisions still open are in [docs/decisions.md](docs/decisions.md).
 
 ## How it works
 
@@ -45,5 +45,6 @@ The sensor gives 360 pulses per litre, so the device also knows the volume. A me
 - [docs/parts.md](docs/parts.md) - parts list with links, prices and availability
 - [docs/wiring.md](docs/wiring.md) - tests before soldering, connections and the layout in the box
 - [docs/build-guide.html](docs/build-guide.html) - drawings: the finished device, the wiring, the layout in the box and the order of the work
-- [docs/firmware-and-app.md](docs/firmware-and-app.md) - planned firmware logic, Bluetooth interface and Android app
+- [docs/firmware-and-app.md](docs/firmware-and-app.md) - firmware logic, Bluetooth interface, how to build the firmware and the planned Android app
+- [firmware/beer_bong_timer](firmware/beer_bong_timer) - Arduino sketch for the XIAO ESP32-C3
 - [docs/decisions.md](docs/decisions.md) - decisions, review results, rejected variants and open risks
