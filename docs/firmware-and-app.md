@@ -1,6 +1,6 @@
 # Firmware and app
 
-The firmware is written and is in `firmware/beer_bong_timer`. It was compiled and its measurement logic passes tests on a computer, but it never ran on the real board, because no parts were bought yet. The Android app is not written.
+The firmware is written and is in `firmware/beer_bong_timer`. It was compiled and its measurement logic passes tests on a computer, but it never ran on the real board, because no parts were bought yet. The Android app is written and is in `android`. It builds and its tests pass, but it never ran on a phone or against the real device.
 
 ## Measurement logic
 
@@ -98,14 +98,36 @@ The firmware does not read the battery level yet.
 
 ## Android app
 
-- Kotlin
-- list of players
-- choice of who drinks now
-- each result from the device is saved to the player who was chosen when the run started, also when the choice changes during the run
-- ranking
-- local database
+The app is in `android`. It is written in Kotlin with Jetpack Compose, keeps its data in a local Room database and talks to the device with the Bluetooth classes of Android, without an extra library.
 
-The first test of the Bluetooth interface will use the ready nRF Connect app, before our own app exists.
+It is built for one phone, a Google Pixel 11 Pro. It compiles against Android 37.2 and targets API level 37. The lowest supported level is API 33, because the app uses the Bluetooth calls added there.
+
+What it does:
+
+- Drink tab: the state of the connection, the choice of who drinks now, the last run in large digits and the 20 most recent runs. A run can be deleted, for example after a spill. The screen stays on while this tab is open.
+- Players tab: add and delete players. Deleting a player deletes the runs of this player too.
+- Ranking tab: the best time of each player, fastest first. Only runs of at least 400 ml count, so a short sip cannot win. The limit is our choice and is one constant in the code.
+
+How it works with the device:
+
+- The app asks once for the Bluetooth permission. Then it scans for the service of the device, connects and turns on notifications, as described above. After a lost connection it scans again.
+- It connects only while it is on the screen. Runs made while the phone is locked wait in the device and arrive when the app is opened again.
+- When a player is chosen, the app writes the name to the device, cut to 12 bytes the same way the device cuts it. A result is saved to the player whose cut name is equal to the name in the result. For this reason the app does not accept two players whose names are equal in their first 12 bytes.
+- A result with no name, or with a name of a deleted player, is saved without a player. It shows in the recent runs and not in the ranking.
+- The time of a run in the database is the time when the phone received it. For a run that waited in the device this is later than the real time.
+
+The texts in the app are in English.
+
+Building, from the `android` folder, with a JDK from version 17 and the Android SDK (platform 37.2) in `ANDROID_HOME`:
+
+```
+./gradlew testDebugUnitTest lintDebug assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Android Studio can open the `android` folder as well. Versions used: Android Gradle plugin 9.5.3, Kotlin 2.5.0, Gradle 9.9.4, Compose BOM 2026.12.00, Room 2.8.5.
+
+The first test of the Bluetooth interface can still use the ready nRF Connect app, to see the raw bytes.
 
 ## Battery life
 
