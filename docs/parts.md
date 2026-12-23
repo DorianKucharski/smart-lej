@@ -28,7 +28,7 @@ All twelve parts were ordered and have arrived. This is the state on 2026-12-23.
 Three parts may stay unused, 45.70 PLN together:
 
 - Parts 4 and 5 (36.80 PLN) stay in the drawer if the sensor passes the 3.3 V test from [wiring.md](wiring.md).
-- Part 8 (8.90 PLN) is not used. With every part in the base and a plain lid, the parts do not fit in the small box. The reason is in [wiring.md](wiring.md).
+- Part 8 (8.90 PLN) is not used. With every part in the base, the parts do not fit in the small box. The reason is in [wiring.md](wiring.md).
 
 Parts 10 and 11 are not needed if a 10 kOhm resistor and any small diode are already at hand.
 
@@ -51,16 +51,18 @@ Botland and Castorama together: 205.04 PLN without delivery. Without the three p
 These were not checked in any shop and are not in the totals. Any DIY store has them.
 
 - neutral silicone, a small tube: gasket under the lid, window, cable entry
-- two-part epoxy glue: holds the switch
+- two-part epoxy glue: holds the switch and glues the lid to the flow sensor
 - vaseline: keeps the gasket from sticking to the lid, and fills the slot of the switch
 - clear plate of about 30 x 20 mm: thin acrylic or a piece of a clear package
-- two hook-and-loop straps or cable ties that open again, 25 cm or longer: hold the box on the hose. One cable tie of 200 mm is too short for the loop around this box.
+- screws for the cover of the flow sensor, about 3 mm longer than the ones in it: hold the lid on the sensor. Their size is in no data sheet, so take one out and measure it first.
+- sandpaper and alcohol: roughen and clean the two glued surfaces
+- one hook-and-loop strap or cable tie that opens again, 30 cm or longer: needed only if no longer screws can be found. It goes around the box and the sensor. By our estimate that loop is about 25 cm long.
 - foam tape and double-sided tape: hold the XIAO and the battery
 - two stainless M3 screws of 10 mm, two washers, two nuts and two dome nuts: the charging contacts
 - two crocodile clips and any old USB cable: the charging cable
 - a Schottky diode, for example 1N5819: needed only if the battery does not get full with the 1N4007. The Botland search shows no single Schottky diode.
 
-## Other ways to charge with the lid closed
+## Other ways to charge with the box closed
 
 Not ordered, and not needed with the screw contacts. Both pages were read on 2026-12-23 and marked the part as in stock. All ways are compared in [decisions.md](decisions.md).
 
@@ -80,6 +82,7 @@ Flow sensor FS300A:
 - Botland page: accuracy good for hobby use, not better than 10%
 - Manufacturer drawing (Foshan Shunde Zhongjiang, https://www.fszjjn.com/lang/tl/productsdetail/19.html): male G3/4 threads on both ends, thread diameter 26.1 mm, length 66 mm, width 38 mm
 - Manufacturer drawing: 150 mm cable with a three-pin plug. Red is supply, black is ground, yellow is the pulse output.
+- Botland page, read on 2026-12-23: the material is "plastik" and the size is 65 x 40 x 40 mm. The kind of plastic and the cover screws are not described.
 - Seeed sells a sensor of the same kind and gives a minimum of 4.5 V for it (https://wiki.seeedstudio.com/G3-4_Water_Flow_sensor/). So 3.5 V is the best case, and 3.3 V is below every published value.
 
 Seeed XIAO ESP32-C3 (https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/ and the schematic v1.3 linked there):
@@ -108,6 +111,7 @@ Enclosure Kradex Z76 (Kradex drawing, https://www.kradex.com.pl/products/332/Z76
 - four posts on the floor, 6.25 mm wide and 5.8 mm high, about 35 mm from each end. Between two of them 38.2 mm are free.
 - two pairs of ribs on each side wall. Their place is not dimensioned in the drawing.
 - the lid is a plate of 3.15 mm with a lip of 1.85 mm that goes inside the walls
+- the lid has four countersunk holes of 3.65 mm, 44.35 mm apart across and 94.1 mm apart along. The lid screws go in through the lid into the posts.
 - the Kradex page lists the box as IP54 and without a gasket
 
 OLED display (Botland page): works from 3.3 V to 5 V and has a pin header.
@@ -120,3 +124,4 @@ OLED display (Botland page): works from 3.3 V to 5 V and has a pin header.
 - The size of the coil of the Qi receiver is not on the shop page.
 - The thickness of the display is not on the shop page. We assume about 4 mm without the pin header.
 - The size of the XIAO antenna is not on the shop page.
+- The size and the number of the cover screws of the flow sensor are on no page.

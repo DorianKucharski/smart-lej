@@ -2,21 +2,22 @@
   "page": {
     "page_language": "en",
     "page_title": "Beer bong timer build",
-    "page_search_description": "Build drawings for a hobby beer bong timer: a flow sensor on the hose, a small ESP32 board, a display and a battery in a sealed plastic box. The page shows a wiring diagram, scale drawings of where each part sits in the base of the box, how the box is sealed against beer, how the battery is charged through two screw contacts and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.",
+    "page_search_description": "Build drawings for a hobby beer bong timer. A flow sensor on the hose, a small ESP32 board, a display and a battery sit in a sealed plastic box. The box is glued and screwed onto the flow sensor. The page shows a wiring diagram and scale drawings of where each part sits in the base of the box. It also shows how the box is sealed against beer, how the battery is charged through two screw contacts and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.",
     "top_text_01": "Electronic beer bong · build drawings · 2026-12-23",
     "top_heading_01": "How the timer goes together",
-    "top_text_02": "Every part sits in the base of the box. The lid is a plain plate on a silicone gasket. The box has no open charging port: it charges through two screw contacts in the end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.",
+    "top_text_02": "Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.",
     "device_heading_01": "The finished device",
-    "device_figure_alt_01": "Front view of the beer bong: funnel, hose, the box with the display window strapped to the hose, with the slide switch and two charging contacts at its lower end, then the flow sensor between two brass connectors, a short hose piece and the valve.",
-    "device_caption_01": "<b>Figure 1.</b> Front view. The box is drawn to scale and the parts below it are close to their real size. The funnel and the hose above the box are shortened.",
-    "device_item_01": "The box is the Kradex Z76, 110 x 60 x 28 mm. It hangs on the hose just above the flow sensor.",
-    "device_item_02": "The floor of the base is the front. The display looks out through a window in it, and a clear plate is glued over the window.",
-    "device_item_03": "The lid is the back and lies against the hose. Nothing is mounted on it and no wire goes to it.",
-    "device_item_04": "Everything that goes through a wall is in the end wall that points down: the sensor cable, the slider of the switch and the two charging contacts. Beer that runs down the box drips off below them.",
-    "device_item_05": "The charging contacts are two screws with nuts on the outside, 11 mm apart. A USB cable with two clips goes on them. The USB-C port stays inside the box and is used only for new firmware.",
-    "device_item_06": "Leave about 3 cm of hose free under the box, so the clips have room.",
-    "device_item_07": "The pads of the display point up. Then the picture is the right way up when the funnel is held high.",
-    "device_item_08": "The box stays on the hose for charging. It comes off only to open the lid. Use two hook-and-loop straps, or cable ties that open again. The loop around the box and the hose is about 20 cm long, so each strap must be 25 cm or longer.",
+    "device_figure_alt_01": "Front view of the beer bong: funnel, hose and the box with the display window. The flow sensor and its two brass connectors sit behind the box and are drawn dashed. The slide switch and two charging contacts are at the lower end of the box. Below it come a short hose piece and the valve.",
+    "device_caption_01": "<b>Figure 1.</b> Front view. The box is drawn to scale. The flow sensor and its connectors are behind the box, so they are drawn dashed and only close to their real size. The funnel and the hose above the box are shortened.",
+    "device_item_01": "The box is the Kradex Z76, 110 x 60 x 28 mm. It sits on the flow sensor, so it adds no length to the stiff part of the hose.",
+    "device_item_02": "The flow sensor and the two brass connectors are one fixed module. The threads are sealed with PTFE tape, and the flat sides of the two nuts are lined up.",
+    "device_item_03": "The lid is glued to the cover of the sensor, the side with the small screws, and those screws also go through the lid. The flat side with the flow arrow points to the back and stays visible.",
+    "device_item_04": "The floor of the base is the front. The display looks out through a window in it, and a clear plate is glued over the window.",
+    "device_item_05": "The sensor cable goes through a hole in the lid, right next to the sensor. About 1 cm of it is outside and about 8 cm lies folded inside.",
+    "device_item_06": "The slider of the switch and the two charging contacts are in the end wall that points down. Beer that runs down the box drips off below them.",
+    "device_item_07": "The charging contacts are two screws with nuts on the outside, 11 mm apart. A USB cable with two clips goes on them. The USB-C port stays inside the box and is used only for new firmware.",
+    "device_item_08": "The pads of the display point up. Then the picture is the right way up when the funnel is held high.",
+    "device_item_09": "To open the box, take out the four lid screws from the sensor side. The base comes off to the front and hangs on the folded cable. The lid stays on the sensor.",
     "wiring_heading_01": "What connects to what",
     "wiring_text_01": "Everything is soldered. The XIAO is drawn as it lies in the box when you look in from the back, with the USB port down, so the left and right pads match the drawings further below.",
     "wiring_figure_alt_01": "Wiring diagram of the simple version. The battery goes through the slide switch to the battery pads of the XIAO. The display uses 3V3, GND, D4 and D5. The flow sensor uses 3V3, GND and D1, with a 10 kilo-ohm resistor between its yellow and red wire.",
@@ -73,11 +74,11 @@
     "wiring_label_22": "3.3 V pulses",
     "wiring_caption_02": "<b>Figure 3.</b> The 5 V version, built only if the sensor fails the test at 3.3 V. Only the sensor side changes. The step-up converter makes 5 V for the sensor, and the level converter brings the 5 V pulses down to 3.3 V. The level converter has no ground pin, and it has its own pull-up resistors, so the 10 kΩ resistor is left out.",
     "box_heading_01": "Where each part sits",
-    "box_text_01": "All parts are fixed in the base. From the sensor end there is first a free bay of 22 mm. The cable comes in there, the switch and the charging contacts sit there, and the wires are joined there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay.",
-    "box_figure_alt_01": "Scale drawing of the inside of the base, seen from the back with the lid off. From the sensor end: a free bay with the cable entry, two charging contacts and the slide switch, the display face down over the window, then the battery with the XIAO on top of it. The antenna stands on the right side wall.",
-    "box_caption_01": "<b>Figure 4.</b> Scale drawing of the base with the lid off. This is the view from the back, so left and right are swapped against Figure 1. The display wires are dashed. Figure 2 shows where they go. The four floor posts stay, and the wires pass between them and the display.",
-    "box_figure_alt_02": "Section along the box, sensor end on the left. The display lies on the floor over the window. The battery lies on the floor behind it and the XIAO lies on top of the battery. The lid is a plain plate with a silicone gasket under its edge.",
-    "box_caption_02": "<b>Figure 5.</b> Section along the box, sensor end on the left. The dashed outline is a USB-C plug in the port of the XIAO, with the lid off. It comes in above the display, and the cable leaves through the open back. One of the two charging contacts is drawn in the end wall.",
+    "box_text_01": "All parts are fixed in the base. From the lower end there is first a free bay of 22 mm. The switch and the charging contacts sit there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay. The sensor cable comes in through the lid near the left wall, between the display and the battery.",
+    "box_figure_alt_01": "Scale drawing of the inside of the base, seen from the back with the lid off. From the lower end there is a free bay with two charging contacts and the slide switch. Then come the display, face down over the window, and the battery with the XIAO on top of it. A dashed ring near the left wall marks where the sensor cable comes in through the lid. The antenna stands on the right side wall.",
+    "box_caption_01": "<b>Figure 4.</b> Scale drawing of the base with the lid off. This is the view from the back, so left and right are swapped against Figure 1. The display wires are dashed. Figure 2 shows where they go. The four floor posts stay, and the wires pass between them and the display. The dashed ring is the cable hole in the lid above the base. Its place follows the cable of your sensor.",
+    "box_figure_alt_02": "Section along the box, lower end on the left. The flow sensor with its two brass connectors and the hose sits on the lid. The lid is glued to the cover of the sensor and held by the cover screws, and the sensor cable goes through the lid. Inside, the display lies on the floor over the window, and the XIAO lies on top of the battery.",
+    "box_caption_02": "<b>Figure 5.</b> Section along the box, lower end on the left. The sensor and its connectors are drawn roughly, so measure yours. The cable is drawn in the section, but in the real box it passes beside the sensor. The four lid screws go in from the sensor side, next to the hose. The dashed outline is a USB-C plug in the port of the XIAO, with the base taken off the lid. One of the two charging contacts is drawn in the end wall.",
     "box_column_01": "Place",
     "box_column_02": "Room",
     "box_column_03": "What goes there",
@@ -86,7 +87,7 @@
     "box_cell_02": "105.4",
     "box_cell_03": "free bay 22, display 28, gap 1.9, battery up to 52.5",
     "box_cell_04": "1.0",
-    "box_cell_05": "Width between the far screw posts",
+    "box_cell_05": "Width between the upper screw posts",
     "box_cell_06": "37.9",
     "box_cell_07": "battery, up to 35 wide",
     "box_cell_08": "about 1.4 on each side",
@@ -97,7 +98,7 @@
     "box_cell_13": "Height from floor to lid",
     "box_cell_14": "22.65",
     "box_cell_15": "tape 0.5, battery 9.5, foam tape 2, XIAO board 1, USB port 3.2",
-    "box_cell_16": "about 6.4",
+    "box_cell_16": "about 6.4, for the heads of the sensor screws and the folded cable",
     "box_cell_17": "Height under the USB plug",
     "box_cell_18": "about 11.3",
     "box_cell_19": "display, about 4 high",
@@ -106,20 +107,20 @@
     "box_cell_22": "20.8",
     "box_cell_23": "antenna, 20 high",
     "box_cell_24": "0.8",
-    "box_text_02": "The room comes from the Kradex drawing of the Z76 box. The battery size is the largest one its data sheet allows. The thickness of the display, the size of the USB plug and the place of the wall ribs are our estimates.",
-    "box_figure_alt_03": "Sensor end of the base in the 5 volt version. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.",
-    "box_caption_03": "<b>Figure 6.</b> Sensor end in the 5 V version. The two converter boards lie flat on the floor of the free bay, each on a piece of double-sided tape. The wires are not drawn. Figure 3 shows where they go.",
+    "box_text_02": "The room comes from the Kradex drawing of the Z76 box. The battery size is the largest one its data sheet allows. The thickness of the display, the size of the USB plug and the place of the wall ribs are our estimates. So is the shape of the sensor with its connectors.",
+    "box_figure_alt_03": "Lower end of the base in the 5 volt version. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.",
+    "box_caption_03": "<b>Figure 6.</b> Lower end in the 5 V version. The two converter boards lie flat on the floor of the free bay, each on a piece of double-sided tape. The wires are not drawn. Figure 3 shows where they go. The sensor wires reach the bay along the left wall.",
     "sealing_heading_01": "Keeping the beer out",
     "sealing_text_01": "The box stays tight because of five seals. All of them can be made at home with one tube of neutral silicone and a little epoxy.",
-    "sealing_step_01": "Gasket under the lid. Lay a bead of silicone on the rim of the base and a ring on top of each screw post. Rub a thin film of vaseline on the underside of the lid, screw the lid on until the silicone just spreads, and let it cure for a day. The gasket then sticks to the base only, and the lid opens and closes as often as needed. Make the gasket before the electronics go in.",
+    "sealing_step_01": "Gasket under the lid. Lay a bead of silicone on the rim of the base and a ring on top of each screw post. Rub a thin film of vaseline on the underside of the lid. Screw the lid on until the silicone just spreads, and let it cure for a day. The gasket then sticks to the base only, and the box opens and closes as often as needed. Make the gasket before the electronics go in and before the lid is glued to the sensor.",
     "sealing_step_02": "Window. Cut a clear plate of about 30 x 20 mm from thin acrylic or from a clear package. Glue it over the window from outside, with glue all around the edge.",
-    "sealing_step_03": "Cable entry. Drill the hole only as wide as the cable. Fill the gap with silicone from both sides. A knot or a small cable tie on the inside takes the pull.",
-    "sealing_step_04": "Switch. The body sits in epoxy on the inside of the end wall, and only the slider goes through the slot. Press vaseline into the slot around the slider. This is the weakest point of the box.",
+    "sealing_step_03": "Openings in the lid. Drill the cable hole only as wide as the cable and fill the gap with silicone from both sides. A small cable tie on the cable inside takes the pull. The holes for the sensor screws lie under the glued cover, so the epoxy closes them.",
+    "sealing_step_04": "Switch. The body sits in epoxy on the inside of the lower end wall, and only the slider goes through the slot. Press vaseline into the slot around the slider. This is the weakest point of the box.",
     "sealing_step_05": "Charging contacts. Each screw fills its own hole of 3 mm. Put silicone into the hole and under the washer on the outside, then tighten the nut. A solid screw seals well and can be wiped clean. A socket would be a hole that fills with beer.",
     "sealing_text_02": "With these seals the box can take spilled beer and a rinse under the tap. It is not made to lie under water. Before the first party, close the empty box with a piece of dry paper inside, hold it under the tap for a minute, and check that the paper is still dry.",
     "sealing_text_03": "Do not fill the box with resin. The battery is a soft pouch and needs room, a potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway. Hot glue is fine for holding wires and the cable, but keep it away from the battery.",
     "charging_heading_01": "Charging",
-    "charging_text_01": "The battery is charged through two screws in the end wall, with the lid closed and the box on the hose. A full battery lasts about 20 hours with the switch on. This is our estimate and was not measured.",
+    "charging_text_01": "The battery is charged through two screws in the lower end wall, with the box closed and in place on the sensor. A full battery lasts about 20 hours with the switch on. This is our estimate and was not measured.",
     "charging_figure_alt_01": "Charging path. A USB charger feeds a red and a black clip. The clips sit on two screw contacts in the end wall of the box. Inside the box the plus contact goes through a diode to the 5V pad of the XIAO, and the other contact goes to GND.",
     "charging_label_01": "USB charger",
     "charging_label_02": "cut USB cable",
@@ -133,27 +134,30 @@
     "charging_step_01": "Wipe the two contacts dry. With 5 V on wet contacts the plus contact corrodes.",
     "charging_step_02": "Put the red clip on the plus contact and the black clip on the other one.",
     "charging_step_03": "Plug the cable into a USB charger and move the switch to on. The battery charges only with the switch on.",
-    "charging_step_04": "Charge for about 5 hours from empty. The charger of the XIAO stops by itself, so a longer time does no harm. The red charge light is inside the box and cannot be seen with the lid closed.",
+    "charging_step_04": "Charge for about 5 hours from empty. The charger of the XIAO stops by itself, so a longer time does no harm. The red charge light is inside and cannot be seen with the box closed.",
     "charging_text_02": "The contacts carry no voltage while the device runs on its battery, because the <span class=\"mono\">5V</span> pad is fed only from the USB side. Beer between them does nothing, at any distance. By the Seeed schematic the charger takes its supply from this pad, the same way as from the USB port. We did not test it on the board.",
-    "charging_text_03": "The diode decides if the battery gets full. The 1N4007 from the parts list takes about 0.8 V, so the charger may get too little. Test it with the lid off: with the clips on, the red light on the XIAO must come on. If it stays off, or the battery does not last, use a Schottky diode, for example a 1N5819. It takes about 0.4 V.",
-    "charging_text_04": "The USB-C port inside still charges the battery too. It needs the lid off, so it is the way for new firmware and a spare way to charge.",
+    "charging_text_03": "The diode decides if the battery gets full. The 1N4007 from the parts list takes about 0.8 V, so the charger may get too little. Test it with the box open: with the clips on, the red light on the XIAO must come on. If it stays off, or the battery does not last, use a Schottky diode, for example a 1N5819. It takes about 0.4 V.",
+    "charging_text_04": "The USB-C port inside still charges the battery too. It needs the box open, so it is the way for new firmware and a spare way to charge.",
     "steps_heading_01": "Order of the work",
     "steps_step_01": "Run the two bench tests from <span class=\"mono\">docs/wiring.md</span> first: the flow test and the test at 3.3 V. They decide if you build this version or the 5 V version.",
-    "steps_step_02": "Base: cut the window in the floor, about 24 x 13 mm, centred across the width. Its lower edge is about 29 mm from the outside of the sensor end. Lay the display in the base and trace its lit area before you cut.",
-    "steps_step_03": "Base: in the sensor end wall, drill the hole for the sensor cable, cut a slot of about 6 x 2.5 mm for the slider of the switch and drill two holes of 3 mm for the charging contacts. The two holes are 11 mm apart and about 17 mm from the floor. Cut off the ribs on the right side wall where the antenna goes.",
-    "steps_step_04": "Make the gasket and glue the clear plate over the window, as described above. Let both cure for a day.",
-    "steps_step_05": "Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the far end, and fix it at its edges with hot glue. Keep the glue off the glass.",
-    "steps_step_06": "Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.",
-    "steps_step_07": "Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.",
-    "steps_step_08": "Sensor cable: cut off the plug, push the cable through the hole, tie the knot and seal the hole. Solder the 10 kΩ resistor between the yellow and the red wire.",
-    "steps_step_09": "XIAO: solder one wire to <span class=\"mono\">BAT+</span> and one to <span class=\"mono\">BAT-</span> on the underside and fix both with a drop of glue.",
-    "steps_step_10": "Battery: stick it to the floor with double-sided tape, between the far screw posts, with its wires towards the display.",
-    "steps_step_11": "Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the sensor end. Plug in your USB cable once to check that it fits.",
-    "steps_step_12": "Join the wires in the free bay. Sensor: red to <span class=\"mono\">3V3</span>, black to <span class=\"mono\">GND</span>, yellow to <span class=\"mono\">D1</span>. Display: <span class=\"mono\">VCC</span> to <span class=\"mono\">3V3</span>, <span class=\"mono\">GND</span> to <span class=\"mono\">GND</span>, <span class=\"mono\">SDA</span> to <span class=\"mono\">D4</span>, <span class=\"mono\">SCL</span> to <span class=\"mono\">D5</span>. Charging: the plus wire with the diode to <span class=\"mono\">5V</span>, the other contact to <span class=\"mono\">GND</span>.",
-    "steps_step_13": "Battery wires last. Black goes to the <span class=\"mono\">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class=\"mono\">BAT+</span>.",
-    "steps_step_14": "Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.",
-    "steps_step_15": "Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on.",
-    "steps_step_16": "Put the lid on and tighten the four screws evenly. Strap the box to the hose with the window to the front.",
+    "steps_step_02": "Sensor module: wrap PTFE tape on both threads of the sensor and screw on the two brass connectors. Tighten them by hand only, because the thread of the sensor is plastic. Stop where the flat sides of the two nuts line up. Run water through the module and check that it stays dry outside.",
+    "steps_step_03": "Base: cut the window in the floor, about 24 x 13 mm, centred across the width. Its lower edge is about 29 mm from the outside of the lower end. Lay the display in the base and trace its lit area before you cut. Drill a row of small holes inside the line, then file the window to size by hand.",
+    "steps_step_04": "Base: in the lower end wall, cut a slot of about 6 x 2.5 mm for the slider of the switch. Drill two holes of 3 mm in it for the charging contacts. Seen from the back, the holes are 15 and 26 mm from the left inner wall and about 17 mm from the floor. The slot starts 38 mm from the same wall. Cut off the ribs on the right side wall where the antenna goes.",
+    "steps_step_05": "Lid: lay the outer side of the lid on the cover of the sensor. The sensor sits in the middle of the lid, and the hose runs along the box. Mark every cover screw and the place where the cable leaves the sensor. A pencil rubbing of the cover on paper copies the screw pattern well. Check that a screwdriver still reaches the four lid screws. Drill a hole for each screw and a hole of about 4 mm for the cable.",
+    "steps_step_06": "Make the gasket and glue the clear plate over the window, as described above. Let both cure for a day.",
+    "steps_step_07": "Lid on the sensor: sand the outer side of the lid and the cover of the sensor, then wipe both with alcohol. Take out the cover screws and keep the cover pressed down the whole time. Spread epoxy on the cover, push the cable through its hole and lay the lid on. Put in the longer screws from the inner side of the lid. Seal the cable hole with silicone and let everything cure for a day.",
+    "steps_step_08": "Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the upper end, and fix it at its edges with hot glue. Keep the glue off the glass.",
+    "steps_step_09": "Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.",
+    "steps_step_10": "Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.",
+    "steps_step_11": "XIAO: solder one wire to <span class=\"mono\">BAT+</span> and one to <span class=\"mono\">BAT-</span> on the underside and fix both with a drop of glue.",
+    "steps_step_12": "Battery: stick it to the floor with double-sided tape, between the upper screw posts, with its wires towards the display.",
+    "steps_step_13": "Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the lower end. Plug in your USB cable once to check that it fits.",
+    "steps_step_14": "Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily. Solder the 10 kΩ resistor between the yellow and the red wire.",
+    "steps_step_15": "Join the wires next to the XIAO. Sensor: red to <span class=\"mono\">3V3</span>, black to <span class=\"mono\">GND</span>, yellow to <span class=\"mono\">D1</span>. Display: <span class=\"mono\">VCC</span> to <span class=\"mono\">3V3</span>, <span class=\"mono\">GND</span> to <span class=\"mono\">GND</span>, <span class=\"mono\">SDA</span> to <span class=\"mono\">D4</span>, <span class=\"mono\">SCL</span> to <span class=\"mono\">D5</span>. Charging: the plus wire with the diode to <span class=\"mono\">5V</span>, the other contact to <span class=\"mono\">GND</span>.",
+    "steps_step_16": "Battery wires last. Black goes to the <span class=\"mono\">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class=\"mono\">BAT+</span>.",
+    "steps_step_17": "Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.",
+    "steps_step_18": "Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts.",
+    "steps_step_19": "Fold the spare cable onto the free part of the battery. Put the base on the lid and tighten the four screws evenly from the sensor side. Push the hoses onto the connectors and tighten the hose clamps. Turn the screw housings of the clamps so that they do not cover the lid screws.",
     "steps_text_01": "Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.",
     "check_heading_01": "Check with the real parts",
     "check_item_01": "Display: we assume 4 mm of thickness without the pin header. The place of the lit area differs between makers, so trace it before you cut the window.",
@@ -164,31 +168,26 @@
     "check_item_06": "Battery: the drawings use the largest size from its data sheet, 52.5 x 35 x 9.5 mm. The shop page says 50 x 34 x 9 mm. With the largest size only 1 mm of length is left.",
     "check_item_07": "Battery pads, charge light and antenna socket: take their exact places from the board. In the drawings they are only close.",
     "check_item_08": "Charging contacts: a stainless M3 screw of 10 mm takes the wall, a washer, a nut and a dome nut. The plain nut does the clamping, because a dome nut alone can hit the end of the screw before it is tight. Solder does not hold on stainless steel, so clamp the wire under the head or use a ring terminal.",
-    "check_item_09": "Straps: the 20 cm loop is counted for a hose with an outer diameter of 26 mm. Measure your hose before you buy them.",
+    "check_item_09": "Sensor screws: their size is in no data sheet. Take one out, measure it and get the same kind about 3 mm longer, because the lid is 3.15 mm thick. Count the screws on your sensor. The drawing shows two.",
+    "check_item_10": "Cable hole: the drawings put it near the left wall, seen from the back. Drill it where the cable of your sensor really leaves the cover. The wires are long enough for either side.",
+    "check_item_11": "Lid screws: their heads are about 22 mm from the centre line of the lid. A hose of 26 mm reaches 13 mm from it. Before you glue the lid, check that a screwdriver gets to all four past the connectors and the clamps.",
+    "check_item_12": "Glue: the shop page says only that the sensor is plastic, and epoxy holds badly on some plastics. The screws are there for that reason. Without longer screws, use epoxy and one strap around the box and the sensor, beside the window.",
+    "check_item_13": "Sensor and connectors: the sensor is drawn 44 mm long between its threads, and each nut 14 mm. Measure yours. The sensor must sit in the middle of the lid, so that both connectors stay free.",
     "footer_text_01": "Sources: Kradex drawing of the Z76 box, Seeed wiki and schematic of the XIAO ESP32-C3, Seeed data sheet of the XIAO ESP32C3 antenna, Akyga data sheet of the battery, Pololu pages of the two converters, Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class=\"mono\">docs/wiring.md</span> and <span class=\"mono\">docs/parts.md</span> of the repository."
   },
   "figures": {
     "hero_funnel": "Funnel",
     "hero_hose": "Hose, 19 mm inside",
-    "hero_strap": "Strap",
     "hero_box": "Box, 110 x 60 x 28 mm",
     "hero_display": "Display behind a sealed window",
-    "hero_sensor_cable": "Sensor cable",
-    "hero_brass_connector": "Brass connector",
-    "hero_flow_sensor": "Flow sensor FS300A",
-    "hero_arrow_down": "arrow points down",
-    "hero_hose_clamp": "Hose clamp",
     "hero_hose_piece": "Hose piece, about 4 cm",
     "hero_valve": "Valve",
     "hero_mouth": "To the mouth",
     "hero_switch": "Slide switch",
     "hero_contacts": [
-      "Charging",
-      "contacts"
+      "Charging contacts"
     ],
     "plan_title": "Inside the base, seen from the back",
-    "plan_far_end": "far end, towards the funnel",
-    "plan_sensor_end": "sensor end",
     "plan_battery": "Li-Pol battery",
     "plan_battery_size": "up to 52.5 x 35, 9.5 high",
     "plan_battery_tape": "on double-sided tape",
@@ -207,21 +206,12 @@
       "USB port. The plug comes",
       "in over the display"
     ],
-    "plan_sensor_wires": [
-      "Sensor wires go up",
-      "the left side"
-    ],
     "plan_floor_post": [
       "Floor post, stays (four)"
     ],
     "plan_resistor": [
       "10 kΩ between yellow",
       "and red"
-    ],
-    "plan_cable_hole": [
-      "Sensor cable. Hole of",
-      "about 4 mm, sealed",
-      "with silicone"
     ],
     "plan_antenna_cable": [
       "Antenna cable"
@@ -263,9 +253,6 @@
       "9 x 11.5, flat on",
       "the floor"
     ],
-    "bay_cable": [
-      "Sensor cable"
-    ],
     "bay_level": [
       "Level converter, 13 x 10,",
       "flat on the floor"
@@ -275,7 +262,7 @@
     ],
     "section_display": "display",
     "section_battery": "battery, up to 9.5 high",
-    "section_usb_plug": "USB-C plug, lid off",
+    "section_usb_plug": "USB-C plug, box open",
     "section_contact": [
       "Charging",
       "contact"
@@ -284,19 +271,41 @@
     "section_free_height": "6.4 free",
     "section_outer_height": "28.3",
     "section_inner_length": "105.4 inside",
-    "section_back": "back, against the hose",
     "section_front": "front",
     "section_xiao": [
       "XIAO on foam tape"
     ],
     "section_lid": [
-      "Lid, a plain plate"
+      "Lid"
     ],
     "section_plate": [
       "Clear plate, glued over the window"
     ],
     "section_gasket": "Silicone gasket",
     "section_switch": "Slide switch",
-    "section_cable": "Sensor cable"
+    "section_cable": "Sensor cable",
+    "hero_sensor": [
+      "Flow sensor and two brass",
+      "connectors, behind the box"
+    ],
+    "plan_upper_end": "upper end, towards the funnel",
+    "plan_lower_end": "lower end, towards the valve",
+    "plan_cable_entry": [
+      "Sensor cable comes in",
+      "through the lid here.",
+      "About 8 cm lies folded",
+      "on the battery"
+    ],
+    "section_sensor": [
+      "Flow sensor FS300A"
+    ],
+    "section_connector": [
+      "Brass connector"
+    ],
+    "section_to_valve": "to the valve",
+    "section_to_funnel": "to the funnel",
+    "section_lid_screws": "Lid screw",
+    "section_epoxy": "Epoxy",
+    "section_sensor_screws": "Sensor screws, 3 mm longer"
   }
 }

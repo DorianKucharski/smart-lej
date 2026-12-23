@@ -10,10 +10,11 @@
 - All electronics come from one shop (Botland). Only the hose fittings come from Castorama.
 - The sensor is tested at 3.3 V before soldering. If it works, the whole device runs on one voltage, without the step-up converter and the level converter. If it does not, the sensor gets 5 V, which is inside its data sheet range.
 - The step-up converter and the level converter were ordered as a reserve for 36.80 PLN, because a second order would cost delivery and a few days. Both boxes were ordered too.
-- Every part sits in the base of the box, and the lid is a plain plate. The owner asked for this on 2026-12-23. Parts under the lid mean many wires between the lid and the base, and a lid with openings is hard to seal.
-- The box is the bigger Kradex Z76, because the Z75 is too small for this layout. The floor of the base is the front with the display window, and the lid is the back against the hose.
+- Every part sits in the base of the box, and no part is mounted on the lid. The owner asked for this on 2026-12-23. Parts under the lid mean many wires between the lid and the base, and a lid with openings is hard to seal. Since the later decision of the same day, one cable passes through the lid.
+- The box is the bigger Kradex Z76, because the Z75 is too small for this layout. The owner tried the real parts in the Z75 and confirmed it. The floor of the base is the front with the display window, and the lid is the back.
+- The box sits on the flow sensor. The lid is glued with epoxy to the cover of the sensor and held by the cover screws. The base comes off with the four lid screws. The owner proposed it on 2026-12-23. The reasons are in the section "Box on the sensor".
 - The box is sealed with a silicone gasket under the lid, a clear plate over the window, silicone at the cable and epoxy at the switch. It is not filled with resin.
-- The box has no open charging port. The battery is charged through two screw contacts in the end wall, with a USB cable that ends in two clips. The owner proposed two contacts and a home-made cable on 2026-12-23. The USB-C port inside the box stays for new firmware.
+- The box has no open charging port. The battery is charged through two screw contacts in the lower end wall, with a USB cable that ends in two clips. The owner proposed two contacts and a home-made cable on 2026-12-23. The USB-C port inside the box stays for new firmware.
 - The timer starts only on a flow of at least 50 ml in one piece. This keeps the filling of the hose out of the result. After the start, a flow counts from 25 ml in one piece, which keeps the last drops out.
 
 ## Design review on 2026-12-21
@@ -78,9 +79,9 @@ Ways to charge the battery:
 
 | Way | Extra parts | New openings | Verdict |
 |---|---|---|---|
-| Two stainless screws in the end wall as contacts, and a USB cable with two clips | two M3 screws with nuts, two clips, one diode | two holes of 3 mm, each filled by its screw and silicone | chosen. The lid stays closed and the box stays on the hose. A solid screw seals well and can be wiped clean. |
+| Two stainless screws in the end wall as contacts, and a USB cable with two clips | two M3 screws with nuts, two clips, one diode | two holes of 3 mm, each filled by its screw and silicone | chosen. The box stays closed and in its place. A solid screw seals well and can be wiped clean. |
 | Two female pin sockets in the wall and a cable with two pins. This was the first form of the owner's idea. | sockets and pins from a starter kit | two | changed to the screws. A socket is a hole that fills with beer and sugar and cannot be wiped, and the thin spring inside corrodes. Watches put the flat contacts on the watch and the springs in the charger for this reason. |
-| USB-C port of the XIAO, with the lid off | none | none | spare way to charge, and the way for new firmware. The cost is four screws and taking the box off the hose. |
+| USB-C port of the XIAO, with the box open | none | none | spare way to charge, and the way for new firmware. The cost is four screws. |
 | Qi receiver with its coil on the floor under the battery | receiver for 14.00 PLN and a Qi pad | none | possible later. The box charges face down on the pad. Not tested. The size of the coil is not on the shop page, and the coil warms the battery a little. |
 | Magnetic connector glued into a wall | 39.90 PLN | one, filled with epoxy | possible later. It does the same as the screws, for more money. Not tested. |
 | USB-C opening in a wall, with or without a rubber plug | none | one | rejected. It cannot be made tight at home, and beer in the port corrodes the contacts. |
@@ -100,6 +101,33 @@ Why the box is not filled with resin:
 - A potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway.
 - Hot glue over everything is not tight for long, because it does not bond to wire insulation. It is fine for holding wires and the cable. It must not touch the battery, because it is applied hot.
 
+## Box on the sensor, decided on 2026-12-23
+
+The owner tried the real parts and found the bong hard to hold at the angle for drinking. The box was strapped to the hose above the sensor. So the stiff part was the valve, a connector, the sensor, a second connector and then the whole box. The owner proposed to put the box on the sensor. This takes about 14 cm off the stiff part: 11 cm of box and 3 cm of free hose under it.
+
+The owner settled these points:
+
+- The box is the Kradex Z76.
+- The sensor and the two brass connectors are one fixed module. PTFE tape seals the threads, and the flat sides of the nuts are lined up.
+- The lid is glued to the cover of the sensor, the side with the screws and the cable. The flat side with the arrow is flush with the connectors, so a box there would block them. On the cover side there is room, the arrow stays visible and the cable takes the shortest way.
+- The cable is fixed for good, without a plug. No small plug was at hand, and the build should start now.
+
+Three questions were open, and the owner answered them:
+
+| Question | Options | Answer |
+|---|---|---|
+| Where the cable enters the box | through the lid next to the cable exit of the sensor, or through a side wall of the base | through the lid. About 1 cm of cable is outside and nothing hangs loose. The cost is one cable between the lid and the base, with about 8 cm of slack inside. |
+| Where the switch and the charging contacts go | the lower end wall as before, the upper end wall, or a side wall | the lower end wall. Beer drips off below them, and the cable no longer shares that wall. The contacts moved into the freed place. Now 8 mm of wall is between the two holes, and about 10 mm between the nearer hole and the slot. |
+| How the lid is held on the sensor | epoxy alone, hot glue, or epoxy and the cover screws through the lid | epoxy and the cover screws. The screws must be about 3 mm longer, because the lid is 3.15 mm thick. |
+
+What follows from the answers:
+
+- The four lid screws go in through the lid, so their heads are on the sensor side. By the Kradex drawing they are 22.2 mm from the centre line of the lid. A hose of 26 mm reaches 13 mm from it. So a screwdriver should pass beside the hose. Nobody tried it on the real parts.
+- The sensor sits in the middle of the lid, so both connectors stay free.
+- The straps are no longer needed.
+
+Three things are not known. They are the size of the cover screws, the hold of epoxy on the sensor plastic and the side of the cable exit. If no longer screws can be found, the fallback is epoxy and one strap around the box and the sensor, beside the window.
+
 ## Rejected variants
 
 Prices are from the shop pages on 2026-12-21.
@@ -113,6 +141,11 @@ Prices are from the shop pages on 2026-12-21.
 | 1 inch flow sensor ZJ-G1 | 56.90 PLN | 60 pulses per litre, so the time resolution is six times worse |
 | Display, switch and antenna under the lid, USB-C opening in the end wall, in the Kradex Z75. This was the layout until 2026-12-22. | 0 PLN | many wires between the lid and the base, five openings that are hard to seal, and the owner rejected it |
 | Kradex Z75 with every part in the base | 0 PLN | the display and the battery need 80.5 mm between the screw posts, and the box has 72 mm |
+| Box strapped to the hose above the sensor, with the cable through the end wall. This was the layout until the owner tried the parts on 2026-12-23. | 0 PLN | the stiff part of the bong gets about 14 cm longer, and the cable, the contacts and the switch crowd one end wall |
+| Lid glued to the flat side of the sensor, the one with the arrow | 0 PLN | that side is flush with the connectors, so they could not be unscrewed, and the arrow would be hidden |
+| Sensor cable through a side wall of the base | 0 PLN | the cable needs a loop outside the box, where it can catch |
+| Charging contacts in the upper end wall, or the switch in a side wall | 0 PLN | beer that runs down the box stays on them, and the holes spread over more walls |
+| Lid held on the sensor by hot glue alone | 0 PLN | we do not trust it to hold a smooth plastic part under a knock. Not tested. |
 | Sonoff Hydro ONE garden valve with flow meter (SWV-ZFE), which we already own | 0 PLN | made for a water pressure of 0.6 to 8 bar, and the bong gives below 0.1 bar. Its flow meter starts at 2 l/min and the pulses per litre are not published. The maker does not recommend it for drinking water. Its Telink chip has Bluetooth, but new firmware needs the Telink tools and a port by hand, and the device has no display. At 152 x 100 x 46 mm it is bigger than the whole planned box. |
 
 The Hydro ONE values come from the Sonoff help page (https://help.sonoff.tech/docs/SWVZFU-SWVZFE): chip TLSR8656, Zigbee 3.0 and Bluetooth Low Energy, four AA batteries, working water pressure 0.06 to 0.8 MPa, flow meter range 2 to 45 l/min.
@@ -136,12 +169,14 @@ What the Expansion Board did, checked in the Seeed schematic: an ETA1038 convert
 - Nothing in the drink path has a food contact certificate. The sensor is a plastic part made for water, and the alloy of the brass connectors is not stated on the shop page. Brass for garden fittings often contains lead. The contact lasts a few seconds per drink. Rinse everything after use. This risk is the owner's to accept.
 - The layout in the Z76 box is an estimate from the drawing. The battery has only 1 mm of length left, and the antenna has 0.8 mm of height left. The display thickness, the slider height of the switch, the antenna size and the place of the wall ribs are not confirmed.
 - We do not know how many pulses a filling of the funnel gives. It is measured after the build, and the start limit of the timer is set above it.
+- The mount of the box on the sensor was not tried. Not confirmed: the size of the cover screws, the hold of the epoxy and the reach of a screwdriver to the lid screws.
+- The cover screws of the sensor come out once, when the lid is glued on. If the cover moves then, the sensor may leak. A run with water after the glue has cured shows it.
 - The slide switch is held only by glue. It is not a sealed part, so its slot is the weakest seal of the box.
 - In the 5 V version the step-up converter starts together with the XIAO. If the XIAO restarts when it is switched on, a 100 uF capacitor between 3V3 and ground is the fix. Nobody measured this.
 - The battery life of about 20 hours is an estimate and was not measured.
 - The seals were not tested. The test under the tap from wiring.md comes before the first use.
 - Charging through the 5V pad was checked in the schematic only. With the 1N4007 in the wire the charger may get too little voltage.
-- With the lid closed nothing shows the end of charging. The battery level option on pin D2 could show it on the display, but the firmware does not read it yet.
+- With the box closed nothing shows the end of charging. The battery level option on pin D2 could show it on the display, but the firmware does not read it yet.
 - The XIAO lies on the battery, and its charger gets warm. We expect about half a watt. Nobody measured it.
 
 ## Notes about shops
