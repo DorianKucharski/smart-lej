@@ -47,7 +47,8 @@ The sensor gives 360 pulses per litre, so the device also knows the volume. A me
 - [docs/parts.md](docs/parts.md) - parts list with links, prices and availability
 - [docs/wiring.md](docs/wiring.md) - tests before soldering, connections, the layout in the box, the seals and the charging
 - [docs/build-guide.html](docs/build-guide.html) - drawings: the finished device, the wiring, the layout in the box, the seals and the order of the work
-- [tools/build_guide](tools/build_guide) - the script and the page template that make the drawings. Run `python3 tools/build_guide/build_guide.py tools/build_guide/build_guide_template.html docs/build-guide.html` after a change.
+- [docs/build-guide.pl.html](docs/build-guide.pl.html) - the same page in Polish
+- [tools/build_guide](tools/build_guide) - the script, the page template and one file of texts per language (`texts_en.json`, `texts_pl.json`) that make the drawings. After a change run `python3 tools/build_guide/build_guide.py tools/build_guide/build_guide_template.html tools/build_guide/texts_en.json docs/build-guide.html`, and the same command with `texts_pl.json` and `docs/build-guide.pl.html` for the Polish page.
 - [docs/firmware-and-app.md](docs/firmware-and-app.md) - firmware logic, Bluetooth interface, the Android app and how to build both
 - [firmware/beer_bong_timer](firmware/beer_bong_timer) - Arduino sketch for the XIAO ESP32-C3
 - [android](android) - Android app in Kotlin

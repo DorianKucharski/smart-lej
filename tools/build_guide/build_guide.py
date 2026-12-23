@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 
@@ -169,7 +170,7 @@ def nut(y):
     ]
 
 
-def hero():
+def hero(labels):
     out = []
     below = HERO_SHIFT
     box_bottom = HERO_BOX_TOP + HERO_BOX_LENGTH
@@ -208,32 +209,31 @@ def hero():
     cable_start = hero_x(15)
     housing_middle = 204.5 + below
     out.append(path(f'M{cable_start} {box_bottom} C{cable_start} {173.1 + below} 95 {167.1 + below} 95 {183.1 + below} S93 {housing_middle} 87 {housing_middle}', 'cable'))
-    labels = [
-        ('M110 17 H97', 18.3, 'Funnel'),
-        ('M110 44 H76', 45.3, 'Hose, 19 mm inside'),
-        ('M110 79.2 H95.2', 80.5, 'Strap'),
-        ('M110 104 H92.5', 105.3, 'Box, 110 x 60 x 28 mm'),
-        ('M110 136.1 H74.6', 137.4, 'Display behind a sealed window'),
-        ('M110 157 H95.2', 158.3, 'Strap'),
-        (f'M110 {172.1 + below} H90', 173.4 + below, 'Sensor cable'),
-        (f'M110 {180.6 + below} H78.6', 181.9 + below, 'Brass connector'),
-        (f'M110 {housing_middle} H87.6', housing_middle + 1.3, 'Flow sensor FS300A'),
-        (f'M110 {233 + below} H78.6', 234.3 + below, 'Brass connector'),
-        (f'M110 {245.2 + below} H81.2', 246.5 + below, 'Hose clamp'),
-        (f'M110 {253 + below} H75.6', 254.3 + below, 'Hose piece, about 4 cm'),
-        (f'M110 {286 + below} H77.6', 287.3 + below, 'Valve'),
-        (f'M110 {298 + below} H72.6', 299.3 + below, 'To the mouth'),
+    right_labels = [
+        ('M110 17 H97', 18.3, labels['hero_funnel']),
+        ('M110 44 H76', 45.3, labels['hero_hose']),
+        ('M110 79.2 H95.2', 80.5, labels['hero_strap']),
+        ('M110 104 H92.5', 105.3, labels['hero_box']),
+        ('M110 136.1 H74.6', 137.4, labels['hero_display']),
+        ('M110 157 H95.2', 158.3, labels['hero_strap']),
+        (f'M110 {172.1 + below} H90', 173.4 + below, labels['hero_sensor_cable']),
+        (f'M110 {180.6 + below} H78.6', 181.9 + below, labels['hero_brass_connector']),
+        (f'M110 {housing_middle} H87.6', housing_middle + 1.3, labels['hero_flow_sensor']),
+        (f'M110 {233 + below} H78.6', 234.3 + below, labels['hero_brass_connector']),
+        (f'M110 {245.2 + below} H81.2', 246.5 + below, labels['hero_hose_clamp']),
+        (f'M110 {253 + below} H75.6', 254.3 + below, labels['hero_hose_piece']),
+        (f'M110 {286 + below} H77.6', 287.3 + below, labels['hero_valve']),
+        (f'M110 {298 + below} H72.6', 299.3 + below, labels['hero_mouth']),
     ]
-    for lead, y, label in labels:
+    for lead, y, label in right_labels:
         out.append(path(lead, 'lead'))
         out.append(text(112, y, label))
-    out.append(text(112, housing_middle + 6, 'arrow points down', 't-s muted'))
+    out.append(text(112, housing_middle + 6, labels['hero_arrow_down'], 't-s muted'))
     out.append(path(f'M26 {box_bottom + 0.8} H46.6', 'lead'))
-    out.append(text(25, box_bottom + 2.1, 'Slide switch', '', 'end'))
+    out.append(text(25, box_bottom + 2.1, labels['hero_switch'], '', 'end'))
     left_contact_edge = hero_x(CONTACT_PLUS_ACROSS) - CONTACT_NUT_WIDTH / 2
     out.append(path(f'M26 {box_bottom + 4.6} H{left_contact_edge - 0.4}', 'lead'))
-    out.append(text(25, box_bottom + 5.9, 'Charging', '', 'end'))
-    out.append(text(25, box_bottom + 9.6, 'contacts', '', 'end'))
+    out += [text(25, box_bottom + 5.9 + index * 3.7, line, '', 'end') for index, line in enumerate(labels['hero_contacts'])]
     return '\n'.join(out)
 
 
@@ -276,17 +276,17 @@ def posts():
     return floor_posts + screw_posts
 
 
-def display_on_plan():
+def display_on_plan(labels):
     board = [
         plan_rect(DISPLAY, 'p-oled o', 0.5),
         plan_rect(WINDOW, 'p-glass winmark', 0.5),
     ]
     pads = [plan_circ(48.7, pad_across, 0.65, 'p-pad') for pad_across in (23.94, 26.48, 29.02, 31.56)]
-    labels = [
-        plan_text(32.9, 27.75, 'window', 't-s on-dark', 'middle'),
-        plan_text(23.6, 27.75, 'Display, glass down', 't-s on-dark', 'middle'),
+    names = [
+        plan_text(32.9, 27.75, labels['plan_window'], 't-s on-dark', 'middle'),
+        plan_text(23.6, 27.75, labels['plan_display'], 't-s on-dark', 'middle'),
     ]
-    return board + pads + labels
+    return board + pads + names
 
 
 def contact_on_plan(across):
@@ -302,18 +302,18 @@ def contacts_on_plan():
     return contact_on_plan(CONTACT_MINUS_ACROSS) + contact_on_plan(CONTACT_PLUS_ACROSS)
 
 
-def sensor_end_labels():
+def sensor_end_labels(labels):
     contacts_middle = plan_x((CONTACT_MINUS_ACROSS + CONTACT_PLUS_ACROSS) / 2)
     box_middle = PLAN_LEFT + OUTER_WIDTH / 2
     return [
-        text(contacts_middle, 131.4, 'Charging contacts', '', 'middle'),
-        text(box_middle, 134.6, 'sensor end', 't-s muted', 'middle'),
+        text(contacts_middle, 131.4, labels['plan_contacts'], '', 'middle'),
+        text(box_middle, 134.6, labels['plan_sensor_end'], 't-s muted', 'middle'),
         plan_text(0.6, CONTACT_MINUS_ACROSS + 3.4, '-', 'mono t-s'),
         plan_text(0.6, CONTACT_PLUS_ACROSS + 3.4, '+', 'mono t-s'),
     ]
 
 
-def charging_wires():
+def charging_wires(labels):
     five_volt_along = XIAO[0] + PAD_OFFSETS[0]
     five_volt_pad_across = XIAO[2] + PAD_INSET
     diode_from, diode_to = 23.5, 27.5
@@ -323,7 +323,7 @@ def charging_wires():
         plan_line([(diode_along, diode_from), (diode_along, 16.5), (10, 13.3), (five_volt_along, 13.3), (five_volt_along, five_volt_pad_across - 0.7)], 'wire w-red'),
         rect(plan_x(diode_from), plan_y(diode_along) - 0.9, diode_to - diode_from, 1.8, 'p-plastic o', 0.3),
         rect(plan_x(diode_from) + 0.5, plan_y(diode_along) - 0.9, 0.7, 1.8, 'p-light'),
-        plan_text(8.4, 25.5, 'diode, stripe to the XIAO', 't-xs muted', 'middle'),
+        plan_text(8.4, 25.5, labels['plan_diode'], 't-xs muted', 'middle'),
         plan_line([(CONTACT_HEAD_HEIGHT, CONTACT_MINUS_ACROSS), (3.6, 13.95)], 'wire w-black'),
         plan_circ(3.6, 13.95, 0.6, 'dot-black'),
     ]
@@ -371,7 +371,7 @@ def xiao_on_plan(labelled):
     return board + pin_pads + underside
 
 
-def inside():
+def inside(labels):
     out = []
     left_pad_across = XIAO[2] + PAD_INSET
     right_pad_across = XIAO[3] - PAD_INSET
@@ -380,23 +380,23 @@ def inside():
     pulse_along = XIAO[0] + PAD_OFFSETS[1]
     box_middle = PLAN_LEFT + OUTER_WIDTH / 2
 
-    out.append(text(box_middle, 4.6, 'Inside the base, seen from the back', 'hd', 'middle'))
-    out.append(text(box_middle, 8, 'far end, towards the funnel', 't-s muted', 'middle'))
+    out.append(text(box_middle, 4.6, labels['plan_title'], 'hd', 'middle'))
+    out.append(text(box_middle, 8, labels['plan_far_end'], 't-s muted', 'middle'))
 
     out += cable_on_plan()
     out += base_frame()
     out.append(rect(plan_x(INNER_WIDTH - 0.8), plan_y(ANTENNA[1]), 0.6, ANTENNA[1] - ANTENNA[0], 'antfill'))
-    out += display_on_plan()
+    out += display_on_plan(labels)
     out.append(plan_rect(BATTERY, 'p-batt o', 1.5))
     out.append(plan_rect(BATTERY_TAB, 'batt-tab'))
-    out.append(plan_text(92, 27.8, 'Li-Pol battery', '', 'middle'))
-    out.append(plan_text(89.2, 27.8, 'up to 52.5 x 35, 9.5 high', 't-s muted', 'middle'))
-    out.append(plan_text(86.8, 27.8, 'on double-sided tape', 't-s muted', 'middle'))
+    out.append(plan_text(92, 27.8, labels['plan_battery'], '', 'middle'))
+    out.append(plan_text(89.2, 27.8, labels['plan_battery_size'], 't-s muted', 'middle'))
+    out.append(plan_text(86.8, 27.8, labels['plan_battery_tape'], 't-s muted', 'middle'))
     out += posts()
     out += switch_on_plan()
     out += contacts_on_plan()
-    out += sensor_end_labels()
-    out += charging_wires()
+    out += sensor_end_labels(labels)
+    out += charging_wires(labels)
 
     out.append(plan_line([(51.9, 40.5), (50.95, 40.5), (50.95, 42.8), (11.5, 42.8), (8, 41)], 'wire w-red'))
     out.append(plan_line([(8, 43.54), (11, 44.2), (69.7, 44.2), (69.7, XIAO[3])], 'wire w-red'))
@@ -412,47 +412,45 @@ def inside():
     out.append(plan_line([(51.9, 28), (BAT_MINUS_PAD[0] - 0.7, BAT_MINUS_PAD[1] + 0.1)], 'wire w-black hid'))
     out.append(plan_line([(0, 15), (7, 11.5), (59.6, 11.5), (59.6, 37.4), (pulse_along, 37.4), (pulse_along, right_pad_across + 0.7)], 'wire w-yellow'))
 
-    out += callout(['Screw post (four)'], 29.5, 17.7, 'end', f'M30.1 17.1 H{plan_x(5.4) - 3.4}')
-    out += callout(['XIAO on the battery,', 'on foam tape'], 29.5, 52.1, 'end', f'M30.1 51.5 H{plan_x(XIAO[2]) - 0.3}')
-    out += callout(['USB port. The plug comes', 'in over the display'], 29.5, 63.7, 'end', f'M30.1 63.1 H{plan_x(USB_PORT[2]) - 0.3}')
-    out += callout(['Sensor wires go up', 'the left side'], 29.5, 77.2, 'end', f'M30.1 76.6 H{plan_x(10.6) - 0.4}')
-    out += callout(['Floor post, stays (four)'], 29.5, 82.5, 'end', f'M30.1 81.9 H{plan_x(5.6) - 3.3}')
-    out += callout(['10 kΩ between yellow', 'and red'], 29.5, 103.9, 'end', f'M30.1 103.3 H{plan_x(10.15) - 0.3}')
-    out += callout(['Sensor cable. Hole of', 'about 4 mm, sealed', 'with silicone'], 29.5, 121.2, 'end', f'M30.1 123 H{plan_x(15) - 1}')
+    out += callout(labels['plan_screw_post'], 29.5, 17.7, 'end', f'M30.1 17.1 H{plan_x(5.4) - 3.4}')
+    out += callout(labels['plan_xiao'], 29.5, 52.1, 'end', f'M30.1 51.5 H{plan_x(XIAO[2]) - 0.3}')
+    out += callout(labels['plan_usb_port'], 29.5, 63.7, 'end', f'M30.1 63.1 H{plan_x(USB_PORT[2]) - 0.3}')
+    out += callout(labels['plan_sensor_wires'], 29.5, 77.2, 'end', f'M30.1 76.6 H{plan_x(10.6) - 0.4}')
+    out += callout(labels['plan_floor_post'], 29.5, 82.5, 'end', f'M30.1 81.9 H{plan_x(5.6) - 3.3}')
+    out += callout(labels['plan_resistor'], 29.5, 103.9, 'end', f'M30.1 103.3 H{plan_x(10.15) - 0.3}')
+    out += callout(labels['plan_cable_hole'], 29.5, 121.2, 'end', f'M30.1 123 H{plan_x(15) - 1}')
 
-    out += callout(['Antenna cable'], 92.6, 56.9, None, f'M92 56.3 H{plan_x(50.15) + 0.5}')
-    out += callout(['Display pads, on this edge'], 92.6, 68.5, None, f'M92 67.9 H{plan_x(31.56) + 0.9}')
-    out += callout(['Window, about 24 x 13.', 'Cut it from this side'], 92.6, 78.6, None, f'M92 78 H{plan_x(WINDOW[3]) + 0.3}')
-    out += callout(['Ribs under the antenna,', 'cut off'], 92.6, 85.9, None, f'M92 85.3 H{plan_x(INNER_WIDTH) + 0.2}')
-    out += callout(['Two red wires between', 'battery, switch and XIAO'], 92.6, 93.2, None, f'M92 92.6 H{plan_x(44.2) + 0.5}')
-    out += callout(['Antenna on the side wall,', '40 x 20'], 92.6, 101.2, None, f'M92 100.6 H{plan_x(INNER_WIDTH) + 0.2}')
-    out += callout(['Slide switch in epoxy.', 'The slider goes through', 'the end wall'], 92.6, 123.2, None, f'M92 122.6 H78 L{plan_x(SWITCH_KNOB[1]) + 0.3} 120.6')
+    out += callout(labels['plan_antenna_cable'], 92.6, 56.9, None, f'M92 56.3 H{plan_x(50.15) + 0.5}')
+    out += callout(labels['plan_display_pads'], 92.6, 68.5, None, f'M92 67.9 H{plan_x(31.56) + 0.9}')
+    out += callout(labels['plan_window_cut'], 92.6, 78.6, None, f'M92 78 H{plan_x(WINDOW[3]) + 0.3}')
+    out += callout(labels['plan_ribs'], 92.6, 85.9, None, f'M92 85.3 H{plan_x(INNER_WIDTH) + 0.2}')
+    out += callout(labels['plan_battery_wires'], 92.6, 93.2, None, f'M92 92.6 H{plan_x(44.2) + 0.5}')
+    out += callout(labels['plan_antenna'], 92.6, 101.2, None, f'M92 100.6 H{plan_x(INNER_WIDTH) + 0.2}')
+    out += callout(labels['plan_switch'], 92.6, 123.2, None, f'M92 122.6 H78 L{plan_x(SWITCH_KNOB[1]) + 0.3} 120.6')
     return '\n'.join(out)
 
 
-def bay():
+def bay(labels):
     out = []
     out += cable_on_plan()
     out += base_frame()
-    out += display_on_plan()
+    out += display_on_plan(labels)
     out += posts()
     out += switch_on_plan()
     out += contacts_on_plan()
-    out += sensor_end_labels()
+    out += sensor_end_labels(labels)
     out.append(plan_rect(STEP_UP, 'p-board o', 0.4))
-    out.append(plan_text(15.4, 23, 'step-', 't-xs on-dark', 'middle'))
-    out.append(plan_text(13.6, 23, 'up', 't-xs on-dark', 'middle'))
+    out += [plan_text(15.4 - index * 1.8, 23, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_step_up_board'])]
     out.append(plan_rect(LEVEL_CONVERTER, 'p-board o', 0.4))
-    out.append(plan_text(16.6, 34.5, 'level', 't-xs on-dark', 'middle'))
-    out.append(plan_text(14.8, 34.5, 'converter', 't-xs on-dark', 'middle'))
-    out += callout(['Step-up converter,', '9 x 11.5, flat on', 'the floor'], 29.5, 101.2, 'end', f'M30.1 100.6 H{plan_x(STEP_UP[2]) - 0.3}')
-    out += callout(['Sensor cable'], 29.5, 123.6, 'end', f'M30.1 123 H{plan_x(15) - 1}')
-    out += callout(['Level converter, 13 x 10,', 'flat on the floor'], 92.6, 101.2, None, f'M92 100.6 H{plan_x(LEVEL_CONVERTER[3]) + 0.3}')
-    out += callout(['Slide switch'], 92.6, 123.2, None, f'M92 122.6 H78 L{plan_x(SWITCH_KNOB[1]) + 0.3} 120.6')
+    out += [plan_text(16.6 - index * 1.8, 34.5, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_level_board'])]
+    out += callout(labels['bay_step_up'], 29.5, 101.2, 'end', f'M30.1 100.6 H{plan_x(STEP_UP[2]) - 0.3}')
+    out += callout(labels['bay_cable'], 29.5, 123.6, 'end', f'M30.1 123 H{plan_x(15) - 1}')
+    out += callout(labels['bay_level'], 92.6, 101.2, None, f'M92 100.6 H{plan_x(LEVEL_CONVERTER[3]) + 0.3}')
+    out += callout(labels['bay_switch'], 92.6, 123.2, None, f'M92 122.6 H78 L{plan_x(SWITCH_KNOB[1]) + 0.3} 120.6')
     return '\n'.join(out)
 
 
-def section():
+def section(labels):
     out = []
     outer_right = SECTION_LEFT + OUTER_LENGTH
     lid_bottom = section_y(INNER_HEIGHT)
@@ -474,16 +472,16 @@ def section():
     out.append(path(f'M{SECTION_LEFT} {lid_bottom} H{SECTION_LEFT + END_WALL} M{outer_right - END_WALL} {lid_bottom} H{outer_right}', 'gasket'))
 
     out.append(section_rect(DISPLAY[0], DISPLAY[1], 0, 4, 'p-oled o', 0.3))
-    out.append(text(section_x(36), section_y(1.3), 'display', 't-s on-dark', 'middle'))
+    out.append(text(section_x(36), section_y(1.3), labels['section_display'], 't-s on-dark', 'middle'))
     out.append(section_rect(BATTERY[0], BATTERY[1], 0, 0.5, 'foam'))
     out.append(section_rect(BATTERY[0], BATTERY[1], 0.5, 10, 'p-batt o', 0.8))
-    out.append(text(section_x(84), section_y(4.4), 'battery, up to 9.5 high', '', 'middle'))
+    out.append(text(section_x(84), section_y(4.4), labels['section_battery'], '', 'middle'))
     out.append(section_rect(XIAO[0] + 0.5, XIAO[1] - 0.5, 10, 12, 'foam'))
     out.append(section_rect(XIAO[0], XIAO[1], 12, 13, 'p-pcb'))
     out.append(section_rect(USB_PORT[0], USB_PORT[1], 13, usb_top, 'p-metal o', 0.3))
     out.append(section_rect(61, 70, 13, 15.3, 'chip'))
     out.append(section_rect(27.4, USB_PORT[0], 11.35, 17.85, 'ghostplug', 1))
-    out.append(text(section_x(39.4), section_y(13.9), 'USB-C plug, lid off', 't-s muted', 'middle'))
+    out.append(text(section_x(39.4), section_y(13.9), labels['section_usb_plug'], 't-s muted', 'middle'))
 
     out.append(section_rect(0, 6.5, switch_slot[0], switch_slot[1], 'p-light o', 0.2))
     out.append(rect(SECTION_LEFT - 1.6, section_y(12.65), END_WALL + 1.6, 1.3, 'knob o', 0.2))
@@ -494,45 +492,61 @@ def section():
     out.append(rect(SECTION_LEFT, contact_middle - CONTACT_SHANK_WIDTH / 2, END_WALL, CONTACT_SHANK_WIDTH, 'p-metal'))
     out.append(rect(section_x(0), contact_middle - CONTACT_HEAD_WIDTH / 2, CONTACT_HEAD_HEIGHT, CONTACT_HEAD_WIDTH, 'p-metal o', 0.6))
     contact_label_right = SECTION_LEFT - CONTACT_NUT_LENGTH - 0.8
-    out.append(text(contact_label_right, contact_middle - 0.4, 'Charging', '', 'end'))
-    out.append(text(contact_label_right, contact_middle + 1.9, 'contact', '', 'end'))
+    out += [text(contact_label_right, contact_middle - 0.4 + index * 2.3, line, '', 'end') for index, line in enumerate(labels['section_contact'])]
 
     height_line = section_x(16)
     out.append(path(f'M{height_line} {lid_bottom} V{SECTION_FLOOR} M{height_line - 0.75} {lid_bottom} H{height_line + 0.75} M{height_line - 0.75} {SECTION_FLOOR} H{height_line + 0.75}', 'dimline'))
-    out.append(text(height_line - 0.6, section_y(11.3), '22.65', 'mono t-s dim', 'middle', -90))
+    out.append(text(height_line - 0.6, section_y(11.3), labels['section_inner_height'], 'mono t-s dim', 'middle', -90))
     free_line = section_x(56)
     out.append(path(f'M{free_line} {lid_bottom} V{section_y(usb_top)} M{free_line - 0.7} {lid_bottom} H{free_line + 0.7} M{free_line - 0.7} {section_y(usb_top)} H{free_line + 0.7}', 'dimline'))
-    out.append(text(free_line + 1.3, section_y(18.9), '6.4 free', 'mono t-s dim'))
+    out.append(text(free_line + 1.3, section_y(18.9), labels['section_free_height'], 'mono t-s dim'))
     out.append(path(f'M{outer_right + 4} {lid_top} V{floor_bottom} M{outer_right + 3.2} {lid_top} H{outer_right + 4.8} M{outer_right + 3.2} {floor_bottom} H{outer_right + 4.8}', 'dimline'))
-    out.append(text(outer_right + 6.3, (lid_top + floor_bottom) / 2, '28.3', 'mono t-s dim', 'middle', -90))
+    out.append(text(outer_right + 6.3, (lid_top + floor_bottom) / 2, labels['section_outer_height'], 'mono t-s dim', 'middle', -90))
     out.append(path(f'M{section_x(0)} 57 H{section_x(INNER_LENGTH)} M{section_x(0)} 56.2 V57.8 M{section_x(INNER_LENGTH)} 56.2 V57.8', 'dimline'))
-    out.append(text(section_x(INNER_LENGTH / 2), 59.8, '105.4 inside', 'mono t-s dim', 'middle'))
+    out.append(text(section_x(INNER_LENGTH / 2), 59.8, labels['section_inner_length'], 'mono t-s dim', 'middle'))
 
-    out.append(text(section_x(84), 18.8, 'back, against the hose', 't-s muted', 'middle'))
-    out.append(text(section_x(84), 52.6, 'front', 't-s muted', 'middle'))
-    out += callout(['XIAO on foam tape'], section_x(66), 9, 'middle', f'M{section_x(66)} 10.2 V{section_y(15.5)}')
-    out += callout(['Lid, a plain plate'], section_x(34), 13.4, 'middle', f'M{section_x(34)} 14.6 V{lid_top - 0.3}')
-    out += callout(['Clear plate, glued over the window'], section_x(33.5), 53.6, 'middle', f'M{section_x(33.5)} 51.6 V{floor_bottom + 1.1}')
+    out.append(text(section_x(84), 18.8, labels['section_back'], 't-s muted', 'middle'))
+    out.append(text(section_x(84), 52.6, labels['section_front'], 't-s muted', 'middle'))
+    out += callout(labels['section_xiao'], section_x(66), 9, 'middle', f'M{section_x(66)} 10.2 V{section_y(15.5)}')
+    out += callout(labels['section_lid'], section_x(34), 13.4, 'middle', f'M{section_x(34)} 14.6 V{lid_top - 0.3}')
+    out += callout(labels['section_plate'], section_x(33.5), 53.6, 'middle', f'M{section_x(33.5)} 51.6 V{floor_bottom + 1.1}')
     out.append(path(f'M18 {lid_bottom} H19.6', 'lead'))
-    out.append(text(17.5, lid_bottom + 0.6, 'Silicone gasket', '', 'end'))
-    out.append(text(17.5, section_y(11.4), 'Slide switch', '', 'end'))
-    out.append(text(2, section_y(8.2), 'Sensor cable', ''))
+    out.append(text(17.5, lid_bottom + 0.6, labels['section_gasket'], '', 'end'))
+    out.append(text(17.5, section_y(11.4), labels['section_switch'], '', 'end'))
+    out.append(text(2, section_y(8.2), labels['section_cable'], ''))
     return '\n'.join(out)
 
 
-def build(template_path, output_path):
+def markers_in(template):
+    return set(re.findall(r'@@([A-Za-z0-9_]+)@@', template))
+
+
+def filled(template, replacements):
+    page = template
+    for marker, value in replacements.items():
+        page = page.replace(f'@@{marker}@@', value)
+    return page
+
+
+def build(template_path, texts_path, output_path):
     with open(template_path, encoding='utf-8') as handle:
-        page = handle.read()
-    replacements = {
-        '@@HERO@@': hero(),
-        '@@INSIDE@@': inside(),
-        '@@SECTION@@': section(),
-        '@@BAY@@': bay(),
+        template = handle.read()
+    with open(texts_path, encoding='utf-8') as handle:
+        texts = json.load(handle)
+    labels = texts['figures']
+    figures = {
+        'HERO': hero(labels),
+        'INSIDE': inside(labels),
+        'SECTION': section(labels),
+        'BAY': bay(labels),
     }
-    for marker, svg in replacements.items():
-        page = page.replace(marker, svg)
+    replacements = {**texts['page'], **figures}
+    markers_without_text = markers_in(template) - set(replacements)
+    texts_without_marker = set(replacements) - markers_in(template)
+    if markers_without_text or texts_without_marker:
+        raise SystemExit(f'markers without a text: {sorted(markers_without_text)}, texts without a marker: {sorted(texts_without_marker)}')
     with open(output_path, 'w', encoding='utf-8') as handle:
-        handle.write(page)
+        handle.write(filled(template, replacements))
 
 
-build(sys.argv[1], sys.argv[2])
+build(sys.argv[1], sys.argv[2], sys.argv[3])

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budowa stopera do beer bonga</title>
+<meta name="claude:search" content="Rysunki montażowe hobbystycznego stopera do beer bonga: czujnik przepływu na wężu, mała płytka ESP32, wyświetlacz i akumulator w szczelnej plastikowej obudowie. Strona pokazuje schemat połączeń i rysunki w skali z miejscem każdej części w korpusie obudowy. Opisuje też uszczelnienie obudowy przed piwem, ładowanie akumulatora przez dwa styki śrubowe i kolejność prac. Wygląda jak arkusz rysunku technicznego. Inne nazwy: instrukcja montażu, plan połączeń.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #e8ecf0;
+  --sheet: #f9fafc;
+  --ink: #15202b;
+  --muted: #53606d;
+  --rule: #c3ccd5;
+  --accent: #1f62c0;
+  --warn: #a8480c;
+  --w-red: #d0382c;
+  --w-black: #1b1e22;
+  --w-yellow: #dba200;
+  --w-blue: #2a72d8;
+  --w-green: #1f9158;
+  --w-orange: #e0781a;
+  --pcb: #223340;
+  --on-dark: #edf2f6;
+  --batt: #cbd5df;
+  --oled: #2a4d89;
+  --board: #2b6a4c;
+  --metal: #b4bdc6;
+  --brass: #caa650;
+  --plastic: #262b31;
+  --hose: #c6d5e0;
+  --wall: #4a525c;
+  --floor: #f0f3f6;
+  --glass: #0a0f14;
+  --digits: #8fe1ff;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 26px;
+}
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.lead { margin: 0; max-width: 64ch; font-size: 19px; }
+section { display: flex; flex-direction: column; gap: 22px; }
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+p { margin: 0; max-width: 68ch; }
+.fig { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.sheet svg { display: block; width: 100%; height: auto; }
+.sheet.wide svg { min-width: 780px; }
+.sheet.mid svg { min-width: 560px; }
+.sheet.narrow { max-width: 760px; }
+figcaption { font-size: 15px; color: var(--muted); max-width: 78ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: 36px;
+  align-items: start;
+}
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notes li { padding-left: 16px; border-left: 3px solid var(--rule); max-width: 46ch; }
+.tablewrap { overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  font-size: 15.5px;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  text-align: left;
+  padding: 8px 14px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+th {
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+.sw {
+  display: inline-block;
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.sw.red { background: var(--w-red); }
+.sw.black { background: var(--w-black); }
+.sw.yellow { background: var(--w-yellow); }
+.sw.blue { background: var(--w-blue); }
+.sw.green { background: var(--w-green); }
+.sw.part { background: #e8d5a8; outline: 1px solid var(--ink); }
+.mono { font-family: var(--font-mono); font-size: .92em; }
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 78ch;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  padding-top: 3px;
+}
+.caution {
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  background: #fbf1e8;
+  max-width: 78ch;
+}
+.checks { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 78ch; }
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+footer p { max-width: 90ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 800px) {
+  .split { grid-template-columns: 1fr; }
+  .page { gap: 44px; }
+}
+
+svg text { fill: var(--ink); font-family: var(--font-body); }
+svg .o { stroke: var(--ink); }
+svg .wire { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .w-red { stroke: var(--w-red); }
+svg .w-black { stroke: var(--w-black); }
+svg .w-yellow { stroke: var(--w-yellow); }
+svg .w-blue { stroke: var(--w-blue); }
+svg .w-green { stroke: var(--w-green); }
+svg .w-orange { stroke: var(--w-orange); }
+svg .hid { stroke-dasharray: var(--dash); }
+svg .w-black.hid { stroke: #b9c2cb; }
+svg .dot-red { fill: var(--w-red); }
+svg .dot-black { fill: var(--w-black); }
+svg .dot-yellow { fill: var(--w-yellow); }
+svg .dot-orange { fill: var(--w-orange); }
+svg .lead { fill: none; stroke: var(--accent); }
+svg .on-dark { fill: var(--on-dark); }
+svg .dim-pin { fill: #8fa0ae; }
+svg .muted { fill: var(--muted); }
+svg .mono { font-family: var(--font-mono); font-weight: 500; }
+svg .hd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+svg .digits { font-family: var(--font-mono); font-weight: 500; fill: var(--digits); }
+svg .p-none { fill: none; }
+svg .p-pcb { fill: var(--pcb); }
+svg .p-batt { fill: var(--batt); }
+svg .p-oled { fill: var(--oled); }
+svg .p-board { fill: var(--board); }
+svg .p-metal { fill: var(--metal); }
+svg .p-brass { fill: var(--brass); }
+svg .p-plastic { fill: var(--plastic); }
+svg .p-hose { fill: var(--hose); }
+svg .p-wall { fill: var(--wall); }
+svg .p-floor { fill: var(--floor); }
+svg .p-glass { fill: var(--glass); }
+svg .p-pad { fill: #e2bb55; }
+svg .p-light { fill: #e4e8ec; }
+svg .under-pad { stroke: var(--on-dark); stroke-dasharray: var(--dash); }
+svg .win { stroke: #5c6670; }
+svg .knob { fill: #d5dbe1; }
+svg .tie { fill: #dfe3e7; }
+svg .cable { fill: none; stroke: #3a4149; stroke-linecap: round; }
+svg .arrow { fill: none; stroke: #f2f5f7; stroke-linecap: round; stroke-linejoin: round; }
+svg .handle { fill: #d0453a; }
+svg .post { fill: #7d8791; }
+svg .cut { fill: none; stroke: var(--warn); stroke-dasharray: var(--dash); }
+svg .batt-tab { fill: #aab5c0; }
+svg .ribbon { fill: none; stroke: var(--muted); stroke-dasharray: var(--dash); }
+svg .socket { fill: #e2bb55; stroke: var(--on-dark); }
+svg .resistor { fill: #e8d5a8; }
+svg .rlead { fill: none; stroke: var(--ink); }
+svg .foam { fill: #9aa5b0; }
+svg .chip { fill: #6f7c88; }
+svg .ghostplug { fill: none; stroke: var(--muted); stroke-dasharray: var(--dash); }
+svg .dimline { fill: none; stroke: var(--accent); }
+svg .dim { fill: var(--accent); }
+svg .pinline { fill: none; stroke: var(--muted); }
+svg .fpost { fill: #a9b2bb; }
+svg .winmark { stroke: var(--digits); stroke-dasharray: var(--dash); }
+svg .antfill { fill: var(--accent); }
+svg .coax { fill: none; stroke: var(--accent); }
+svg .plate { fill: #9fd4ee; stroke: var(--accent); }
+svg .gasket { fill: none; stroke: var(--w-orange); }
+
+svg.px { stroke-width: 1.5; --dash: 6 5; }
+svg.px text { font-size: 13.5px; }
+svg.px .t-s { font-size: 11.5px; }
+svg.px .t-xs { font-size: 10.5px; }
+svg.px .wire { stroke-width: 3.4; }
+svg.px .rlead { stroke-width: 2; }
+svg.px .digits { font-size: 22px; }
+
+svg.mm { stroke-width: 2; --dash: 9 7; }
+svg.mm text { font-size: 17.5px; }
+svg.mm .t-s { font-size: 15px; }
+svg.mm .t-xs { font-size: 13.5px; }
+svg.mm .hd { font-size: 22px; }
+svg.mm .wire { stroke-width: 5; }
+svg.mm .lead { stroke-width: 1.6; }
+svg.mm .cable { stroke-width: 15; }
+svg.mm .digits { font-size: 52px; }
+svg.mm .dimline { stroke-width: 1.6; }
+svg.mm .coax { stroke-width: 5; }
+svg.mm .gasket { stroke-width: 6; }
+
+svg.hero { stroke-width: 4.5; --dash: 20 15; }
+svg.hero text { font-size: 37px; }
+svg.hero .t-s { font-size: 32px; }
+svg.hero .lead { stroke-width: 3; }
+svg.hero .cable { stroke-width: 18; }
+svg.hero .arrow { stroke-width: 9; }
+svg.hero .digits { font-size: 64px; }
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="top">
+  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-23</p>
+  <h1>Jak złożyć stoper</h1>
+  <p class="lead">Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko to zwykła płytka na silikonowej uszczelce. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w ściance czołowej. Rysunki pokazują wersję prostą, z czujnikiem przepływu zasilanym napięciem 3,3 V. Wszystkie wymiary są w milimetrach.</p>
+</header>
+
+<section id="device">
+  <h2>Gotowe urządzenie</h2>
+  <div class="split">
+    <figure class="fig">
+      <div class="sheet">
+        <svg class="hero" viewBox="0 0 1720 3360" role="img" aria-label="Widok beer bonga z przodu. Od góry: lejek, wąż i obudowa z okienkiem wyświetlacza, przypięta opaskami do węża. Na dolnym końcu obudowy są przełącznik suwakowy i dwa styki ładowania. Niżej jest czujnik przepływu między dwiema złączkami mosiężnymi, krótki kawałek węża i zawór.">
+<path class="p-hose o" d="M220 60 H1020 L750 360 H490 Z"/>
+<rect class="p-hose" x="490" y="360" width="260" height="140"/>
+<path class="p-none o" d="M490 360 V500 M750 360 V500"/>
+<path class="p-none o" d="M470 500 q75 -30 150 0 t150 0"/>
+<path class="p-none o" d="M470 570 q75 -30 150 0 t150 0"/>
+<rect class="p-hose" x="490" y="570" width="260" height="1359"/>
+<path class="p-none o" d="M490 570 V1929 M750 570 V1929"/>
+<rect class="p-plastic o" x="320.5" y="620" width="599" height="1099" rx="30"/>
+<rect class="p-glass win" x="500" y="1296" width="240" height="130" rx="8"/>
+<text class="digits" x="620" y="1386" text-anchor="middle">4.82 s</text>
+<rect class="tie o" x="310.5" y="768" width="619" height="48" rx="6"/>
+<rect class="tie o" x="913.5" y="762" width="32" height="60" rx="5"/>
+<rect class="tie o" x="310.5" y="1546" width="619" height="48" rx="6"/>
+<rect class="tie o" x="913.5" y="1540" width="32" height="60" rx="5"/>
+<rect class="knob o" x="472.5" y="1719" width="30" height="15" rx="3"/>
+<rect class="p-metal o" x="670" y="1719" width="55" height="95" rx="16"/>
+<rect class="p-metal o" x="560" y="1719" width="55" height="95" rx="16"/>
+<rect class="p-metal o" x="475" y="1864" width="290" height="45" rx="4"/>
+<rect class="p-metal o" x="435" y="1859" width="40" height="55" rx="4"/>
+<polygon class="p-brass o" points="480,1929 760,1929 780,1954 780,2044 760,2069 480,2069 460,2044 460,1954"/>
+<path class="p-none o" d="M540 1929 V2069 M700 1929 V2069"/>
+<rect class="p-plastic o" x="470" y="2069" width="300" height="440" rx="15"/>
+<rect class="p-plastic o" x="440" y="2169" width="360" height="240" rx="30"/>
+<rect class="p-plastic o" x="800" y="2239" width="70" height="110" rx="10"/>
+<path class="arrow" d="M620 2219 V2339 M586 2301 L620 2343 L654 2301"/>
+<polygon class="p-brass o" points="480,2509 760,2509 780,2534 780,2624 760,2649 480,2649 460,2624 460,2534"/>
+<path class="p-none o" d="M540 2509 V2649 M700 2509 V2649"/>
+<rect class="p-hose" x="490" y="2649" width="260" height="240"/>
+<path class="p-none o" d="M490 2649 V2889 M750 2649 V2889"/>
+<rect class="p-metal o" x="475" y="2679" width="290" height="45" rx="4"/>
+<rect class="p-metal o" x="765" y="2674" width="40" height="55" rx="4"/>
+<rect class="p-metal o" x="475" y="2814" width="290" height="45" rx="4"/>
+<rect class="p-metal o" x="765" y="2809" width="40" height="55" rx="4"/>
+<rect class="p-metal o" x="470" y="2889" width="300" height="260" rx="30"/>
+<circle class="p-metal o" cx="620" cy="3019" r="100"/>
+<path class="handle o" d="M620 2987 L990 2929 L1000 2979 L630 3055 Z"/>
+<circle class="p-plastic" cx="620" cy="3019" r="20"/>
+<rect class="p-hose" x="520" y="3149" width="200" height="140"/>
+<path class="p-none o" d="M520 3149 V3289 M720 3149 V3289"/>
+<path class="p-none o" d="M520 3289 H720"/>
+<path class="cable" d="M747.5 1719 C747.5 1980 950 1920 950 2080 S930 2294 870 2294"/>
+<path class="lead" d="M1100 170 H970"/>
+<text x="1120" y="183">Lejek</text>
+<path class="lead" d="M1100 440 H760"/>
+<text x="1120" y="453">Wąż, 19 mm w środku</text>
+<path class="lead" d="M1100 792 H952"/>
+<text x="1120" y="805">Opaska na rzep</text>
+<path class="lead" d="M1100 1040 H925"/>
+<text x="1120" y="1053">Obudowa, 110 x 60 x 28 mm</text>
+<path class="lead" d="M1100 1361 H746"/>
+<text x="1120" y="1374">Wyświetlacz za szczelnym okienkiem</text>
+<path class="lead" d="M1100 1570 H952"/>
+<text x="1120" y="1583">Opaska na rzep</text>
+<path class="lead" d="M1100 1970 H900"/>
+<text x="1120" y="1983">Kabel czujnika</text>
+<path class="lead" d="M1100 2055 H786"/>
+<text x="1120" y="2068">Złączka mosiężna</text>
+<path class="lead" d="M1100 2294 H876"/>
+<text x="1120" y="2307">Czujnik przepływu FS300A</text>
+<path class="lead" d="M1100 2579 H786"/>
+<text x="1120" y="2592">Złączka mosiężna</text>
+<path class="lead" d="M1100 2701 H812"/>
+<text x="1120" y="2714">Opaska ślimakowa</text>
+<path class="lead" d="M1100 2779 H756"/>
+<text x="1120" y="2792">Kawałek węża, około 4 cm</text>
+<path class="lead" d="M1100 3109 H776"/>
+<text x="1120" y="3122">Zawór</text>
+<path class="lead" d="M1100 3229 H726"/>
+<text x="1120" y="3242">Do ust</text>
+<text class="t-s muted" x="1120" y="2354">strzałka w dół</text>
+<path class="lead" d="M260 1727 H466"/>
+<text x="250" y="1740" text-anchor="end">Przełącznik</text>
+<path class="lead" d="M260 1765 H556"/>
+<text x="250" y="1778" text-anchor="end">Styki</text>
+<text x="250" y="1815" text-anchor="end">ładowania</text>
+        </svg>
+      </div>
+      <figcaption><b>Rysunek 1.</b> Widok z przodu. Obudowa jest narysowana w skali, a części pod nią mają wymiary bliskie rzeczywistym. Lejek i wąż nad obudową są skrócone.</figcaption>
+    </figure>
+    <ul class="notes">
+      <li>Obudowa to Kradex Z76, 110 x 60 x 28 mm. Wisi na wężu tuż nad czujnikiem przepływu.</li>
+      <li>Dno korpusu jest przodem urządzenia. Wyświetlacz patrzy przez okienko w dnie, a okienko zakrywa przyklejona przezroczysta płytka.</li>
+      <li>Wieko jest tyłem i leży przy wężu. Nic nie jest na nim zamocowane i nie idzie do niego żaden przewód.</li>
+      <li>Wszystko, co przechodzi przez ściankę, jest w ściance czołowej skierowanej w dół: kabel czujnika, suwak przełącznika i dwa styki ładowania. Piwo, które spływa po obudowie, skapuje poniżej nich.</li>
+      <li>Styki ładowania to dwie śruby z nakrętkami na zewnątrz, oddalone od siebie o 11 mm. Zakłada się na nie kabel USB z dwoma krokodylkami. Port USB-C zostaje w środku obudowy i służy tylko do wgrywania nowego oprogramowania.</li>
+      <li>Zostaw pod obudową około 3 cm wolnego węża, żeby krokodylki miały miejsce.</li>
+      <li>Pola lutownicze wyświetlacza są skierowane w górę. Dzięki temu obraz nie jest odwrócony, gdy lejek jest trzymany wysoko.</li>
+      <li>Do ładowania obudowa zostaje na wężu. Zdejmuje się ją tylko po to, żeby otworzyć wieko. Użyj dwóch opasek na rzep albo opasek zaciskowych wielokrotnego użytku. Pętla wokół obudowy i węża ma około 20 cm, więc każda opaska musi mieć co najmniej 25 cm.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="wiring">
+  <h2>Co się z czym łączy</h2>
+  <p>Wszystko jest lutowane. Płytka XIAO jest narysowana tak, jak leży w obudowie, gdy patrzysz od tyłu, z portem USB w dół. Dzięki temu lewe i prawe pola lutownicze zgadzają się z dalszymi rysunkami.</p>
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Schemat połączeń wersji prostej. Akumulator jest podłączony przez przełącznik suwakowy do pól akumulatora na płytce XIAO. Wyświetlacz używa 3V3, GND, D4 i D5. Czujnik przepływu używa 3V3, GND i D1, z rezystorem 10 kiloomów między przewodem żółtym a czerwonym.">
+        <text x="450" y="42" text-anchor="middle">Wyświetlacz OLED, 0,96 cala</text>
+        <rect class="p-oled o" x="385" y="50" width="130" height="130" rx="6"/>
+        <rect class="p-glass" x="399" y="68" width="102" height="56" rx="3"/>
+        <text class="digits" x="450" y="104" text-anchor="middle">4.82 s</text>
+        <text class="mono t-xs on-dark" x="411" y="150" text-anchor="middle">VCC</text>
+        <text class="mono t-xs on-dark" x="437" y="150" text-anchor="middle">GND</text>
+        <text class="mono t-xs on-dark" x="463" y="150" text-anchor="middle">SCL</text>
+        <text class="mono t-xs on-dark" x="489" y="150" text-anchor="middle">SDA</text>
+        <circle class="p-pad" cx="411" cy="165" r="5.5"/>
+        <circle class="p-pad" cx="437" cy="165" r="5.5"/>
+        <circle class="p-pad" cx="463" cy="165" r="5.5"/>
+        <circle class="p-pad" cx="489" cy="165" r="5.5"/>
+
+        <rect class="p-pcb o" x="370" y="230" width="160" height="250" rx="8"/>
+        <rect class="p-metal o" x="420" y="456" width="60" height="38" rx="5"/>
+        <text class="t-s" x="450" y="480" text-anchor="middle">USB-C</text>
+        <text class="on-dark" x="450" y="249" text-anchor="middle">XIAO ESP32-C3</text>
+        <circle class="p-pad" cx="384" cy="260" r="6"/>
+        <circle class="p-pad" cx="384" cy="290" r="6"/>
+        <circle class="p-pad" cx="384" cy="320" r="6"/>
+        <circle class="p-pad" cx="384" cy="350" r="6"/>
+        <circle class="p-pad" cx="384" cy="380" r="6"/>
+        <circle class="p-pad" cx="384" cy="410" r="6"/>
+        <circle class="p-pad" cx="384" cy="440" r="6"/>
+        <circle class="p-pad" cx="516" cy="260" r="6"/>
+        <circle class="p-pad" cx="516" cy="290" r="6"/>
+        <circle class="p-pad" cx="516" cy="320" r="6"/>
+        <circle class="p-pad" cx="516" cy="350" r="6"/>
+        <circle class="p-pad" cx="516" cy="380" r="6"/>
+        <circle class="p-pad" cx="516" cy="410" r="6"/>
+        <circle class="p-pad" cx="516" cy="440" r="6"/>
+        <text class="mono t-s dim-pin" x="396" y="264">D7</text>
+        <text class="mono t-s dim-pin" x="396" y="294">D8</text>
+        <text class="mono t-s dim-pin" x="396" y="324">D9</text>
+        <text class="mono t-s dim-pin" x="396" y="354">D10</text>
+        <text class="mono t-s on-dark" x="396" y="384">3V3</text>
+        <text class="mono t-s on-dark" x="396" y="414">GND</text>
+        <text class="mono t-s dim-pin" x="396" y="444">5V</text>
+        <text class="mono t-s dim-pin" x="504" y="264" text-anchor="end">D6</text>
+        <text class="mono t-s on-dark" x="504" y="294" text-anchor="end">D5</text>
+        <text class="mono t-s on-dark" x="504" y="324" text-anchor="end">D4</text>
+        <text class="mono t-s dim-pin" x="504" y="354" text-anchor="end">D3</text>
+        <text class="mono t-s dim-pin" x="504" y="384" text-anchor="end">D2</text>
+        <text class="mono t-s on-dark" x="504" y="414" text-anchor="end">D1</text>
+        <text class="mono t-s dim-pin" x="504" y="444" text-anchor="end">D0</text>
+        <circle class="p-pad under-pad" cx="450" cy="335" r="6"/>
+        <circle class="p-pad under-pad" cx="450" cy="365" r="6"/>
+        <text class="mono t-s on-dark" x="440" y="339" text-anchor="end">BAT+</text>
+        <text class="mono t-s on-dark" x="440" y="369" text-anchor="end">BAT-</text>
+        <text class="t-xs dim-pin" x="450" y="394" text-anchor="middle">od spodu</text>
+
+        <text x="664" y="311" text-anchor="middle">Przełącznik</text>
+        <rect class="p-light o" x="636" y="321" width="56" height="28" rx="5"/>
+        <rect class="p-glass" x="646" y="331" width="36" height="8" rx="4"/>
+        <rect class="knob o" x="662" y="327" width="14" height="16" rx="3"/>
+        <rect class="p-batt o" x="735" y="306" width="140" height="88" rx="8"/>
+        <text x="812" y="346" text-anchor="middle">Akumulator Li-Pol</text>
+        <text class="t-s muted" x="812" y="364" text-anchor="middle">3,7 V, 1600 mAh</text>
+        <text class="mono" x="744" y="340">+</text>
+        <text class="mono" x="744" y="370">-</text>
+
+        <rect class="p-plastic o" x="262" y="556" width="156" height="52" rx="6"/>
+        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">czerwony</text>
+        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">czarny</text>
+        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">żółty</text>
+        <text class="on-dark" x="340" y="596" text-anchor="middle">Czujnik FS300A</text>
+
+        <path class="wire w-black" d="M437 171 V214 H340 V556"/>
+        <path class="wire w-black" d="M378 410 H340"/>
+        <path class="wire w-red" d="M300 556 V200 H411 V171"/>
+        <path class="wire w-red" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
+        <path class="wire w-green" d="M463 171 V214 H575 V290 H522"/>
+        <path class="wire w-blue" d="M489 171 V200 H610 V320 H522"/>
+        <path class="wire w-yellow" d="M380 556 V512 H565 V410 H522"/>
+        <path class="wire w-red" d="M735 335 H692"/>
+        <path class="wire w-red" d="M636 335 H530"/>
+        <path class="wire w-red hid" d="M530 335 H457"/>
+        <path class="wire w-black" d="M735 365 H530"/>
+        <path class="wire w-black hid" d="M530 365 H457"/>
+        <path class="rlead" d="M300 534 H333 A7 7 0 0 1 347 534 H352 M372 534 H380"/>
+        <rect class="resistor o" x="352" y="528" width="20" height="12" rx="3"/>
+        <circle class="dot-black" cx="340" cy="410" r="5"/>
+        <circle class="dot-red" cx="300" cy="380" r="5"/>
+        <circle class="dot-red" cx="300" cy="534" r="4.5"/>
+        <circle class="dot-yellow" cx="380" cy="534" r="4.5"/>
+        <text class="t-s" x="390" y="532">10 kΩ</text>
+        <text class="t-s muted" x="390" y="546">podciąganie</text>
+
+        <text class="t-s" x="292" y="300" text-anchor="end">3,3 V</text>
+        <text class="t-s" x="320" y="300" text-anchor="middle">GND</text>
+        <text class="t-s" x="581" y="252">SCL</text>
+        <text class="t-s" x="616" y="252">SDA</text>
+        <text class="t-s" x="572" y="470">impulsy</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 2.</b> Wersja prosta, bez styków ładowania. Styki pokazuje rysunek 7. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Przewód</th><th>Skąd</th><th>Dokąd</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="sw red"></span>czerwony</td><td>plus akumulatora</td><td>przełącznik suwakowy, potem pole <span class="mono">BAT+</span></td></tr>
+        <tr><td><span class="sw black"></span>czarny</td><td>minus akumulatora</td><td>pole <span class="mono">BAT-</span></td></tr>
+        <tr><td><span class="sw red"></span>czerwony</td><td><span class="mono">VCC</span> wyświetlacza i czerwony przewód czujnika</td><td><span class="mono">3V3</span></td></tr>
+        <tr><td><span class="sw black"></span>czarny</td><td><span class="mono">GND</span> wyświetlacza i czarny przewód czujnika</td><td><span class="mono">GND</span></td></tr>
+        <tr><td><span class="sw blue"></span>niebieski</td><td><span class="mono">SDA</span> wyświetlacza</td><td><span class="mono">D4</span></td></tr>
+        <tr><td><span class="sw green"></span>zielony</td><td><span class="mono">SCL</span> wyświetlacza</td><td><span class="mono">D5</span></td></tr>
+        <tr><td><span class="sw yellow"></span>żółty</td><td>żółty przewód czujnika</td><td><span class="mono">D1</span></td></tr>
+        <tr><td><span class="sw red"></span>czerwony</td><td>plusowy styk ładowania, przez diodę</td><td><span class="mono">5V</span></td></tr>
+        <tr><td><span class="sw black"></span>czarny</td><td>drugi styk ładowania</td><td><span class="mono">GND</span></td></tr>
+        <tr><td><span class="sw part"></span>10 kΩ</td><td>żółty przewód czujnika</td><td>czerwony przewód czujnika, czyli to samo co <span class="mono">D1</span> do <span class="mono">3V3</span></td></tr>
+        <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>opcjonalny pomiar akumulatora: pole <span class="mono">BAT+</span> do <span class="mono">D2</span></td><td><span class="mono">D2</span> do <span class="mono">GND</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="px" viewBox="0 0 765 262" role="img" aria-label="Połączenia wersji 5 V. Przetwornica step-up bierze 3,3 V z płytki XIAO i daje 5 V czujnikowi oraz stronie wysokiej konwertera poziomów. Impulsy czujnika przechodzą przez konwerter poziomów do pinu D1.">
+        <rect class="p-pcb o" x="20" y="38" width="110" height="206" rx="8"/>
+        <text class="on-dark" x="70" y="62" text-anchor="middle">XIAO</text>
+        <circle class="p-pad" cx="118" cy="78" r="6"/>
+        <circle class="p-pad" cx="118" cy="118" r="6"/>
+        <circle class="p-pad" cx="118" cy="205" r="6"/>
+        <text class="mono t-s on-dark" x="106" y="82" text-anchor="end">GND</text>
+        <text class="mono t-s on-dark" x="106" y="122" text-anchor="end">3V3</text>
+        <text class="mono t-s on-dark" x="106" y="209" text-anchor="end">D1</text>
+
+        <rect class="p-board o" x="345" y="50" width="130" height="90" rx="6"/>
+        <circle class="p-pad" cx="410" cy="58" r="6"/>
+        <circle class="p-pad" cx="353" cy="118" r="6"/>
+        <circle class="p-pad" cx="467" cy="118" r="6"/>
+        <text class="mono t-xs on-dark" x="410" y="79" text-anchor="middle">GND</text>
+        <text class="mono t-xs on-dark" x="364" y="122">VIN</text>
+        <text class="mono t-xs on-dark" x="456" y="122" text-anchor="end">VOUT</text>
+        <text class="t-s on-dark" x="410" y="100" text-anchor="middle">Step-up na 5 V</text>
+
+        <rect class="p-board o" x="220" y="165" width="120" height="85" rx="6"/>
+        <circle class="p-pad" cx="228" cy="200" r="6"/>
+        <circle class="p-pad" cx="228" cy="230" r="6"/>
+        <circle class="p-pad" cx="332" cy="200" r="6"/>
+        <circle class="p-pad" cx="332" cy="230" r="6"/>
+        <text class="mono t-xs on-dark" x="239" y="204">LV</text>
+        <text class="mono t-xs on-dark" x="239" y="234">L1</text>
+        <text class="mono t-xs on-dark" x="321" y="204" text-anchor="end">HV</text>
+        <text class="mono t-xs on-dark" x="321" y="234" text-anchor="end">H1</text>
+        <text class="t-s on-dark" x="280" y="184" text-anchor="middle">Konwerter</text>
+
+        <rect class="p-plastic o" x="570" y="80" width="175" height="125" rx="6"/>
+        <text class="t-xs on-dark" x="582" y="109">czarny</text>
+        <text class="t-xs on-dark" x="582" y="146">czerwony</text>
+        <text class="t-xs on-dark" x="582" y="184">żółty</text>
+        <text class="on-dark" x="690" y="138" text-anchor="middle">Czujnik</text>
+        <text class="on-dark" x="690" y="156" text-anchor="middle">FS300A</text>
+
+        <path class="wire w-black" d="M124 78 H152 V22 H545 V105 H570"/>
+        <path class="wire w-black" d="M410 52 V22"/>
+        <path class="wire w-orange" d="M124 118 H347"/>
+        <path class="wire w-orange" d="M185 118 V200 H222"/>
+        <path class="wire w-yellow" d="M222 230 H158 V205 H124"/>
+        <path class="wire w-red" d="M473 118 H520 V142 H570"/>
+        <path class="wire w-red" d="M495 118 V200 H338"/>
+        <path class="wire w-yellow" d="M570 180 H535 V230 H338"/>
+        <circle class="dot-black" cx="410" cy="22" r="5"/>
+        <circle class="dot-orange" cx="185" cy="118" r="5"/>
+        <circle class="dot-red" cx="495" cy="118" r="5"/>
+
+        <text class="t-s" x="290" y="15" text-anchor="middle">GND</text>
+        <text class="t-s" x="262" y="111" text-anchor="middle">3,3 V</text>
+        <text class="t-s" x="508" y="110" text-anchor="middle">5 V</text>
+        <text class="t-s" x="436" y="247" text-anchor="middle">impulsy 5 V</text>
+        <text class="t-s" x="212" y="224" text-anchor="end">impulsy 3,3 V</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 3.</b> Wersja 5 V, budowana tylko wtedy, gdy czujnik nie przejdzie testu przy 3,3 V. Zmienia się tylko strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc rezystor 10 kΩ odpada.</figcaption>
+  </figure>
+</section>
+
+<section id="box">
+  <h2>Gdzie leży każda część</h2>
+  <p>Wszystkie części są zamocowane w korpusie. Od strony czujnika jest najpierw wolna komora o długości 22 mm. Tam wchodzi kabel, tam siedzą przełącznik i styki ładowania, i tam łączy się przewody. Dalej leży wyświetlacz, ekranem w dół nad swoim okienkiem. Resztę dna zajmuje akumulator, a płytka XIAO leży na akumulatorze, portem USB w stronę wolnej komory.</p>
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="mm" viewBox="60 20 1130 1340" role="img" aria-label="Rysunek w skali wnętrza korpusu, widok od tyłu, bez wieka. Od strony czujnika: wolna komora z wejściem kabla, dwoma stykami ładowania i przełącznikiem suwakowym, wyświetlacz ekranem w dół nad okienkiem, potem akumulator z płytką XIAO na wierzchu. Antena stoi na prawej ściance bocznej.">
+<text class="hd" x="609.2" y="46" text-anchor="middle">Wnętrze korpusu, widok od tyłu</text>
+<text class="t-s muted" x="609.2" y="80" text-anchor="middle">dalszy koniec, od strony lejka</text>
+<path class="cable" d="M481.5 1270 V1164"/>
+<rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
+<rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
+<rect class="p-floor" x="461.5" y="1165" width="40" height="26"/>
+<rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
+<rect class="p-wall" x="331.5" y="865" width="15" height="11"/>
+<rect class="cut" x="872" y="865" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="830" width="15" height="11"/>
+<rect class="cut" x="872" y="830" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="427" width="15" height="11"/>
+<rect class="p-wall" x="872" y="427" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="392" width="15" height="11"/>
+<rect class="p-wall" x="872" y="392" width="15" height="11"/>
+<rect class="antfill" x="879" y="671" width="6" height="400"/>
+<rect class="p-oled o" x="472.5" y="666" width="273" height="280" rx="5"/>
+<rect class="p-glass winmark" x="489" y="766" width="240" height="130" rx="5"/>
+<circle class="p-pad" cx="570.9" cy="679" r="6.5"/>
+<circle class="p-pad" cx="596.3" cy="679" r="6.5"/>
+<circle class="p-pad" cx="621.7" cy="679" r="6.5"/>
+<circle class="p-pad" cx="647.1" cy="679" r="6.5"/>
+<text class="t-s on-dark" x="609" y="837" text-anchor="middle">okienko</text>
+<text class="t-s on-dark" x="609" y="930" text-anchor="middle">Wyświetlacz, szkłem w dół</text>
+<rect class="p-batt o" x="434.5" y="122" width="350" height="525" rx="15"/>
+<rect class="batt-tab" x="464.5" y="621" width="290" height="26"/>
+<text x="609.5" y="246" text-anchor="middle">Akumulator Li-Pol</text>
+<text class="t-s muted" x="609.5" y="274" text-anchor="middle">do 52,5 x 35, wysokość 9,5</text>
+<text class="t-s muted" x="609.5" y="298" text-anchor="middle">na taśmie dwustronnej</text>
+<circle class="fpost o" cx="387.5" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="387.5" cy="819" r="12"/>
+<circle class="fpost o" cx="832" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="832" cy="819" r="12"/>
+<circle class="fpost o" cx="384.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="384.5" cy="458.5" r="12"/>
+<circle class="fpost o" cx="834.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="834.5" cy="458.5" r="12"/>
+<circle class="post o" cx="385.5" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="1112" r="17"/>
+<circle class="post o" cx="831" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="1112" r="17"/>
+<circle class="post o" cx="385.5" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="171" r="17"/>
+<circle class="post o" cx="831" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="171" r="17"/>
+<rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
+<rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<rect class="p-metal o" x="504" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="516.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="503.5" y="1142" width="56" height="24" rx="6"/>
+<rect class="p-metal o" x="614" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="626.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="613.5" y="1142" width="56" height="24" rx="6"/>
+<text x="586.5" y="1314" text-anchor="middle">Styki ładowania</text>
+<text class="t-s muted" x="609.2" y="1346" text-anchor="middle">koniec od strony czujnika</text>
+<text class="mono t-s" x="565.5" y="1160">-</text>
+<text class="mono t-s" x="675.5" y="1160">+</text>
+<path class="wire w-red" d="M641.5 1142 L626.5 1101 L606.5 1101"/>
+<path class="wire w-red" d="M566.5 1101 L496.5 1101 L464.5 1066 L464.5 608.2 L525.8 608.2"/>
+<rect class="p-plastic o" x="566.5" y="1092" width="40" height="18" rx="3"/>
+<rect class="p-light" x="571.5" y="1092" width="7" height="18"/>
+<text class="t-xs muted" x="586.5" y="1082" text-anchor="middle">dioda, paskiem do XIAO</text>
+<path class="wire w-black" d="M531.5 1142 L471 1130"/>
+<circle class="dot-black" cx="471" cy="1130" r="6"/>
+<path class="wire w-red" d="M736.5 647 L736.5 656.5 L759.5 656.5 L759.5 1051 L741.5 1086"/>
+<path class="wire w-red" d="M766.9 1086 L773.5 1056 L773.5 469 L698 469"/>
+<path class="wire w-black" d="M487.5 1166 L455.5 1096 L455.5 582.8 L525.8 582.8"/>
+<path class="wire w-red" d="M475.5 1166 L437.5 1096 L437.5 557.4 L525.8 557.4"/>
+<rect class="resistor o" x="433" y="1020" width="18" height="26" rx="3"/>
+<path class="ribbon" d="M583.5 679 L507.5 636 L507.5 596"/>
+<path class="ribbon" d="M634.5 679 L713.5 636 L713.5 494 L695.5 494"/>
+<path class="coax" d="M654.5 450 L696.5 416 L793.5 416 L793.5 521 L873.5 606 L880.5 671"/>
+<rect class="p-pcb o" x="520" y="427" width="178" height="210" rx="8"/>
+<rect class="p-metal o" x="564" y="578.5" width="90" height="73.5" rx="6"/>
+<circle class="p-pad" cx="532.8" cy="608.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="608.2" r="7"/>
+<text class="mono t-xs on-dark" x="542.3" y="613">5V</text>
+<circle class="p-pad" cx="532.8" cy="582.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="582.8" r="7"/>
+<text class="mono t-xs on-dark" x="542.3" y="587.6">GND</text>
+<text class="mono t-xs on-dark" x="675.7" y="587.6" text-anchor="end">D1</text>
+<circle class="p-pad" cx="532.8" cy="557.4" r="7"/>
+<circle class="p-pad" cx="685.2" cy="557.4" r="7"/>
+<text class="mono t-xs on-dark" x="542.3" y="562.2">3V3</text>
+<circle class="p-pad" cx="532.8" cy="532" r="7"/>
+<circle class="p-pad" cx="685.2" cy="532" r="7"/>
+<circle class="p-pad" cx="532.8" cy="506.6" r="7"/>
+<circle class="p-pad" cx="685.2" cy="506.6" r="7"/>
+<text class="mono t-xs on-dark" x="675.7" y="511.4" text-anchor="end">D4</text>
+<circle class="p-pad" cx="532.8" cy="481.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="481.2" r="7"/>
+<text class="mono t-xs on-dark" x="675.7" y="486" text-anchor="end">D5</text>
+<circle class="p-pad" cx="532.8" cy="455.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="455.8" r="7"/>
+<circle class="p-pad under-pad" cx="578.5" cy="469" r="7"/>
+<circle class="p-pad under-pad" cx="599.5" cy="499" r="7"/>
+<text class="mono t-xs on-dark" x="578.5" y="457" text-anchor="middle">BAT+</text>
+<text class="mono t-xs on-dark" x="609" y="503.8">BAT-</text>
+<circle class="socket" cx="654.5" cy="450" r="9"/>
+<text class="on-dark t-s" x="641.5" y="544" text-anchor="middle">XIAO</text>
+<path class="wire w-red hid" d="M698 469 L585.5 469"/>
+<path class="wire w-black hid" d="M611.5 647 L600.5 506"/>
+<path class="wire w-yellow" d="M481.5 1166 L446.5 1096 L446.5 570 L705.5 570 L705.5 582.8 L692.2 582.8"/>
+<path class="lead" d="M301 171 H351.5"/>
+<text x="295" y="177" text-anchor="end">Słupek na wkręt (cztery)</text>
+<path class="lead" d="M301 515 H517"/>
+<text x="295" y="521" text-anchor="end">XIAO na akumulatorze,</text>
+<text x="295" y="544" text-anchor="end">na taśmie piankowej</text>
+<path class="lead" d="M301 631 H561"/>
+<text x="295" y="637" text-anchor="end">Port USB. Wtyczkę wkłada</text>
+<text x="295" y="660" text-anchor="end">się nad wyświetlaczem</text>
+<path class="lead" d="M301 766 H433.5"/>
+<text x="295" y="772" text-anchor="end">Przewody czujnika idą</text>
+<text x="295" y="795" text-anchor="end">lewą stroną</text>
+<path class="lead" d="M301 819 H354.5"/>
+<text x="295" y="825" text-anchor="end">Słupek w dnie, zostaje</text>
+<text x="295" y="848" text-anchor="end">(cztery)</text>
+<path class="lead" d="M301 1033 H430"/>
+<text x="295" y="1039" text-anchor="end">10 kΩ między żółtym</text>
+<text x="295" y="1062" text-anchor="end">a czerwonym</text>
+<path class="lead" d="M301 1230 H471.5"/>
+<text x="295" y="1212" text-anchor="end">Kabel czujnika. Otwór</text>
+<text x="295" y="1235" text-anchor="end">około 4 mm, uszczelniony</text>
+<text x="295" y="1258" text-anchor="end">silikonem</text>
+<path class="lead" d="M920 563 H838"/>
+<text x="926" y="569">Kabel anteny</text>
+<path class="lead" d="M920 679 H656.1"/>
+<text x="926" y="685">Pola wyświetlacza,</text>
+<text x="926" y="708">przy tej krawędzi</text>
+<path class="lead" d="M920 780 H732"/>
+<text x="926" y="786">Okienko, około 24 x 13.</text>
+<text x="926" y="809">Wytnij je z tej strony</text>
+<path class="lead" d="M920 853 H889"/>
+<text x="926" y="859">Żebra pod anteną,</text>
+<text x="926" y="882">ścięte</text>
+<path class="lead" d="M920 926 H778.5"/>
+<text x="926" y="932">Czerwone: z akumulatora</text>
+<text x="926" y="955">przez przełącznik do XIAO</text>
+<path class="lead" d="M920 1006 H889"/>
+<text x="926" y="1012">Antena na ściance</text>
+<text x="926" y="1035">bocznej, 40 x 20</text>
+<path class="lead" d="M920 1226 H780 L759.5 1206"/>
+<text x="926" y="1232">Przełącznik w kleju</text>
+<text x="926" y="1255">epoksydowym. Suwak</text>
+<text x="926" y="1278">przechodzi przez ściankę</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 4.</b> Rysunek korpusu w skali, bez wieka. To widok od tyłu, więc lewa i prawa strona są zamienione względem rysunku 1. Przewody wyświetlacza są przerywane. Dokąd idą, pokazuje rysunek 2. Cztery słupki w dnie zostają, a przewody przechodzą między nimi a wyświetlaczem.</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="sheet wide">
+      <svg class="mm" viewBox="0 50 1400 570" role="img" aria-label="Przekrój wzdłuż obudowy, koniec od strony czujnika po lewej. Wyświetlacz leży na dnie nad okienkiem. Akumulator leży na dnie za nim, a płytka XIAO leży na akumulatorze. Wieko to zwykła płytka z silikonową uszczelką pod krawędzią.">
+<rect class="p-wall" x="200" y="460" width="292" height="25"/>
+<rect class="p-wall" x="622" y="460" width="676" height="25"/>
+<rect class="plate" x="452" y="485" width="210" height="8"/>
+<rect class="p-wall" x="200" y="430" width="22" height="30"/>
+<rect class="p-wall" x="200" y="352.5" width="22" height="37.5"/>
+<rect class="p-wall" x="200" y="233.5" width="22" height="94"/>
+<rect class="p-wall" x="1276" y="233.5" width="22" height="226.5"/>
+<rect class="p-wall" x="200" y="202" width="1098" height="31.5"/>
+<rect class="p-wall" x="224.5" y="233.5" width="15" height="18.5"/>
+<rect class="p-wall" x="1258.5" y="233.5" width="15" height="18.5"/>
+<path class="gasket" d="M200 233.5 H222 M1276 233.5 H1298"/>
+<rect class="p-oled o" x="442" y="420" width="280" height="40" rx="3"/>
+<text class="t-s on-dark" x="582" y="447" text-anchor="middle">wyświetlacz</text>
+<rect class="foam" x="741" y="455" width="525" height="5"/>
+<rect class="p-batt o" x="741" y="360" width="525" height="95" rx="8"/>
+<text x="1062" y="416" text-anchor="middle">akumulator, wysokość do 9,5</text>
+<rect class="foam" x="756" y="340" width="200" height="20"/>
+<rect class="p-pcb" x="751" y="330" width="210" height="10"/>
+<rect class="p-metal o" x="736" y="298" width="73.5" height="32" rx="3"/>
+<rect class="chip" x="832" y="307" width="90" height="23"/>
+<rect class="ghostplug" x="496" y="281.5" width="240" height="65" rx="10"/>
+<text class="t-s muted" x="616" y="321" text-anchor="middle">wtyczka USB-C, bez wieka</text>
+<rect class="p-light o" x="222" y="327.5" width="65" height="25" rx="2"/>
+<rect class="knob o" x="184" y="333.5" width="38" height="13" rx="2"/>
+<path class="pinline" d="M287 334 H322 M287 346 H322"/>
+<rect class="p-plastic" x="30" y="390" width="207" height="40" rx="20"/>
+<rect class="p-metal o" x="105" y="257.5" width="95" height="55" rx="16"/>
+<rect class="p-metal" x="200" y="270" width="22" height="30"/>
+<rect class="p-metal o" x="222" y="257" width="24" height="56" rx="6"/>
+<text x="97" y="281" text-anchor="end">Styk</text>
+<text x="97" y="304" text-anchor="end">ładowania</text>
+<path class="dimline" d="M382 233.5 V460 M374.5 233.5 H389.5 M374.5 460 H389.5"/>
+<text class="mono t-s dim" x="376" y="347" text-anchor="middle" transform="rotate(-90 376 347)">22,65</text>
+<path class="dimline" d="M782 233.5 V298 M775 233.5 H789 M775 298 H789"/>
+<text class="mono t-s dim" x="795" y="271">6,4 wolne</text>
+<path class="dimline" d="M1338 202 V485 M1330 202 H1346 M1330 485 H1346"/>
+<text class="mono t-s dim" x="1361" y="343.5" text-anchor="middle" transform="rotate(-90 1361 343.5)">28,3</text>
+<path class="dimline" d="M222 570 H1276 M222 562 V578 M1276 562 V578"/>
+<text class="mono t-s dim" x="749" y="598" text-anchor="middle">105,4 w środku</text>
+<text class="t-s muted" x="1062" y="188" text-anchor="middle">tył, przy wężu</text>
+<text class="t-s muted" x="1062" y="526" text-anchor="middle">przód</text>
+<path class="lead" d="M882 102 V305"/>
+<text x="882" y="90" text-anchor="middle">XIAO na taśmie piankowej</text>
+<path class="lead" d="M562 146 V199"/>
+<text x="562" y="134" text-anchor="middle">Wieko, zwykła płytka</text>
+<path class="lead" d="M557 516 V496"/>
+<text x="557" y="536" text-anchor="middle">Przezroczysta płytka, przyklejona na okienko</text>
+<path class="lead" d="M180 233.5 H196"/>
+<text x="175" y="239.5" text-anchor="end">Uszczelka z silikonu</text>
+<text x="175" y="346" text-anchor="end">Przełącznik</text>
+<text x="20" y="378">Kabel czujnika</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 5.</b> Przekrój wzdłuż obudowy, koniec od strony czujnika po lewej. Przerywany obrys to wtyczka USB-C w porcie płytki XIAO, przy zdjętym wieku. Wtyczka wchodzi nad wyświetlaczem, a kabel wychodzi przez otwarty tył. W ściance czołowej jest narysowany jeden z dwóch styków ładowania.</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Gdzie</th><th>Dostępne</th><th>Co tam wchodzi</th><th>Zapas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Długość w środku</td><td>105,4</td><td>wolna komora 22, wyświetlacz 28, odstęp 1,9, akumulator do 52,5</td><td>1,0</td></tr>
+        <tr><td>Szerokość między dalszymi słupkami na wkręty</td><td>37,9</td><td>akumulator, do 35 szerokości</td><td>około 1,4 z każdej strony</td></tr>
+        <tr><td>Szerokość między słupkami w dnie</td><td>38,2</td><td>wyświetlacz, 27,3 szerokości</td><td>około 5,4 z każdej strony, jako kanały na przewody</td></tr>
+        <tr><td>Wysokość od dna do wieka</td><td>22,65</td><td>taśma 0,5, akumulator 9,5, taśma piankowa 2, płytka XIAO 1, port USB 3,2</td><td>około 6,4</td></tr>
+        <tr><td>Wysokość pod wtyczką USB</td><td>około 11,3</td><td>wyświetlacz, około 4 wysokości</td><td>około 7,3, wystarczy na przewody wyświetlacza</td></tr>
+        <tr><td>Ścianka boczna pod kołnierzem wieka</td><td>20,8</td><td>antena, 20 wysokości</td><td>0,8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Dostępne miejsce pochodzi z rysunku Kradex obudowy Z76. Wymiar akumulatora to największy, na jaki pozwala jego karta katalogowa. Grubość wyświetlacza, wymiar wtyczki USB i położenie żeber na ściankach to nasze szacunki.</p>
+
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="mm" viewBox="60 640 1130 720" role="img" aria-label="Koniec korpusu od strony czujnika w wersji 5 V. Przetwornica step-up i konwerter poziomów leżą płasko na dnie wolnej komory, między ścianką czołową a wyświetlaczem.">
+<path class="cable" d="M481.5 1270 V1164"/>
+<rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
+<rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
+<rect class="p-floor" x="461.5" y="1165" width="40" height="26"/>
+<rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
+<rect class="p-wall" x="331.5" y="865" width="15" height="11"/>
+<rect class="cut" x="872" y="865" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="830" width="15" height="11"/>
+<rect class="cut" x="872" y="830" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="427" width="15" height="11"/>
+<rect class="p-wall" x="872" y="427" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="392" width="15" height="11"/>
+<rect class="p-wall" x="872" y="392" width="15" height="11"/>
+<rect class="p-oled o" x="472.5" y="666" width="273" height="280" rx="5"/>
+<rect class="p-glass winmark" x="489" y="766" width="240" height="130" rx="5"/>
+<circle class="p-pad" cx="570.9" cy="679" r="6.5"/>
+<circle class="p-pad" cx="596.3" cy="679" r="6.5"/>
+<circle class="p-pad" cx="621.7" cy="679" r="6.5"/>
+<circle class="p-pad" cx="647.1" cy="679" r="6.5"/>
+<text class="t-s on-dark" x="609" y="837" text-anchor="middle">okienko</text>
+<text class="t-s on-dark" x="609" y="930" text-anchor="middle">Wyświetlacz, szkłem w dół</text>
+<circle class="fpost o" cx="387.5" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="387.5" cy="819" r="12"/>
+<circle class="fpost o" cx="832" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="832" cy="819" r="12"/>
+<circle class="fpost o" cx="384.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="384.5" cy="458.5" r="12"/>
+<circle class="fpost o" cx="834.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="834.5" cy="458.5" r="12"/>
+<circle class="post o" cx="385.5" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="1112" r="17"/>
+<circle class="post o" cx="831" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="1112" r="17"/>
+<circle class="post o" cx="385.5" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="171" r="17"/>
+<circle class="post o" cx="831" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="171" r="17"/>
+<rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
+<rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<rect class="p-metal o" x="504" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="516.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="503.5" y="1142" width="56" height="24" rx="6"/>
+<rect class="p-metal o" x="614" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="626.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="613.5" y="1142" width="56" height="24" rx="6"/>
+<text x="586.5" y="1314" text-anchor="middle">Styki ładowania</text>
+<text class="t-s muted" x="609.2" y="1346" text-anchor="middle">koniec od strony czujnika</text>
+<text class="mono t-s" x="565.5" y="1160">-</text>
+<text class="mono t-s" x="675.5" y="1160">+</text>
+<rect class="p-board o" x="516.5" y="961" width="90" height="115" rx="4"/>
+<text class="t-xs on-dark" x="561.5" y="1012" text-anchor="middle">step-</text>
+<text class="t-xs on-dark" x="561.5" y="1030" text-anchor="middle">up</text>
+<rect class="p-board o" x="611.5" y="956" width="130" height="100" rx="4"/>
+<text class="t-xs on-dark" x="676.5" y="1000" text-anchor="middle">konwerter</text>
+<text class="t-xs on-dark" x="676.5" y="1018" text-anchor="middle">poziomów</text>
+<path class="lead" d="M301 1006 H513.5"/>
+<text x="295" y="1012" text-anchor="end">Przetwornica step-up,</text>
+<text x="295" y="1035" text-anchor="end">9 x 11,5, płasko</text>
+<text x="295" y="1058" text-anchor="end">na dnie</text>
+<path class="lead" d="M301 1230 H471.5"/>
+<text x="295" y="1236" text-anchor="end">Kabel czujnika</text>
+<path class="lead" d="M920 1006 H744.5"/>
+<text x="926" y="1012">Konwerter poziomów,</text>
+<text x="926" y="1035">13 x 10, płasko na dnie</text>
+<path class="lead" d="M920 1226 H780 L759.5 1206"/>
+<text x="926" y="1232">Przełącznik</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 6.</b> Koniec od strony czujnika w wersji 5 V. Obie płytki leżą płasko na dnie wolnej komory, każda na kawałku taśmy dwustronnej. Przewody nie są narysowane. Dokąd idą, pokazuje rysunek 3.</figcaption>
+  </figure>
+</section>
+
+<section id="sealing">
+  <h2>Jak nie wpuścić piwa</h2>
+  <p>Obudowa jest szczelna dzięki pięciu uszczelnieniom. Wszystkie da się zrobić w domu jedną tubką silikonu neutralnego i odrobiną kleju epoksydowego.</p>
+  <ol class="steps">
+    <li><span>Uszczelka pod wiekiem. Połóż wałek silikonu na krawędzi korpusu i pierścień na szczycie każdego słupka na wkręt. Posmaruj spód wieka cienką warstwą wazeliny, przykręć wieko tylko tyle, żeby silikon się rozpłaszczył, i zostaw na dobę. Uszczelka przykleja się wtedy tylko do korpusu, a wieko można otwierać i zamykać dowolnie często. Zrób uszczelkę, zanim włożysz elektronikę.</span></li>
+    <li><span>Okienko. Wytnij przezroczystą płytkę około 30 x 20 mm z cienkiej pleksi albo z przezroczystego opakowania. Przyklej ją od zewnątrz na okienko, z klejem dookoła całej krawędzi.</span></li>
+    <li><span>Wejście kabla. Wywierć otwór tylko tak szeroki jak kabel. Wypełnij szczelinę silikonem z obu stron. Supeł albo mała opaska zaciskowa po wewnętrznej stronie przejmuje szarpnięcia.</span></li>
+    <li><span>Przełącznik. Sam przełącznik siedzi w kleju epoksydowym po wewnętrznej stronie ścianki czołowej, a przez szczelinę przechodzi tylko suwak. Wciśnij wazelinę w szczelinę wokół suwaka. To najsłabsze miejsce obudowy.</span></li>
+    <li><span>Styki ładowania. Każda śruba wypełnia własny otwór 3 mm. Nałóż silikon do otworu i pod podkładkę na zewnątrz, potem dokręć nakrętkę. Pełna śruba dobrze uszczelnia i da się ją wytrzeć do czysta. Gniazdo byłoby dziurą, która napełnia się piwem.</span></li>
+  </ol>
+  <p>Z tymi uszczelnieniami obudowa wytrzyma rozlane piwo i płukanie pod kranem. Nie jest zrobiona do leżenia pod wodą. Przed pierwszą imprezą zamknij pustą obudowę z kawałkiem suchego papieru w środku, potrzymaj ją minutę pod kranem i sprawdź, czy papier jest nadal suchy.</p>
+  <p class="caution">Nie zalewaj obudowy żywicą. Akumulator to miękka saszetka i potrzebuje miejsca. Zalanej płytki nie da się naprawić ani wgrać na nią nowego oprogramowania, a portu USB i przełącznika i tak nie można zakryć. Klej na gorąco nadaje się do mocowania przewodów i kabla, ale trzymaj go z dala od akumulatora.</p>
+</section>
+
+<section id="charging">
+  <h2>Ładowanie</h2>
+  <p>Akumulator ładuje się przez dwie śruby w ściance czołowej, przy zamkniętym wieku i z obudową na wężu. Pełny akumulator wystarcza na około 20 godzin przy włączonym przełączniku. To nasz szacunek, nie pomiar.</p>
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="px" viewBox="0 0 765 222" role="img" aria-label="Droga prądu przy ładowaniu. Ładowarka USB zasila czerwony i czarny krokodylek. Krokodylki siedzą na dwóch stykach śrubowych w ściance czołowej obudowy. W środku obudowy styk plusowy idzie przez diodę do pola 5V płytki XIAO, a drugi styk idzie do GND.">
+        <rect class="p-light o" x="20" y="70" width="124" height="96" rx="8"/>
+        <text x="82" y="113" text-anchor="middle">Ładowarka USB</text>
+        <text class="muted" x="82" y="133" text-anchor="middle">ucięty kabel USB</text>
+        <path class="wire w-red" d="M144 98 H262"/>
+        <path class="wire w-black" d="M144 138 H262"/>
+        <rect class="knob o" x="262" y="87" width="40" height="22" rx="4"/>
+        <rect class="knob o" x="262" y="127" width="40" height="22" rx="4"/>
+        <rect class="p-wall" x="330" y="44" width="22" height="150"/>
+        <rect class="p-metal o" x="290" y="91" width="40" height="14" rx="6"/>
+        <rect class="p-metal" x="330" y="94" width="22" height="8"/>
+        <rect class="p-metal o" x="352" y="88" width="10" height="20" rx="2"/>
+        <rect class="p-metal o" x="290" y="131" width="40" height="14" rx="6"/>
+        <rect class="p-metal" x="330" y="134" width="22" height="8"/>
+        <rect class="p-metal o" x="352" y="128" width="10" height="20" rx="2"/>
+        <path class="wire w-red" d="M362 98 H426"/>
+        <path class="wire w-red" d="M472 98 H600"/>
+        <rect class="p-plastic o" x="426" y="88" width="46" height="20" rx="3"/>
+        <rect class="p-light" x="458" y="88" width="7" height="20"/>
+        <path class="wire w-black" d="M362 138 H600"/>
+        <rect class="p-pcb o" x="594" y="52" width="150" height="126" rx="8"/>
+        <text class="on-dark" x="684" y="80" text-anchor="middle">XIAO</text>
+        <circle class="p-pad" cx="606" cy="98" r="6"/>
+        <circle class="p-pad" cx="606" cy="138" r="6"/>
+        <text class="mono on-dark" x="618" y="103">5V</text>
+        <text class="mono on-dark" x="618" y="143">GND</text>
+        <text x="236" y="79" text-anchor="middle">czerwony krokodylek, plus</text>
+        <text x="236" y="168" text-anchor="middle">czarny krokodylek, minus</text>
+        <text x="449" y="79" text-anchor="middle">dioda, paskiem do XIAO</text>
+        <text x="341" y="36" text-anchor="middle">ścianka czołowa</text>
+        <text class="muted" x="230" y="212" text-anchor="middle">na zewnątrz</text>
+        <text class="muted" x="470" y="212" text-anchor="middle">w obudowie</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 7.</b> Droga prądu przy ładowaniu. Styk plusowy to ten oznaczony czerwoną farbą. Dioda chroni płytkę XIAO, gdy krokodylki zostaną zamienione.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><span>Wytrzyj oba styki do sucha. Przy 5 V na mokrych stykach styk plusowy koroduje.</span></li>
+    <li><span>Załóż czerwony krokodylek na styk plusowy, a czarny na drugi styk.</span></li>
+    <li><span>Włóż kabel do ładowarki USB i przesuń przełącznik na włączony. Akumulator ładuje się tylko przy włączonym przełączniku.</span></li>
+    <li><span>Ładuj pusty akumulator około 5 godzin. Układ ładowania na płytce XIAO sam kończy ładowanie, więc dłuższy czas nie szkodzi. Czerwona lampka ładowania jest w środku obudowy i nie widać jej przy zamkniętym wieku.</span></li>
+  </ol>
+  <p>Gdy urządzenie pracuje na akumulatorze, na stykach nie ma napięcia, bo pole <span class="mono">5V</span> jest zasilane tylko od strony USB. Piwo między stykami nic nie robi, przy każdej odległości. Według schematu Seeed układ ładowania bierze zasilanie z tego pola, tak samo jak z portu USB. Nie testowaliśmy tego na płytce.</p>
+  <p class="caution">Od diody zależy, czy akumulator naładuje się do pełna. Dioda 1N4007 z listy części zabiera około 0,8 V, więc układ ładowania może dostać za mało. Sprawdź to przy zdjętym wieku: z założonymi krokodylkami czerwona lampka na płytce XIAO musi się zaświecić. Jeśli nie świeci albo akumulator trzyma krótko, użyj diody Schottky'ego, na przykład 1N5819. Zabiera ona około 0,4 V.</p>
+  <p>Port USB-C w środku też nadal ładuje akumulator. Wymaga zdjęcia wieka, więc służy do wgrywania nowego oprogramowania i jako zapasowy sposób ładowania.</p>
+</section>
+
+<section id="steps">
+  <h2>Kolejność prac</h2>
+  <ol class="steps">
+    <li><span>Najpierw zrób dwa testy na biurku z pliku <span class="mono">docs/wiring.md</span>: test przepływu i test przy 3,3 V. Od nich zależy, czy budujesz tę wersję, czy wersję 5 V.</span></li>
+    <li><span>Korpus: wytnij w dnie okienko około 24 x 13 mm, na środku szerokości. Dolna krawędź okienka jest około 29 mm od zewnętrznej powierzchni ścianki czołowej od strony czujnika. Zanim zaczniesz ciąć, połóż wyświetlacz w korpusie i odrysuj jego świecące pole.</span></li>
+    <li><span>Korpus: w ściance czołowej od strony czujnika wywierć otwór na kabel czujnika. Wytnij w niej szczelinę około 6 x 2,5 mm na suwak przełącznika. Wywierć też dwa otwory 3 mm na styki ładowania, oddalone o 11 mm, około 17 mm nad dnem. Zetnij żebra na prawej ściance bocznej tam, gdzie przyjdzie antena.</span></li>
+    <li><span>Zrób uszczelkę i przyklej przezroczystą płytkę na okienko, tak jak opisano wyżej. Zostaw obie rzeczy na dobę do utwardzenia.</span></li>
+    <li><span>Wyświetlacz: wylutuj listwę pinów, przylutuj do pól cztery przewody po około 8 cm i zaklej punkty lutowania taśmą. Połóż wyświetlacz ekranem w dół nad okienkiem, polami w stronę dalszego końca, i przymocuj go przy krawędziach klejem na gorąco. Nie dopuść kleju do szkła.</span></li>
+    <li><span>Przełącznik: przylutuj dwa przewody, do środkowego pinu i do jednego skrajnego. Posmaruj suwak odrobiną wazeliny, przełóż go przez szczelinę i osadź przełącznik w kleju epoksydowym.</span></li>
+    <li><span>Styki ładowania: przełóż każdą śrubę przez jej otwór od środka, z odizolowanym końcem przewodu zaciśniętym pod łbem. Uszczelnij otwór silikonem i dokręć na zewnątrz podkładkę i nakrętkę. Nakrętka kołpakowa na wierzchu zakrywa ostry koniec. Oznacz styk plusowy czerwoną farbą. Wlutuj diodę w przewód plusowy, paskiem w stronę płytki XIAO.</span></li>
+    <li><span>Kabel czujnika: utnij wtyczkę, przełóż kabel przez otwór, zawiąż supeł i uszczelnij otwór. Przylutuj rezystor 10 kΩ między przewód żółty a czerwony.</span></li>
+    <li><span>XIAO: przylutuj po jednym przewodzie do pól <span class="mono">BAT+</span> i <span class="mono">BAT-</span> na spodzie i unieruchom oba kroplą kleju.</span></li>
+    <li><span>Akumulator: przyklej go do dna taśmą dwustronną, między dalszymi słupkami na wkręty, przewodami w stronę wyświetlacza.</span></li>
+    <li><span>Przyklej płytkę XIAO do akumulatora dwoma paskami taśmy piankowej, z przewodami akumulatora między paskami. Port USB jest skierowany do końca od strony czujnika. Włóż raz swój kabel USB i sprawdź, czy pasuje.</span></li>
+    <li><span>Połącz przewody w wolnej komorze. Czujnik: czerwony do <span class="mono">3V3</span>, czarny do <span class="mono">GND</span>, żółty do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">VCC</span> do <span class="mono">3V3</span>, <span class="mono">GND</span> do <span class="mono">GND</span>, <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>.</span></li>
+    <li><span>Przewody akumulatora na końcu. Czarny idzie do przewodu <span class="mono">BAT-</span>. Czerwony idzie do przełącznika, a drugi przewód przełącznika wraca wzdłuż prawej ścianki do <span class="mono">BAT+</span>.</span></li>
+    <li><span>Antena: wepnij jej kabel w gniazdo na płytce XIAO i przyklej antenę do prawej ścianki bocznej.</span></li>
+    <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania.</span></li>
+    <li><span>Załóż wieko i dokręć równo cztery wkręty. Przypnij obudowę opaskami do węża, okienkiem do przodu.</span></li>
+  </ol>
+  <p class="caution">Przewody akumulatora tnij i lutuj pojedynczo. Akumulator jest zawsze pod napięciem, a dwa gołe końce, które się zetkną, to zwarcie.</p>
+</section>
+
+<section id="check">
+  <h2>Sprawdź na prawdziwych częściach</h2>
+  <ul class="checks">
+    <li>Wyświetlacz: zakładamy 4 mm grubości bez listwy pinów. Położenie świecącego pola różni się u różnych producentów, więc odrysuj je, zanim wytniesz okienko.</li>
+    <li>Przełącznik: wysokości suwaka nie ma na stronie sklepu, a ścianka czołowa ma około 2,2 mm grubości. Jeśli suwak nie sięga na zewnątrz, ścieńcz ściankę wokół szczeliny od środka.</li>
+    <li>Żebra i słupki w dnie: ich wymiary pochodzą z rysunku Kradex, ale położenie żeber odczytaliśmy z obrazka. Sprawdź je na prawdziwej obudowie.</li>
+    <li>Antena: narysowana jako 40 x 20 mm z kablem 80 mm, według karty katalogowej Seeed anteny do tej płytki. Ma 0,8 mm luzu pod kołnierzem wieka. Sprawdź zasięg Bluetooth, zanim ją przykleisz.</li>
+    <li>Wtyczka USB: narysowana jako długa na 24 mm i gruba na 6,5 mm. Zmierz wtyczkę swojego kabla.</li>
+    <li>Akumulator: rysunki używają największego wymiaru z jego karty katalogowej, 52,5 x 35 x 9,5 mm. Strona sklepu podaje 50 x 34 x 9 mm. Przy największym wymiarze zostaje tylko 1 mm długości.</li>
+    <li>Pola akumulatora, lampka ładowania i gniazdo anteny: ich dokładne położenie odczytaj z płytki. Na rysunkach jest ono tylko przybliżone.</li>
+    <li>Styki ładowania: nierdzewna śruba M3 o długości 10 mm mieści ściankę, podkładkę, nakrętkę i nakrętkę kołpakową. Dociska zwykła nakrętka, bo sama nakrętka kołpakowa może oprzeć się o koniec śruby, zanim dociśnie. Lut nie trzyma się stali nierdzewnej, więc zaciśnij przewód pod łbem albo użyj końcówki oczkowej.</li>
+    <li>Opaski: pętla 20 cm jest policzona dla węża o średnicy zewnętrznej 26 mm. Zmierz swój wąż, zanim je kupisz.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Źródła: rysunek Kradex obudowy Z76, wiki i schemat Seeed płytki XIAO ESP32-C3, karta katalogowa Seeed anteny XIAO ESP32C3 i karta katalogowa Akyga akumulatora. Dalej strony Pololu przetwornicy i konwertera poziomów oraz strony Botland wyświetlacza, przełącznika i czujnika. Zasady połączeń, testy na biurku i lista części są w plikach <span class="mono">docs/wiring.md</span> i <span class="mono">docs/parts.md</span> w repozytorium.</p>
+</footer>
+
+</main>
+</body>
+</html>
