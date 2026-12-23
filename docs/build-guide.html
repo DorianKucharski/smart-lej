@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beer bong timer build</title>
-<meta name="claude:search" content="Build drawings for a hobby beer bong timer: a flow sensor on the hose, a small ESP32 board, a display and a battery in a plastic box. The page shows a wiring diagram, scale drawings of where each part sits in the box and under the lid, and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.">
+<meta name="claude:search" content="Build drawings for a hobby beer bong timer: a flow sensor on the hose, a small ESP32 board, a display and a battery in a sealed plastic box. The page shows a wiring diagram, scale drawings of where each part sits in the base of the box, how the box is sealed against beer, how the battery is charged and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
@@ -245,38 +245,30 @@ svg .p-pad { fill: #e2bb55; }
 svg .p-light { fill: #e4e8ec; }
 svg .under-pad { stroke: var(--on-dark); stroke-dasharray: var(--dash); }
 svg .win { stroke: #5c6670; }
-svg .screw { fill: #3b424a; stroke: #6b747e; }
 svg .knob { fill: #d5dbe1; }
-svg .led { fill: #ff5a4a; }
 svg .tie { fill: #dfe3e7; }
 svg .cable { fill: none; stroke: #3a4149; stroke-linecap: round; }
 svg .arrow { fill: none; stroke: #f2f5f7; stroke-linecap: round; stroke-linejoin: round; }
 svg .handle { fill: #d0453a; }
 svg .post { fill: #7d8791; }
 svg .cut { fill: none; stroke: var(--warn); stroke-dasharray: var(--dash); }
-svg .cutx { fill: none; stroke: var(--warn); }
 svg .batt-tab { fill: #aab5c0; }
-svg .under { fill: rgba(31, 98, 192, .10); stroke: var(--accent); stroke-dasharray: var(--dash); }
-svg .ghost { fill: none; stroke: #aab4be; stroke-dasharray: var(--dots); }
-svg .lid { fill: #e3e7eb; }
-svg .csink { fill: #d0d6dc; }
-svg .hole { fill: var(--sheet); }
-svg .tieband { fill: rgba(21, 32, 43, .11); }
 svg .ribbon { fill: none; stroke: var(--muted); stroke-dasharray: var(--dash); }
-svg .ribbon-tip { fill: none; stroke: var(--muted); }
 svg .socket { fill: #e2bb55; stroke: var(--on-dark); }
-svg .tagdot { fill: var(--accent); }
 svg .resistor { fill: #e8d5a8; }
 svg .rlead { fill: none; stroke: var(--ink); }
 svg .foam { fill: #9aa5b0; }
 svg .chip { fill: #6f7c88; }
 svg .ghostplug { fill: none; stroke: var(--muted); stroke-dasharray: var(--dash); }
-svg .foil { fill: none; stroke: var(--accent); }
-svg .antline { fill: none; stroke: var(--accent); }
 svg .dimline { fill: none; stroke: var(--accent); }
 svg .dim { fill: var(--accent); }
-svg .joint { fill: none; stroke: #8a949e; }
 svg .pinline { fill: none; stroke: var(--muted); }
+svg .fpost { fill: #a9b2bb; }
+svg .winmark { stroke: var(--digits); stroke-dasharray: var(--dash); }
+svg .antfill { fill: var(--accent); }
+svg .coax { fill: none; stroke: var(--accent); }
+svg .plate { fill: #9fd4ee; stroke: var(--accent); }
+svg .gasket { fill: none; stroke: var(--w-orange); }
 
 svg.px { stroke-width: 1.5; --dash: 6 5; }
 svg.px text { font-size: 13.5px; }
@@ -286,7 +278,7 @@ svg.px .wire { stroke-width: 3.4; }
 svg.px .rlead { stroke-width: 2; }
 svg.px .digits { font-size: 22px; }
 
-svg.mm { stroke-width: 2; --dash: 9 7; --dots: 3 7; }
+svg.mm { stroke-width: 2; --dash: 9 7; }
 svg.mm text { font-size: 17.5px; }
 svg.mm .t-s { font-size: 15px; }
 svg.mm .t-xs { font-size: 13.5px; }
@@ -295,9 +287,9 @@ svg.mm .wire { stroke-width: 5; }
 svg.mm .lead { stroke-width: 1.6; }
 svg.mm .cable { stroke-width: 15; }
 svg.mm .digits { font-size: 52px; }
-svg.mm .antline { stroke-width: 5; }
 svg.mm .dimline { stroke-width: 1.6; }
-svg.mm .cutx { stroke-width: 2.4; }
+svg.mm .coax { stroke-width: 5; }
+svg.mm .gasket { stroke-width: 6; }
 
 svg.hero { stroke-width: 4.5; --dash: 20 15; }
 svg.hero text { font-size: 37px; }
@@ -312,9 +304,9 @@ svg.hero .digits { font-size: 64px; }
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-21</p>
+  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-23</p>
   <h1>How the timer goes together</h1>
-  <p class="lead">Three things are drawn here: what connects to what, where each part sits in the box, and the order of the work. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
+  <p class="lead">Every part sits in the base of the box. The lid is a plain plate on a silicone gasket, and the box has no charging port on the outside. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
 </header>
 
 <section id="device">
@@ -322,108 +314,96 @@ svg.hero .digits { font-size: 64px; }
   <div class="split">
     <figure class="fig">
       <div class="sheet">
-        <svg class="hero" viewBox="0 0 1720 3120" role="img" aria-label="Front view of the beer bong: funnel, hose, the box with display and switch strapped to the hose, then the flow sensor between two brass connectors, a short hose piece and the valve.">
+        <svg class="hero" viewBox="0 0 1720 3260" role="img" aria-label="Front view of the beer bong: funnel, hose, the box with the display window strapped to the hose, then the flow sensor between two brass connectors, a short hose piece and the valve.">
 <path class="p-hose o" d="M220 60 H1020 L750 360 H490 Z"/>
 <rect class="p-hose" x="490" y="360" width="260" height="140"/>
 <path class="p-none o" d="M490 360 V500 M750 360 V500"/>
 <path class="p-none o" d="M470 500 q75 -30 150 0 t150 0"/>
 <path class="p-none o" d="M470 570 q75 -30 150 0 t150 0"/>
-<rect class="p-hose" x="490" y="570" width="260" height="1110"/>
-<path class="p-none o" d="M490 570 V1680 M750 570 V1680"/>
-<path class="cable" d="M393.5 1410 C310 1410 290 1500 290 1640 S310 2000 380 2050"/>
-<rect class="p-plastic o" x="393.5" y="620" width="453" height="950" rx="30"/>
-<circle class="screw" cx="467.5" cy="695" r="19"/>
-<circle class="screw" cx="772.5" cy="695" r="19"/>
-<circle class="screw" cx="467.5" cy="1495" r="19"/>
-<circle class="screw" cx="772.5" cy="1495" r="19"/>
-<rect class="p-glass win" x="500" y="820" width="240" height="130" rx="8"/>
-<text class="digits" x="620" y="910" text-anchor="middle">4.82 s</text>
-<rect class="p-glass win" x="590" y="678" width="60" height="25" rx="5"/>
-<rect class="knob" x="594" y="681" width="26" height="19" rx="3"/>
-<circle class="led" cx="551" cy="1505" r="9"/>
-<rect class="p-metal" x="575" y="1556" width="90" height="14"/>
-<rect class="tie o" x="383.5" y="981" width="473" height="48" rx="6"/>
-<rect class="tie o" x="844" y="975" width="32" height="60" rx="5"/>
-<rect class="tie o" x="383.5" y="1316" width="473" height="48" rx="6"/>
-<rect class="tie o" x="844" y="1310" width="32" height="60" rx="5"/>
-<rect class="p-metal o" x="475" y="1615" width="290" height="45" rx="4"/>
-<rect class="p-metal o" x="765" y="1610" width="40" height="55" rx="4"/>
-<polygon class="p-brass o" points="480,1680 760,1680 780,1705 780,1795 760,1820 480,1820 460,1795 460,1705"/>
-<path class="p-none o" d="M540 1680 V1820 M700 1680 V1820"/>
-<rect class="p-plastic o" x="470" y="1820" width="300" height="440" rx="15"/>
-<rect class="p-plastic o" x="440" y="1920" width="360" height="240" rx="30"/>
-<rect class="p-plastic o" x="375" y="1990" width="70" height="110" rx="10"/>
-<path class="arrow" d="M620 1970 V2090 M586 2052 L620 2094 L654 2052"/>
-<polygon class="p-brass o" points="480,2260 760,2260 780,2285 780,2375 760,2400 480,2400 460,2375 460,2285"/>
-<path class="p-none o" d="M540 2260 V2400 M700 2260 V2400"/>
-<rect class="p-hose" x="490" y="2400" width="260" height="240"/>
-<path class="p-none o" d="M490 2400 V2640 M750 2400 V2640"/>
-<rect class="p-metal o" x="475" y="2430" width="290" height="45" rx="4"/>
-<rect class="p-metal o" x="765" y="2425" width="40" height="55" rx="4"/>
-<rect class="p-metal o" x="475" y="2565" width="290" height="45" rx="4"/>
-<rect class="p-metal o" x="765" y="2560" width="40" height="55" rx="4"/>
-<rect class="p-metal o" x="470" y="2640" width="300" height="260" rx="30"/>
-<circle class="p-metal o" cx="620" cy="2770" r="100"/>
-<path class="handle o" d="M620 2738 L990 2680 L1000 2730 L630 2806 Z"/>
-<circle class="p-plastic" cx="620" cy="2770" r="20"/>
-<rect class="p-hose" x="520" y="2900" width="200" height="140"/>
-<path class="p-none o" d="M520 2900 V3040 M720 2900 V3040"/>
-<path class="p-none o" d="M520 3040 H720"/>
+<rect class="p-hose" x="490" y="570" width="260" height="1259"/>
+<path class="p-none o" d="M490 570 V1829 M750 570 V1829"/>
+<rect class="p-plastic o" x="320.5" y="620" width="599" height="1099" rx="30"/>
+<rect class="p-glass win" x="500" y="1296" width="240" height="130" rx="8"/>
+<text class="digits" x="620" y="1386" text-anchor="middle">4.82 s</text>
+<rect class="tie o" x="310.5" y="768" width="619" height="48" rx="6"/>
+<rect class="tie o" x="913.5" y="762" width="32" height="60" rx="5"/>
+<rect class="tie o" x="310.5" y="1546" width="619" height="48" rx="6"/>
+<rect class="tie o" x="913.5" y="1540" width="32" height="60" rx="5"/>
+<rect class="knob o" x="472.5" y="1719" width="30" height="15" rx="3"/>
+<rect class="p-metal o" x="475" y="1764" width="290" height="45" rx="4"/>
+<rect class="p-metal o" x="435" y="1759" width="40" height="55" rx="4"/>
+<polygon class="p-brass o" points="480,1829 760,1829 780,1854 780,1944 760,1969 480,1969 460,1944 460,1854"/>
+<path class="p-none o" d="M540 1829 V1969 M700 1829 V1969"/>
+<rect class="p-plastic o" x="470" y="1969" width="300" height="440" rx="15"/>
+<rect class="p-plastic o" x="440" y="2069" width="360" height="240" rx="30"/>
+<rect class="p-plastic o" x="800" y="2139" width="70" height="110" rx="10"/>
+<path class="arrow" d="M620 2119 V2239 M586 2201 L620 2243 L654 2201"/>
+<polygon class="p-brass o" points="480,2409 760,2409 780,2434 780,2524 760,2549 480,2549 460,2524 460,2434"/>
+<path class="p-none o" d="M540 2409 V2549 M700 2409 V2549"/>
+<rect class="p-hose" x="490" y="2549" width="260" height="240"/>
+<path class="p-none o" d="M490 2549 V2789 M750 2549 V2789"/>
+<rect class="p-metal o" x="475" y="2579" width="290" height="45" rx="4"/>
+<rect class="p-metal o" x="765" y="2574" width="40" height="55" rx="4"/>
+<rect class="p-metal o" x="475" y="2714" width="290" height="45" rx="4"/>
+<rect class="p-metal o" x="765" y="2709" width="40" height="55" rx="4"/>
+<rect class="p-metal o" x="470" y="2789" width="300" height="260" rx="30"/>
+<circle class="p-metal o" cx="620" cy="2919" r="100"/>
+<path class="handle o" d="M620 2887 L990 2829 L1000 2879 L630 2955 Z"/>
+<circle class="p-plastic" cx="620" cy="2919" r="20"/>
+<rect class="p-hose" x="520" y="3049" width="200" height="140"/>
+<path class="p-none o" d="M520 3049 V3189 M720 3049 V3189"/>
+<path class="p-none o" d="M520 3189 H720"/>
+<path class="cable" d="M747.5 1719 C747.5 1880 950 1820 950 1980 S930 2194 870 2194"/>
 <path class="lead" d="M1100 170 H970"/>
 <text x="1120" y="183">Funnel</text>
 <path class="lead" d="M1100 440 H760"/>
 <text x="1120" y="453">Hose, 19 mm inside</text>
-<path class="lead" d="M1100 690 H660"/>
-<text x="1120" y="703">Slide switch</text>
-<path class="lead" d="M1100 885 H750"/>
-<text x="1120" y="898">Display</text>
-<path class="lead" d="M1100 1005 H885"/>
-<text x="1120" y="1018">Cable tie</text>
-<path class="lead" d="M1100 1145 H855"/>
-<text x="1120" y="1158">Box, 95 x 45 x 23 mm</text>
-<path class="lead" d="M1100 1340 H885"/>
-<text x="1120" y="1353">Cable tie</text>
-<path class="lead" d="M1100 1505 H566"/>
-<text x="1120" y="1518">Hole above the charge light</text>
-<path class="lead" d="M1100 1586 H620 V1573"/>
-<text x="1120" y="1599">USB-C port, in the bottom end</text>
-<path class="lead" d="M1100 1664 H812 V1656"/>
-<text x="1120" y="1677">Hose clamp</text>
-<path class="lead" d="M1100 1750 H786"/>
-<text x="1120" y="1763">Brass connector</text>
-<path class="lead" d="M1100 2040 H806"/>
-<text x="1120" y="2053">Flow sensor FS300A</text>
-<path class="lead" d="M1100 2330 H786"/>
-<text x="1120" y="2343">Brass connector</text>
-<path class="lead" d="M1100 2452 H812"/>
-<text x="1120" y="2465">Hose clamp</text>
-<path class="lead" d="M1100 2525 H756"/>
-<text x="1120" y="2538">Hose piece, about 4 cm</text>
-<path class="lead" d="M1100 2860 H776"/>
-<text x="1120" y="2873">Valve</text>
-<path class="lead" d="M1100 2980 H726"/>
-<text x="1120" y="2993">To the mouth</text>
-<text class="t-s muted" x="1120" y="2100">arrow points down</text>
-<path class="lead" d="M260 1760 H294"/>
-<text x="250" y="1773" text-anchor="end">Sensor cable</text>
+<path class="lead" d="M1100 792 H952"/>
+<text x="1120" y="805">Strap</text>
+<path class="lead" d="M1100 1040 H925"/>
+<text x="1120" y="1053">Box, 110 x 60 x 28 mm</text>
+<path class="lead" d="M1100 1361 H746"/>
+<text x="1120" y="1374">Display behind a sealed window</text>
+<path class="lead" d="M1100 1570 H952"/>
+<text x="1120" y="1583">Strap</text>
+<path class="lead" d="M1100 1870 H900"/>
+<text x="1120" y="1883">Sensor cable</text>
+<path class="lead" d="M1100 1955 H786"/>
+<text x="1120" y="1968">Brass connector</text>
+<path class="lead" d="M1100 2194 H876"/>
+<text x="1120" y="2207">Flow sensor FS300A</text>
+<path class="lead" d="M1100 2479 H786"/>
+<text x="1120" y="2492">Brass connector</text>
+<path class="lead" d="M1100 2601 H812"/>
+<text x="1120" y="2614">Hose clamp</text>
+<path class="lead" d="M1100 2679 H756"/>
+<text x="1120" y="2692">Hose piece, about 4 cm</text>
+<path class="lead" d="M1100 3009 H776"/>
+<text x="1120" y="3022">Valve</text>
+<path class="lead" d="M1100 3129 H726"/>
+<text x="1120" y="3142">To the mouth</text>
+<text class="t-s muted" x="1120" y="2254">arrow points down</text>
+<path class="lead" d="M260 1727 H466"/>
+<text x="250" y="1740" text-anchor="end">Slide switch</text>
         </svg>
       </div>
       <figcaption><b>Figure 1.</b> Front view. The box is drawn to scale and the parts below it are close to their real size. The funnel and the hose above the box are shortened.</figcaption>
     </figure>
     <ul class="notes">
-      <li>The box hangs on the hose just above the flow sensor. Two cable ties hold it.</li>
-      <li>The far end of the box points up, to the funnel. The sensor end points down.</li>
-      <li>Both wall openings are at the sensor end: the USB-C port in the end wall and the cable hole in the left side wall. Beer that runs down the hose does not reach them.</li>
-      <li>The lid has three openings: the window of the display, the slot of the switch and a small hole above the charge light.</li>
+      <li>The box is the Kradex Z76, 110 x 60 x 28 mm. It hangs on the hose just above the flow sensor.</li>
+      <li>The floor of the base is the front. The display looks out through a window in it, and a clear plate is glued over the window.</li>
+      <li>The lid is the back and lies against the hose. Nothing is mounted on it and no wire goes to it.</li>
+      <li>Only two openings go through the walls: the sensor cable and the slider of the switch. Both are in the end wall that points down, so beer that runs down the box drips off below them.</li>
+      <li>There is no charging port outside. The USB-C port is inside, and the battery is charged with the lid off.</li>
       <li>The pads of the display point up. Then the picture is the right way up when the funnel is held high.</li>
-      <li>The cable ties cross the lid. To open the box, cut them and put on new ones. The pack has 100.</li>
+      <li>The box must come off the hose before the lid opens. Use two hook-and-loop straps, or cable ties that open again. The loop around the box and the hose is about 20 cm long, so each strap must be 25 cm or longer.</li>
     </ul>
   </div>
 </section>
 
 <section id="wiring">
   <h2>What connects to what</h2>
-  <p>Everything is soldered. The XIAO is drawn as it lies in the box, with the USB port down, so the left and right pads match the drawings further below.</p>
+  <p>Everything is soldered. The XIAO is drawn as it lies in the box when you look in from the back, with the USB port down, so the left and right pads match the drawings further below.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
       <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Wiring diagram of the simple version. The battery goes through the slide switch to the battery pads of the XIAO. The display uses 3V3, GND, D4 and D5. The flow sensor uses 3V3, GND and D1, with a 10 kilo-ohm resistor between its yellow and red wire.">
@@ -608,215 +588,193 @@ svg.hero .digits { font-size: 64px; }
 
 <section id="box">
   <h2>Where each part sits</h2>
-  <p>The posts of the box fix the order of the parts. The XIAO fits between two screw posts at the sensor end. The battery fills the middle. The far end stays free, and the switch hangs there from the lid.</p>
+  <p>All parts are fixed in the base. From the sensor end there is first a free bay of 22 mm. The cable comes in there, the switch sits there, and the wires are joined there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay.</p>
   <figure class="fig">
-    <div class="sheet wide">
-      <svg class="mm" viewBox="0 0 1540 1100" role="img" aria-label="Two scale drawings side by side. Left: the base of the box seen from above, with the XIAO at the sensor end, the battery in the middle, the battery wires in a channel along the left wall and the sensor cable entering through the left wall. Right: the lid seen from outside, with the switch at the far end, the display window in the upper half, and the antenna and the charge light hole near the sensor end.">
-<text class="hd" x="486.5" y="38" text-anchor="middle">In the base</text>
-<text class="hd" x="1046.5" y="38" text-anchor="middle">Under the lid, seen from outside</text>
-<text class="t-s muted" x="766.5" y="84" text-anchor="middle">far end</text>
-<text class="t-s muted" x="766.5" y="1004" text-anchor="middle">sensor end</text>
-<rect class="p-wall o" x="260" y="60" width="453" height="950" rx="30"/>
-<rect class="p-floor" x="284.5" y="85" width="404" height="900" rx="10"/>
-<rect class="p-floor" x="421.5" y="982" width="130" height="31"/>
-<rect class="p-floor" x="257" y="830" width="31" height="40"/>
-<rect class="p-wall" x="284.5" y="736" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="736" width="8.5" height="10"/>
-<rect class="p-wall" x="284.5" y="769" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="769" width="8.5" height="10"/>
-<rect class="p-wall" x="284.5" y="280" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="280" width="8.5" height="10"/>
-<rect class="p-wall" x="284.5" y="313" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="313" width="8.5" height="10"/>
-<rect class="p-batt o" x="330" y="194" width="350" height="525" rx="15"/>
-<rect class="batt-tab" x="360" y="194" width="290" height="26"/>
-<text x="505" y="435" text-anchor="middle">Li-Pol battery</text>
-<text class="t-s muted" x="505" y="463" text-anchor="middle">up to 52.5 x 35, 9.5 high</text>
-<text class="t-s muted" x="505" y="487" text-anchor="middle">on double-sided tape</text>
-<circle class="cut" cx="337" cy="694" r="31.5"/>
-<path class="cutx" d="M326 683 L348 705 M348 683 L326 705"/>
-<circle class="cut" cx="632" cy="694" r="31.5"/>
-<path class="cutx" d="M621 683 L643 705 M643 683 L621 705"/>
-<circle class="cut" cx="337" cy="377" r="31.5"/>
-<path class="cutx" d="M326 366 L348 388 M348 366 L326 388"/>
-<circle class="cut" cx="632" cy="377" r="31.5"/>
-<path class="cutx" d="M621 366 L643 388 M643 366 L621 388"/>
-<circle class="post o" cx="338" cy="934" r="34.8"/>
-<circle class="p-floor o" cx="338" cy="934" r="16"/>
-<circle class="post o" cx="635.5" cy="934" r="34.8"/>
-<circle class="p-floor o" cx="635.5" cy="934" r="16"/>
-<circle class="post o" cx="338" cy="139" r="34.8"/>
-<circle class="p-floor o" cx="338" cy="139" r="16"/>
-<circle class="post o" cx="635.5" cy="139" r="34.8"/>
-<circle class="p-floor o" cx="635.5" cy="139" r="16"/>
-<rect class="p-pcb o" x="397.5" y="760" width="178" height="210" rx="8"/>
-<rect class="p-metal o" x="441.5" y="911.5" width="90" height="76" rx="6"/>
-<circle class="p-pad" cx="410.3" cy="941.2" r="7"/>
-<circle class="p-pad" cx="562.7" cy="941.2" r="7"/>
-<circle class="p-pad" cx="410.3" cy="915.8" r="7"/>
-<circle class="p-pad" cx="562.7" cy="915.8" r="7"/>
-<circle class="p-pad" cx="410.3" cy="890.4" r="7"/>
-<circle class="p-pad" cx="562.7" cy="890.4" r="7"/>
-<circle class="p-pad" cx="410.3" cy="865" r="7"/>
-<circle class="p-pad" cx="562.7" cy="865" r="7"/>
-<circle class="p-pad" cx="410.3" cy="839.6" r="7"/>
-<circle class="p-pad" cx="562.7" cy="839.6" r="7"/>
-<circle class="p-pad" cx="410.3" cy="814.2" r="7"/>
-<circle class="p-pad" cx="562.7" cy="814.2" r="7"/>
-<circle class="p-pad" cx="410.3" cy="788.8" r="7"/>
-<circle class="p-pad" cx="562.7" cy="788.8" r="7"/>
-<text class="mono t-xs on-dark" x="420" y="920.6">GND</text>
-<text class="mono t-xs on-dark" x="420" y="895.2">3V3</text>
-<text class="mono t-xs on-dark" x="553" y="920.6" text-anchor="end">D1</text>
-<text class="mono t-xs on-dark" x="553" y="844.4" text-anchor="end">D4</text>
-<text class="mono t-xs on-dark" x="553" y="819" text-anchor="end">D5</text>
-<text class="on-dark t-s" x="486.5" y="877" text-anchor="middle">XIAO</text>
-<circle class="p-pad under-pad" cx="456" cy="802" r="7"/>
-<circle class="p-pad under-pad" cx="477" cy="832" r="7"/>
-<text class="mono t-xs on-dark" x="466" y="806.8">BAT+</text>
-<text class="mono t-xs on-dark" x="487" y="836.8">BAT-</text>
-<circle class="socket" cx="532" cy="783" r="9"/>
-<path class="wire w-black" d="M440 212 V189 H316 V704 Q316 734 346 734 H477 V760"/>
-<path class="wire w-black hid" d="M477 760 V825"/>
-<path class="wire w-red" d="M400 124 V179 H306 V716 Q306 746 336 746 H456 V760"/>
-<path class="wire w-red hid" d="M456 760 V795"/>
-<path class="wire w-red" d="M480 212 V124"/>
-<circle class="tagdot" cx="400" cy="117" r="8"/>
-<circle class="tagdot" cx="480" cy="117" r="8"/>
-<path class="cable" d="M215 850 H284.5"/>
-<path class="wire w-red" d="M284.5 844 C330 844 350 890.4 403 890.4"/>
-<path class="wire w-yellow" d="M284.5 850 C330 850 355 903 397.5 903 H553 L562.7 915.8"/>
-<path class="wire w-black" d="M284.5 856 C325 856 350 915.8 403 915.8"/>
-<rect class="resistor o" x="363" y="878" width="11" height="22" rx="3"/>
-<circle class="tagdot" cx="302" cy="800" r="7"/>
-<path class="lead" d="M236 77 H440 V106"/>
-<text x="230" y="83" text-anchor="end">Two wires go up to</text>
-<text x="230" y="106" text-anchor="end">the switch in the lid</text>
-<path class="lead" d="M236 290 H301"/>
-<text x="230" y="296" text-anchor="end">Battery wires in a</text>
-<text x="230" y="319" text-anchor="end">channel of 4.5 mm</text>
-<path class="lead" d="M236 377 H304"/>
-<text x="230" y="383" text-anchor="end">Floor post, cut off</text>
-<text x="230" y="406" text-anchor="end">(four of them)</text>
-<path class="lead" d="M236 725 H299"/>
-<text x="230" y="688" text-anchor="end">The battery wires turn</text>
-<text x="230" y="711" text-anchor="end">here and go under</text>
-<text x="230" y="734" text-anchor="end">the board</text>
-<path class="lead" d="M236 800 H294"/>
-<text x="230" y="795" text-anchor="end">From the lid: 4 display</text>
-<text x="230" y="818" text-anchor="end">wires, antenna cable</text>
-<text x="208" y="857" text-anchor="end">Sensor cable, hole</text>
-<text x="208" y="880" text-anchor="end">of about 4 mm</text>
-<path class="lead" d="M236 934 H302"/>
-<text x="230" y="940" text-anchor="end">Screw post (four)</text>
-<path class="lead" d="M486.5 1036 V1014"/>
-<text x="486.5" y="1052" text-anchor="middle">USB-C opening, about 13 x 7,</text>
-<text x="486.5" y="1075" text-anchor="middle">for the whole plug head</text>
-<path class="lead" d="M340 831 L362 875"/>
-<text class="t-xs" x="334" y="826" text-anchor="middle">10 kΩ</text>
-<rect class="lid o" x="820" y="60" width="453" height="950" rx="30"/>
-<rect class="ghost" x="890" y="194" width="350" height="525" rx="15"/>
-<rect class="ghost" x="957.5" y="760" width="178" height="210" rx="8"/>
-<circle class="csink" cx="894" cy="134" r="35"/>
-<circle class="hole o" cx="894" cy="134" r="19"/>
-<circle class="csink" cx="1199" cy="134" r="35"/>
-<circle class="hole o" cx="1199" cy="134" r="19"/>
-<circle class="csink" cx="894" cy="936" r="35"/>
-<circle class="hole o" cx="894" cy="936" r="19"/>
-<circle class="csink" cx="1199" cy="936" r="35"/>
-<circle class="hole o" cx="1199" cy="936" r="19"/>
-<rect class="tieband" x="820" y="421" width="453" height="48"/>
-<rect class="tieband" x="820" y="756" width="453" height="48"/>
-<rect class="under" x="910" y="205" width="273" height="280" rx="6"/>
-<circle class="p-pad" cx="1008.4" cy="219" r="6.5"/>
-<circle class="p-pad" cx="1033.8" cy="219" r="6.5"/>
-<circle class="p-pad" cx="1059.2" cy="219" r="6.5"/>
-<circle class="p-pad" cx="1084.6" cy="219" r="6.5"/>
-<rect class="p-glass o" x="926.5" y="260" width="240" height="130" rx="5"/>
-<text class="digits" x="1046.5" y="345" text-anchor="middle">4.82 s</text>
-<rect class="under" x="996.5" y="118" width="100" height="25" rx="3"/>
-<rect class="p-glass" x="1016.5" y="121" width="60" height="19" rx="4"/>
-<rect class="knob" x="1020" y="122.5" width="24" height="16" rx="3"/>
-<rect class="under" x="946.5" y="525" width="200" height="400" rx="10"/>
-<circle class="hole o" cx="977.5" cy="945" r="10"/>
-<circle class="led" cx="977.5" cy="945" r="4.5"/>
-<path class="ribbon" d="M1008.4 219 H868 V794"/>
-<path class="ribbon-tip" d="M861 782 L868 798 L875 782"/>
-<path class="ribbon" d="M1026 143 V176 M1066 143 V176"/>
-<text class="t-xs muted" x="849" y="905" transform="rotate(-90 849 905)">to the XIAO</text>
-<text class="t-xs muted" x="1046.5" y="512" text-anchor="middle">battery below</text>
-<text class="t-xs muted" x="1046.5" y="957" text-anchor="middle">XIAO below</text>
-<path class="lead" d="M1299 176 H1120 L1099 146"/>
-<text x="1305" y="182">Slide switch, slot</text>
-<text x="1305" y="205">about 6 x 2.5</text>
-<path class="lead" d="M1299 238 H1120 L1094 223"/>
-<text x="1305" y="244">Display pads from the</text>
-<text x="1305" y="267">left: VCC, GND, SCL, SDA</text>
-<path class="lead" d="M1299 324 H1169"/>
-<text x="1305" y="330">Window about 24 x 13,</text>
-<text x="1305" y="353">clear foil on top</text>
-<path class="lead" d="M1299 445 H1276"/>
-<text x="1305" y="451">Cable tie</text>
-<path class="lead" d="M1299 614 H1149"/>
-<text x="1305" y="620">Antenna inside the lid,</text>
-<text x="1305" y="643">40 x 20, cable 80 mm</text>
-<path class="lead" d="M1299 780 H1276"/>
-<text x="1305" y="786">Cable tie</text>
-<path class="lead" d="M1299 988 H1015 L988 953"/>
-<text x="1305" y="994">Hole of 2 mm above</text>
-<text x="1305" y="1017">the charge light</text>
+    <div class="sheet mid narrow">
+      <svg class="mm" viewBox="60 20 1130 1270" role="img" aria-label="Scale drawing of the inside of the base, seen from the back with the lid off. From the sensor end: a free bay with the cable entry and the slide switch, the display face down over the window, then the battery with the XIAO on top of it. The antenna stands on the right side wall.">
+<text class="hd" x="609.2" y="46" text-anchor="middle">Inside the base, seen from the back</text>
+<text class="t-s muted" x="609.2" y="80" text-anchor="middle">far end, towards the funnel</text>
+<text class="t-s muted" x="609.2" y="1223" text-anchor="middle">sensor end</text>
+<path class="cable" d="M481.5 1270 V1164"/>
+<rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
+<rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
+<rect class="p-floor" x="461.5" y="1165" width="40" height="26"/>
+<rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
+<rect class="p-wall" x="331.5" y="865" width="15" height="11"/>
+<rect class="cut" x="872" y="865" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="830" width="15" height="11"/>
+<rect class="cut" x="872" y="830" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="427" width="15" height="11"/>
+<rect class="p-wall" x="872" y="427" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="392" width="15" height="11"/>
+<rect class="p-wall" x="872" y="392" width="15" height="11"/>
+<rect class="antfill" x="879" y="671" width="6" height="400"/>
+<rect class="p-oled o" x="472.5" y="666" width="273" height="280" rx="5"/>
+<rect class="p-glass winmark" x="489" y="766" width="240" height="130" rx="5"/>
+<circle class="p-pad" cx="570.9" cy="679" r="6.5"/>
+<circle class="p-pad" cx="596.3" cy="679" r="6.5"/>
+<circle class="p-pad" cx="621.7" cy="679" r="6.5"/>
+<circle class="p-pad" cx="647.1" cy="679" r="6.5"/>
+<text class="t-s on-dark" x="609" y="837" text-anchor="middle">window</text>
+<text class="t-s on-dark" x="609" y="930" text-anchor="middle">Display, glass down</text>
+<rect class="p-batt o" x="434.5" y="122" width="350" height="525" rx="15"/>
+<rect class="batt-tab" x="464.5" y="621" width="290" height="26"/>
+<text x="609.5" y="246" text-anchor="middle">Li-Pol battery</text>
+<text class="t-s muted" x="609.5" y="274" text-anchor="middle">up to 52.5 x 35, 9.5 high</text>
+<text class="t-s muted" x="609.5" y="298" text-anchor="middle">on double-sided tape</text>
+<circle class="fpost o" cx="387.5" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="387.5" cy="819" r="12"/>
+<circle class="fpost o" cx="832" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="832" cy="819" r="12"/>
+<circle class="fpost o" cx="384.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="384.5" cy="458.5" r="12"/>
+<circle class="fpost o" cx="834.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="834.5" cy="458.5" r="12"/>
+<circle class="post o" cx="385.5" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="1112" r="17"/>
+<circle class="post o" cx="831" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="1112" r="17"/>
+<circle class="post o" cx="385.5" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="171" r="17"/>
+<circle class="post o" cx="831" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="171" r="17"/>
+<rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
+<rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<path class="wire w-red" d="M736.5 647 L736.5 656.5 L759.5 656.5 L759.5 1051 L741.5 1086"/>
+<path class="wire w-red" d="M766.9 1086 L773.5 1056 L773.5 469 L698 469"/>
+<path class="wire w-black" d="M487.5 1166 L455.5 1096 L455.5 582.8 L525.8 582.8"/>
+<path class="wire w-red" d="M475.5 1166 L437.5 1096 L437.5 557.4 L525.8 557.4"/>
+<rect class="resistor o" x="433" y="1020" width="18" height="26" rx="3"/>
+<path class="ribbon" d="M583.5 679 L507.5 636 L507.5 596"/>
+<path class="ribbon" d="M634.5 679 L713.5 636 L713.5 494 L695.5 494"/>
+<path class="coax" d="M654.5 450 L696.5 416 L793.5 416 L793.5 521 L873.5 606 L880.5 671"/>
+<rect class="p-pcb o" x="520" y="427" width="178" height="210" rx="8"/>
+<rect class="p-metal o" x="564" y="578.5" width="90" height="73.5" rx="6"/>
+<circle class="p-pad" cx="532.8" cy="608.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="608.2" r="7"/>
+<circle class="p-pad" cx="532.8" cy="582.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="582.8" r="7"/>
+<text class="mono t-xs on-dark" x="542.3" y="587.6">GND</text>
+<text class="mono t-xs on-dark" x="675.7" y="587.6" text-anchor="end">D1</text>
+<circle class="p-pad" cx="532.8" cy="557.4" r="7"/>
+<circle class="p-pad" cx="685.2" cy="557.4" r="7"/>
+<text class="mono t-xs on-dark" x="542.3" y="562.2">3V3</text>
+<circle class="p-pad" cx="532.8" cy="532" r="7"/>
+<circle class="p-pad" cx="685.2" cy="532" r="7"/>
+<circle class="p-pad" cx="532.8" cy="506.6" r="7"/>
+<circle class="p-pad" cx="685.2" cy="506.6" r="7"/>
+<text class="mono t-xs on-dark" x="675.7" y="511.4" text-anchor="end">D4</text>
+<circle class="p-pad" cx="532.8" cy="481.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="481.2" r="7"/>
+<text class="mono t-xs on-dark" x="675.7" y="486" text-anchor="end">D5</text>
+<circle class="p-pad" cx="532.8" cy="455.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="455.8" r="7"/>
+<circle class="p-pad under-pad" cx="578.5" cy="469" r="7"/>
+<circle class="p-pad under-pad" cx="599.5" cy="499" r="7"/>
+<text class="mono t-xs on-dark" x="578.5" y="457" text-anchor="middle">BAT+</text>
+<text class="mono t-xs on-dark" x="609" y="503.8">BAT-</text>
+<circle class="socket" cx="654.5" cy="450" r="9"/>
+<text class="on-dark t-s" x="641.5" y="544" text-anchor="middle">XIAO</text>
+<path class="wire w-red hid" d="M698 469 L585.5 469"/>
+<path class="wire w-black hid" d="M611.5 647 L600.5 506"/>
+<path class="wire w-yellow" d="M481.5 1166 L446.5 1096 L446.5 570 L705.5 570 L705.5 582.8 L692.2 582.8"/>
+<path class="lead" d="M301 171 H351.5"/>
+<text x="295" y="177" text-anchor="end">Screw post (four)</text>
+<path class="lead" d="M301 515 H517"/>
+<text x="295" y="521" text-anchor="end">XIAO on the battery,</text>
+<text x="295" y="544" text-anchor="end">on foam tape</text>
+<path class="lead" d="M301 631 H561"/>
+<text x="295" y="637" text-anchor="end">USB port. The plug comes</text>
+<text x="295" y="660" text-anchor="end">in over the display</text>
+<path class="lead" d="M301 766 H433.5"/>
+<text x="295" y="772" text-anchor="end">Sensor wires go up</text>
+<text x="295" y="795" text-anchor="end">the left side</text>
+<path class="lead" d="M301 819 H354.5"/>
+<text x="295" y="825" text-anchor="end">Floor post, stays (four)</text>
+<path class="lead" d="M301 1033 H430"/>
+<text x="295" y="1039" text-anchor="end">10 kΩ between yellow</text>
+<text x="295" y="1062" text-anchor="end">and red</text>
+<path class="lead" d="M301 1230 H471.5"/>
+<text x="295" y="1212" text-anchor="end">Sensor cable. Hole of</text>
+<text x="295" y="1235" text-anchor="end">about 4 mm, sealed</text>
+<text x="295" y="1258" text-anchor="end">with silicone</text>
+<path class="lead" d="M920 563 H838"/>
+<text x="926" y="569">Antenna cable</text>
+<path class="lead" d="M920 679 H656.1"/>
+<text x="926" y="685">Display pads, on this edge</text>
+<path class="lead" d="M920 780 H732"/>
+<text x="926" y="786">Window, about 24 x 13.</text>
+<text x="926" y="809">Cut it from this side</text>
+<path class="lead" d="M920 853 H889"/>
+<text x="926" y="859">Ribs under the antenna,</text>
+<text x="926" y="882">cut off</text>
+<path class="lead" d="M920 926 H778.5"/>
+<text x="926" y="932">Two red wires between</text>
+<text x="926" y="955">battery, switch and XIAO</text>
+<path class="lead" d="M920 1006 H889"/>
+<text x="926" y="1012">Antenna on the side wall,</text>
+<text x="926" y="1035">40 x 20</text>
+<path class="lead" d="M920 1226 H780 L759.5 1206"/>
+<text x="926" y="1232">Slide switch in epoxy.</text>
+<text x="926" y="1255">The slider goes through</text>
+<text x="926" y="1278">the end wall</text>
       </svg>
     </div>
-    <figcaption><b>Figure 4.</b> Scale drawings. Left: the parts on the floor of the box. Right: the lid seen from outside. Parts glued under the lid are dashed blue, and the dotted outlines show what lies below them. The wires from the lid are not drawn in the base. Figure 2 shows where they go.</figcaption>
+    <figcaption><b>Figure 4.</b> Scale drawing of the base with the lid off. This is the view from the back, so left and right are swapped against Figure 1. The display wires are dashed. Figure 2 shows where they go. The four floor posts stay, and the wires pass between them and the display.</figcaption>
   </figure>
 
   <figure class="fig">
     <div class="sheet wide">
-      <svg class="mm" viewBox="0 40 1240 460" role="img" aria-label="Section along the box, sensor end on the left. The XIAO lies on foam tape at the left with its USB port in the end wall. The battery lies on the floor in the middle. The display hangs under the lid above the battery, and the switch hangs under the lid at the right end.">
-<rect class="p-wall" x="170" y="395.5" width="950" height="24.5"/>
-<rect class="p-wall" x="170" y="219" width="25" height="105"/>
-<rect class="p-wall" x="1095" y="219" width="25" height="176.5"/>
-<rect class="p-wall" x="170" y="188" width="62" height="31"/>
-<rect class="p-wall" x="238" y="188" width="552" height="31"/>
-<rect class="p-wall" x="920" y="188" width="117" height="31"/>
-<rect class="p-wall" x="1062" y="188" width="58" height="31"/>
-<rect class="p-wall" x="195" y="219" width="14.5" height="15"/>
-<rect class="p-wall" x="1080.5" y="219" width="14.5" height="15"/>
-<path class="joint" d="M170 219 H195 M1095 219 H1120"/>
-<path class="foil" d="M780 185 H930"/>
-<path class="antline" d="M255 222.5 H655"/>
-<rect class="foam" x="210" y="385.5" width="210" height="10"/>
-<rect class="p-pcb" x="210" y="375.5" width="210" height="10"/>
-<rect class="p-metal o" x="195" y="343.5" width="73.5" height="32" rx="3"/>
-<rect class="chip" x="300" y="364.5" width="80" height="11"/>
-<rect class="ghostplug" x="30" y="325" width="125" height="69" rx="10"/>
-<rect class="ghostplug" x="155" y="347" width="40" height="25" rx="3"/>
-<rect class="foam" x="461" y="390.5" width="525" height="5"/>
-<rect class="p-batt o" x="461" y="295.5" width="525" height="95" rx="8"/>
-<rect class="p-oled o" x="695" y="219" width="280" height="40" rx="3"/>
-<rect class="p-light o" x="1037" y="219" width="25" height="65" rx="2"/>
-<rect class="knob o" x="1043" y="176" width="13" height="43" rx="2"/>
-<path class="pinline" d="M1044 284 V318 M1055 284 V318"/>
-<path class="dimline" d="M440.5 219 V395.5 M433 219 H448 M433 395.5 H448"/>
-<text class="mono t-s dim" x="435" y="332" text-anchor="middle" transform="rotate(-90 435 332)">17.65</text>
-<path class="dimline" d="M740 259 V295.5 M733 259 H747 M733 295.5 H747"/>
-<text class="mono t-s dim" x="753" y="283">3.6</text>
-<path class="dimline" d="M195 455 H1095 M195 447 V463 M1095 447 V463"/>
-<text class="mono t-s dim" x="645" y="482" text-anchor="middle">90 inside</text>
-<path class="dimline" d="M1160 188 V420 M1152 188 H1168 M1152 420 H1168"/>
-<text class="mono t-s dim" x="1183" y="304" text-anchor="middle" transform="rotate(-90 1183 304)">23.2</text>
-<text x="315" y="316" text-anchor="middle">XIAO</text>
-<text x="723" y="350" text-anchor="middle">battery, up to 9.5 high</text>
-<text class="t-s muted" x="92" y="309" text-anchor="middle">USB-C plug</text>
-<path class="lead" d="M855 102 V215"/>
-<text x="855" y="90" text-anchor="middle">Display behind the window, about 4 thick</text>
-<path class="lead" d="M455 146 V218"/>
-<text x="455" y="134" text-anchor="middle">Antenna under the lid</text>
-<path class="lead" d="M1050 146 V172"/>
-<text x="1050" y="134" text-anchor="middle">Switch</text>
+      <svg class="mm" viewBox="0 50 1400 570" role="img" aria-label="Section along the box, sensor end on the left. The display lies on the floor over the window. The battery lies on the floor behind it and the XIAO lies on top of the battery. The lid is a plain plate with a silicone gasket under its edge.">
+<rect class="p-wall" x="200" y="460" width="292" height="25"/>
+<rect class="p-wall" x="622" y="460" width="676" height="25"/>
+<rect class="plate" x="452" y="485" width="210" height="8"/>
+<rect class="p-wall" x="200" y="430" width="22" height="30"/>
+<rect class="p-wall" x="200" y="352.5" width="22" height="37.5"/>
+<rect class="p-wall" x="200" y="233.5" width="22" height="94"/>
+<rect class="p-wall" x="1276" y="233.5" width="22" height="226.5"/>
+<rect class="p-wall" x="200" y="202" width="1098" height="31.5"/>
+<rect class="p-wall" x="224.5" y="233.5" width="15" height="18.5"/>
+<rect class="p-wall" x="1258.5" y="233.5" width="15" height="18.5"/>
+<path class="gasket" d="M200 233.5 H222 M1276 233.5 H1298"/>
+<rect class="p-oled o" x="442" y="420" width="280" height="40" rx="3"/>
+<text class="t-s on-dark" x="582" y="447" text-anchor="middle">display</text>
+<rect class="foam" x="741" y="455" width="525" height="5"/>
+<rect class="p-batt o" x="741" y="360" width="525" height="95" rx="8"/>
+<text x="1062" y="416" text-anchor="middle">battery, up to 9.5 high</text>
+<rect class="foam" x="756" y="340" width="200" height="20"/>
+<rect class="p-pcb" x="751" y="330" width="210" height="10"/>
+<rect class="p-metal o" x="736" y="298" width="73.5" height="32" rx="3"/>
+<rect class="chip" x="832" y="307" width="90" height="23"/>
+<rect class="ghostplug" x="496" y="281.5" width="240" height="65" rx="10"/>
+<text class="t-s muted" x="616" y="321" text-anchor="middle">USB-C plug, lid off</text>
+<rect class="p-light o" x="222" y="327.5" width="65" height="25" rx="2"/>
+<rect class="knob o" x="184" y="333.5" width="38" height="13" rx="2"/>
+<path class="pinline" d="M287 334 H322 M287 346 H322"/>
+<rect class="p-plastic" x="30" y="390" width="207" height="40" rx="20"/>
+<path class="dimline" d="M382 233.5 V460 M374.5 233.5 H389.5 M374.5 460 H389.5"/>
+<text class="mono t-s dim" x="376" y="347" text-anchor="middle" transform="rotate(-90 376 347)">22.65</text>
+<path class="dimline" d="M782 233.5 V298 M775 233.5 H789 M775 298 H789"/>
+<text class="mono t-s dim" x="795" y="271">6.4 free</text>
+<path class="dimline" d="M1338 202 V485 M1330 202 H1346 M1330 485 H1346"/>
+<text class="mono t-s dim" x="1361" y="343.5" text-anchor="middle" transform="rotate(-90 1361 343.5)">28.3</text>
+<path class="dimline" d="M222 570 H1276 M222 562 V578 M1276 562 V578"/>
+<text class="mono t-s dim" x="749" y="598" text-anchor="middle">105.4 inside</text>
+<text class="t-s muted" x="1062" y="188" text-anchor="middle">back, against the hose</text>
+<text class="t-s muted" x="1062" y="526" text-anchor="middle">front</text>
+<path class="lead" d="M882 102 V305"/>
+<text x="882" y="90" text-anchor="middle">XIAO on foam tape</text>
+<path class="lead" d="M562 146 V199"/>
+<text x="562" y="134" text-anchor="middle">Lid, a plain plate</text>
+<path class="lead" d="M557 516 V496"/>
+<text x="557" y="536" text-anchor="middle">Clear plate, glued over the window</text>
+<path class="lead" d="M180 233.5 H196"/>
+<text x="175" y="239.5" text-anchor="end">Silicone gasket</text>
+<text x="175" y="346" text-anchor="end">Slide switch</text>
+<text x="20" y="378">Sensor cable</text>
       </svg>
     </div>
-    <figcaption><b>Figure 5.</b> Section along the box, sensor end on the left. The lid is about 3 mm thick. About 3.6 mm stay free between the battery and the display, enough for the display wires and a layer of tape.</figcaption>
+    <figcaption><b>Figure 5.</b> Section along the box, sensor end on the left. The dashed outline is the USB-C plug during charging. It comes in above the display, and the cable leaves through the open back.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -825,96 +783,130 @@ svg.hero .digits { font-size: 64px; }
         <tr><th>Place</th><th>Room</th><th>What goes there</th><th>Left over</th></tr>
       </thead>
       <tbody>
-        <tr><td>Width between the screw posts</td><td>22.8</td><td>XIAO, 17.8 wide</td><td>2.5 on each side</td></tr>
-        <tr><td>Length from the XIAO to the far posts</td><td>58.6</td><td>battery, up to 52.5 long</td><td>6.1</td></tr>
-        <tr><td>Width between the wall ribs</td><td>38.7</td><td>battery, up to 35 wide</td><td>3.7, used as the wire channel</td></tr>
-        <tr><td>Height from floor to lid</td><td>17.65</td><td>tape 0.5, battery 9.5, display about 4</td><td>about 3.6</td></tr>
-        <tr><td>Height under the switch</td><td>17.65</td><td>switch body 6.5, pins about 3.5</td><td>about 7.6</td></tr>
+        <tr><td>Length inside</td><td>105.4</td><td>free bay 22, display 28, gap 1.9, battery up to 52.5</td><td>1.0</td></tr>
+        <tr><td>Width between the far screw posts</td><td>37.9</td><td>battery, up to 35 wide</td><td>about 1.4 on each side</td></tr>
+        <tr><td>Width between the floor posts</td><td>38.2</td><td>display, 27.3 wide</td><td>about 5.4 on each side, used as wire channels</td></tr>
+        <tr><td>Height from floor to lid</td><td>22.65</td><td>tape 0.5, battery 9.5, foam tape 2, XIAO board 1, USB port 3.2</td><td>about 6.4</td></tr>
+        <tr><td>Height under the USB plug</td><td>about 11.3</td><td>display, about 4 high</td><td>about 7.3, enough for the display wires</td></tr>
+        <tr><td>Side wall under the lip of the lid</td><td>20.8</td><td>antenna, 20 high</td><td>0.8</td></tr>
       </tbody>
     </table>
   </div>
-  <p>The room comes from the Kradex drawing of the Z75 box. The battery size is the largest one its data sheet allows. The thickness of the display and the length of the switch pins are our estimates.</p>
+  <p>The room comes from the Kradex drawing of the Z76 box. The battery size is the largest one its data sheet allows. The thickness of the display, the size of the USB plug and the place of the wall ribs are our estimates.</p>
 
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="-60 670 1100 365" role="img" aria-label="Sensor end of the base in the 5 volt version. The step-up converter lies in the pocket left of the XIAO and the level converter in the pocket right of it.">
-<rect class="p-wall o" x="260" y="60" width="453" height="950" rx="30"/>
-<rect class="p-floor" x="284.5" y="85" width="404" height="900" rx="10"/>
-<rect class="p-floor" x="421.5" y="982" width="130" height="31"/>
-<rect class="p-floor" x="257" y="830" width="31" height="40"/>
-<rect class="p-wall" x="284.5" y="736" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="736" width="8.5" height="10"/>
-<rect class="p-wall" x="284.5" y="769" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="769" width="8.5" height="10"/>
-<rect class="p-wall" x="284.5" y="280" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="280" width="8.5" height="10"/>
-<rect class="p-wall" x="284.5" y="313" width="8.5" height="10"/>
-<rect class="p-wall" x="680" y="313" width="8.5" height="10"/>
-<rect class="p-batt o" x="330" y="194" width="350" height="525" rx="15"/>
-<text class="t-s muted" x="505" y="707" text-anchor="middle">battery</text>
-<circle class="post o" cx="338" cy="934" r="34.8"/>
-<circle class="p-floor o" cx="338" cy="934" r="16"/>
-<circle class="post o" cx="635.5" cy="934" r="34.8"/>
-<circle class="p-floor o" cx="635.5" cy="934" r="16"/>
-<rect class="p-pcb o" x="397.5" y="760" width="178" height="210" rx="8"/>
-<rect class="p-metal o" x="441.5" y="911.5" width="90" height="76" rx="6"/>
-<circle class="p-pad" cx="410.3" cy="941.2" r="7"/>
-<circle class="p-pad" cx="562.7" cy="941.2" r="7"/>
-<circle class="p-pad" cx="410.3" cy="915.8" r="7"/>
-<circle class="p-pad" cx="562.7" cy="915.8" r="7"/>
-<circle class="p-pad" cx="410.3" cy="890.4" r="7"/>
-<circle class="p-pad" cx="562.7" cy="890.4" r="7"/>
-<circle class="p-pad" cx="410.3" cy="865" r="7"/>
-<circle class="p-pad" cx="562.7" cy="865" r="7"/>
-<circle class="p-pad" cx="410.3" cy="839.6" r="7"/>
-<circle class="p-pad" cx="562.7" cy="839.6" r="7"/>
-<circle class="p-pad" cx="410.3" cy="814.2" r="7"/>
-<circle class="p-pad" cx="562.7" cy="814.2" r="7"/>
-<circle class="p-pad" cx="410.3" cy="788.8" r="7"/>
-<circle class="p-pad" cx="562.7" cy="788.8" r="7"/>
-<text class="mono t-xs on-dark" x="420" y="920.6">GND</text>
-<text class="mono t-xs on-dark" x="420" y="895.2">3V3</text>
-<text class="mono t-xs on-dark" x="553" y="920.6" text-anchor="end">D1</text>
-<text class="on-dark t-s" x="486.5" y="862" text-anchor="middle">XIAO</text>
-<rect class="p-board o" x="296" y="784" width="90" height="115" rx="4"/>
-<text class="t-xs on-dark" x="341" y="840" text-anchor="middle">step-</text>
-<text class="t-xs on-dark" x="341" y="857" text-anchor="middle">up</text>
-<rect class="p-board o" x="579" y="769" width="100" height="130" rx="4"/>
-<text class="t-xs on-dark" x="629" y="832" text-anchor="middle">level</text>
-<text class="t-xs on-dark" x="629" y="849" text-anchor="middle">conv.</text>
-<path class="cable" d="M215 850 H284.5"/>
-<path class="lead" d="M211 786 H294"/>
-<text x="205" y="772" text-anchor="end">Step-up converter,</text>
-<text x="205" y="795" text-anchor="end">9 x 11.5, lies flat,</text>
-<text x="205" y="818" text-anchor="end">1.1 to the XIAO</text>
-<text x="205" y="886" text-anchor="end">Sensor cable, above</text>
-<text x="205" y="909" text-anchor="end">the converter</text>
-<path class="lead" d="M739 802 H681"/>
-<text x="745" y="790">Level converter, 13 x 10.</text>
-<text x="745" y="813">0.3 to the XIAO and 0.1</text>
-<text x="745" y="836">to the ribs: file them off</text>
+      <svg class="mm" viewBox="60 640 1130 650" role="img" aria-label="Sensor end of the base in the 5 volt version. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.">
+<path class="cable" d="M481.5 1270 V1164"/>
+<rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
+<rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
+<rect class="p-floor" x="461.5" y="1165" width="40" height="26"/>
+<rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
+<rect class="p-wall" x="331.5" y="865" width="15" height="11"/>
+<rect class="cut" x="872" y="865" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="830" width="15" height="11"/>
+<rect class="cut" x="872" y="830" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="427" width="15" height="11"/>
+<rect class="p-wall" x="872" y="427" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="392" width="15" height="11"/>
+<rect class="p-wall" x="872" y="392" width="15" height="11"/>
+<rect class="p-oled o" x="472.5" y="666" width="273" height="280" rx="5"/>
+<rect class="p-glass winmark" x="489" y="766" width="240" height="130" rx="5"/>
+<circle class="p-pad" cx="570.9" cy="679" r="6.5"/>
+<circle class="p-pad" cx="596.3" cy="679" r="6.5"/>
+<circle class="p-pad" cx="621.7" cy="679" r="6.5"/>
+<circle class="p-pad" cx="647.1" cy="679" r="6.5"/>
+<text class="t-s on-dark" x="609" y="837" text-anchor="middle">window</text>
+<text class="t-s on-dark" x="609" y="930" text-anchor="middle">Display, glass down</text>
+<circle class="fpost o" cx="387.5" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="387.5" cy="819" r="12"/>
+<circle class="fpost o" cx="832" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="832" cy="819" r="12"/>
+<circle class="fpost o" cx="384.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="384.5" cy="458.5" r="12"/>
+<circle class="fpost o" cx="834.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="834.5" cy="458.5" r="12"/>
+<circle class="post o" cx="385.5" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="1112" r="17"/>
+<circle class="post o" cx="831" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="1112" r="17"/>
+<circle class="post o" cx="385.5" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="171" r="17"/>
+<circle class="post o" cx="831" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="171" r="17"/>
+<rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
+<rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<rect class="p-board o" x="516.5" y="961" width="90" height="115" rx="4"/>
+<text class="t-xs on-dark" x="561.5" y="1012" text-anchor="middle">step-</text>
+<text class="t-xs on-dark" x="561.5" y="1030" text-anchor="middle">up</text>
+<rect class="p-board o" x="611.5" y="956" width="130" height="100" rx="4"/>
+<text class="t-xs on-dark" x="676.5" y="1000" text-anchor="middle">level</text>
+<text class="t-xs on-dark" x="676.5" y="1018" text-anchor="middle">converter</text>
+<path class="lead" d="M301 1006 H513.5"/>
+<text x="295" y="1012" text-anchor="end">Step-up converter,</text>
+<text x="295" y="1035" text-anchor="end">9 x 11.5, flat on</text>
+<text x="295" y="1058" text-anchor="end">the floor</text>
+<path class="lead" d="M301 1230 H471.5"/>
+<text x="295" y="1236" text-anchor="end">Sensor cable</text>
+<path class="lead" d="M920 1006 H744.5"/>
+<text x="926" y="1012">Level converter, 13 x 10,</text>
+<text x="926" y="1035">flat on the floor</text>
+<path class="lead" d="M920 1226 H780 L759.5 1206"/>
+<text x="926" y="1232">Slide switch</text>
       </svg>
     </div>
-    <figcaption><b>Figure 6.</b> Sensor end in the 5 V version. The two converter boards lie in the pockets beside the XIAO. The level converter has almost no play. If it does not fit after filing off the two ribs, stack it on the step-up converter with tape between them, or use the spare box Kradex Z76.</figcaption>
+    <figcaption><b>Figure 6.</b> Sensor end in the 5 V version. The two converter boards lie flat on the floor of the free bay, each on a piece of double-sided tape. The wires are not drawn. Figure 3 shows where they go.</figcaption>
   </figure>
+</section>
+
+<section id="sealing">
+  <h2>Keeping the beer out</h2>
+  <p>The box stays tight because of four seals. All of them can be made at home with one tube of neutral silicone and a little epoxy.</p>
+  <ol class="steps">
+    <li><span>Gasket under the lid. Lay a bead of silicone on the rim of the base and a ring on top of each screw post. Rub a thin film of vaseline on the underside of the lid, screw the lid on until the silicone just spreads, and let it cure for a day. The gasket then sticks to the base only, and the lid opens and closes as often as needed. Make the gasket before the electronics go in.</span></li>
+    <li><span>Window. Cut a clear plate of about 30 x 20 mm from thin acrylic or from a clear package. Glue it over the window from outside, with glue all around the edge.</span></li>
+    <li><span>Cable entry. Drill the hole only as wide as the cable. Fill the gap with silicone from both sides. A knot or a small cable tie on the inside takes the pull.</span></li>
+    <li><span>Switch. The body sits in epoxy on the inside of the end wall, and only the slider goes through the slot. Press vaseline into the slot around the slider. This is the weakest point of the box.</span></li>
+  </ol>
+  <p>With these seals the box can take spilled beer and a rinse under the tap. It is not made to lie under water. Before the first party, close the empty box with a piece of dry paper inside, hold it under the tap for a minute, and check that the paper is still dry.</p>
+  <p class="caution">Do not fill the box with resin. The battery is a soft pouch and needs room, a potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway. Hot glue is fine for holding wires and the cable, but keep it away from the battery.</p>
+</section>
+
+<section id="charging">
+  <h2>Charging</h2>
+  <p>A full battery lasts about 20 hours with the switch on. This is our estimate and was not measured. So the box is opened once every few parties.</p>
+  <ol class="steps">
+    <li><span>Take the box off the hose and wipe it dry.</span></li>
+    <li><span>Take out the four screws and lift the lid.</span></li>
+    <li><span>Plug a USB-C cable into the XIAO and move the switch to on. The battery charges only with the switch on.</span></li>
+    <li><span>The red light on the XIAO is on while the battery charges and goes off at the end. A full charge takes about 5 hours.</span></li>
+    <li><span>Unplug, put the lid back and tighten the screws evenly.</span></li>
+  </ol>
+  <p>If the screws become a nuisance, there are two ways to charge with the lid closed. Both feed 5 V into the <span class="mono">5V</span> and <span class="mono">GND</span> pads of the XIAO, and neither was tested.</p>
+  <ul class="checks">
+    <li>Wireless charging. A Qi receiver module gives 5 V and up to 1 A. Its flat coil lies on the floor under the battery, and its small board lies in the free bay. The box then charges face down on a Qi pad. It stays on the hose and gets no new opening. The size of the coil is not on the shop page, so check that it fits between the posts, which are 38 mm apart.</li>
+    <li>Magnetic connector. A pair of magnetic contacts is glued into a wall with epoxy. On battery power the <span class="mono">5V</span> pad has no voltage, so beer on the contacts does no harm.</li>
+  </ul>
 </section>
 
 <section id="steps">
   <h2>Order of the work</h2>
   <ol class="steps">
     <li><span>Run the two bench tests from <span class="mono">docs/wiring.md</span> first: the flow test and the test at 3.3 V. They decide if you build this version or the 5 V version.</span></li>
-    <li><span>Base: cut off the four floor posts, file the stumps flat and cover them with tape. The battery is a soft pouch.</span></li>
-    <li><span>Base: cut the USB-C opening in the end wall, about 13 x 7 mm. The wall is 2.5 mm thick, so the plastic head of the plug must pass through it, not only the metal tip. Lay the XIAO on its tape and mark the height from the real port. Drill a hole of about 4 mm for the sensor cable in the left side wall, 16 mm from the sensor end.</span></li>
-    <li><span>Lid: cut the window, the slot for the switch and the 2 mm hole above the charge light. The lid is about 3 mm thick. Trace the lit area of your display before you cut the window.</span></li>
-    <li><span>Display: take off the pin header, solder four wires of about 12 cm to the pads and cover the solder points with tape. Glue the display behind the window, pads towards the far end. Glue clear foil over the window from outside.</span></li>
-    <li><span>Switch: solder two wires to the middle pin and one outer pin. Glue the switch behind its slot with epoxy, so the whole body sits in glue.</span></li>
-    <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue. Stick the board down on two strips of foam tape, with the wires between them.</span></li>
-    <li><span>Sensor cable: cut off the plug, push the cable through the hole and hold it inside with a knot or a drop of hot glue. Solder the 10 kΩ resistor between the yellow and the red wire. Then join red to <span class="mono">3V3</span>, black to <span class="mono">GND</span> and yellow to <span class="mono">D1</span>.</span></li>
-    <li><span>Display wires: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Lead them down along the left edge of the lid.</span></li>
-    <li><span>Battery last. Stick it down with double-sided tape, pushed against the right wall. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back in the channel to <span class="mono">BAT+</span>.</span></li>
-    <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna inside the lid.</span></li>
+    <li><span>Base: cut the window in the floor, about 24 x 13 mm, centred across the width. Its lower edge is about 29 mm from the outside of the sensor end. Lay the display in the base and trace its lit area before you cut.</span></li>
+    <li><span>Base: in the sensor end wall, drill the hole for the sensor cable and cut a slot of about 6 x 2.5 mm for the slider of the switch. Cut off the ribs on the right side wall where the antenna goes.</span></li>
+    <li><span>Make the gasket and glue the clear plate over the window, as described above. Let both cure for a day.</span></li>
+    <li><span>Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the far end, and fix it at its edges with hot glue. Keep the glue off the glass.</span></li>
+    <li><span>Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.</span></li>
+    <li><span>Sensor cable: cut off the plug, push the cable through the hole, tie the knot and seal the hole. Solder the 10 kΩ resistor between the yellow and the red wire.</span></li>
+    <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue.</span></li>
+    <li><span>Battery: stick it to the floor with two small pieces of double-sided tape, between the far screw posts, with its wires towards the display. Small pieces let you lift the battery again if a charging coil is added later.</span></li>
+    <li><span>Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the sensor end. Plug in your USB cable once to check that it fits.</span></li>
+    <li><span>Join the wires in the free bay. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>.</span></li>
+    <li><span>Battery wires last. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class="mono">BAT+</span>.</span></li>
+    <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.</span></li>
     <li><span>Before closing: switch on and check the display. Plug in USB and check that the charge light comes on.</span></li>
-    <li><span>Close the lid with its four screws. Leave enough slack in the lid wires to open the box flat later. Strap the box to the hose with two cable ties.</span></li>
+    <li><span>Put the lid on and tighten the four screws evenly. Strap the box to the hose with the window to the front.</span></li>
   </ol>
   <p class="caution">Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.</p>
 </section>
@@ -922,18 +914,19 @@ svg.hero .digits { font-size: 64px; }
 <section id="check">
   <h2>Check with the real parts</h2>
   <ul class="checks">
-    <li>Antenna: drawn 40 x 20 mm with an 80 mm cable, from the Seeed data sheet of the antenna for this board. About half of it lies above the battery, and the foil of the battery weakens the signal. Test the Bluetooth range before you glue it.</li>
-    <li>Switch: the height of its slider is not on the shop page, and the lid is about 3 mm thick. If the slider does not reach through, thin the lid around the slot from the inside.</li>
-    <li>Display: we assume 4 mm of thickness without the pin header.</li>
-    <li>Charge light, battery pads and antenna socket: take their exact places from the board. In the drawings they are only close.</li>
-    <li>USB plug: measure the head of your cable before you cut the opening.</li>
-    <li>Battery: the drawings use the largest size from its data sheet, 52.5 x 35 x 9.5 mm. The shop page says 50 x 34 x 9 mm.</li>
-    <li>5 V version: the level converter has 0.3 mm of play next to the XIAO.</li>
+    <li>Display: we assume 4 mm of thickness without the pin header. The place of the lit area differs between makers, so trace it before you cut the window.</li>
+    <li>Switch: the height of its slider is not on the shop page, and the end wall is about 2.2 mm thick. If the slider does not reach through, thin the wall around the slot from the inside.</li>
+    <li>Ribs and floor posts: their sizes come from the Kradex drawing, but the place of the ribs was read from the picture. Check it on the real box.</li>
+    <li>Antenna: drawn 40 x 20 mm with an 80 mm cable, from the Seeed data sheet of the antenna for this board. It has 0.8 mm of play under the lip of the lid. Test the Bluetooth range before you glue it.</li>
+    <li>USB plug: drawn 24 mm long and 6.5 mm thick. Measure the plug of your cable.</li>
+    <li>Battery: the drawings use the largest size from its data sheet, 52.5 x 35 x 9.5 mm. The shop page says 50 x 34 x 9 mm. With the largest size only 1 mm of length is left.</li>
+    <li>Battery pads, charge light and antenna socket: take their exact places from the board. In the drawings they are only close.</li>
+    <li>Straps: the 20 cm loop is counted for a hose with an outer diameter of 26 mm. Measure your hose before you buy them.</li>
   </ul>
 </section>
 
 <footer>
-  <p>Sources: Kradex drawing of the Z75 box, Seeed wiki and schematic of the XIAO ESP32-C3, Seeed data sheet of the XIAO ESP32C3 antenna, Akyga data sheet of the battery, Pololu pages of the two converters, Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class="mono">docs/wiring.md</span> and <span class="mono">docs/parts.md</span> of the repository.</p>
+  <p>Sources: Kradex drawing of the Z76 box, Seeed wiki and schematic of the XIAO ESP32-C3, Seeed data sheet of the XIAO ESP32C3 antenna, Akyga data sheet of the battery, Pololu pages of the two converters, Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class="mono">docs/wiring.md</span> and <span class="mono">docs/parts.md</span> of the repository.</p>
 </footer>
 
 </main>

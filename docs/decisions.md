@@ -5,14 +5,20 @@
 - No reset button. The device resets by itself after 3 seconds without flow, because a button would only make the use harder.
 - The flow sensor has a 3/4 inch thread, because it matches the 19 mm hose. A 1/2 inch sensor (YF-S201) would narrow the flow too much.
 - The controller is an ESP32, because it has Bluetooth built in. The ESP8266 boards we already have cannot be used, because the ESP8266 has no Bluetooth.
-- The build is compact: a thumb-sized controller and a flat Li-Pol battery in a 95 x 45 x 23 mm box.
+- The build is compact: a thumb-sized controller and a flat Li-Pol battery in a 110 x 60 x 28 mm box.
 - All connections are soldered, so no carrier board and no plugs are needed.
 - All electronics come from one shop (Botland). Only the hose fittings come from Castorama.
 - The sensor is tested at 3.3 V before soldering. If it works, the whole device runs on one voltage, without the step-up converter and the level converter. If it does not, the sensor gets 5 V, which is inside its data sheet range.
-- The step-up converter, the level converter and a bigger spare box are ordered as a reserve. They cost 46.70 PLN together, and a second order would cost delivery and a few days.
+- The step-up converter and the level converter were ordered as a reserve for 36.80 PLN, because a second order would cost delivery and a few days. Both boxes were ordered too.
+- Every part sits in the base of the box, and the lid is a plain plate. The owner asked for this on 2026-12-23. Parts under the lid mean many wires between the lid and the base, and a lid with openings is hard to seal.
+- The box is the bigger Kradex Z76, because the Z75 is too small for this layout. The floor of the base is the front with the display window, and the lid is the back against the hose.
+- The box is sealed with a silicone gasket under the lid, a clear plate over the window, silicone at the cable and epoxy at the switch. It is not filled with resin.
+- The box has no charging port on the outside. The battery is charged through the USB-C port of the XIAO with the lid off. This needs no extra part and no extra opening.
 - The timer starts only on a flow of at least 50 ml in one piece. This keeps the filling of the hose out of the result. After the start, a flow counts from 25 ml in one piece, which keeps the last drops out.
 
 ## Design review on 2026-12-21
+
+The layout changed on 2026-12-23. Where a row below names the lid, the floor posts or the small box, the current state is in the section "Sealed box and charging".
 
 Two other AI models reviewed the design in three rounds: Codex (OpenAI, model gpt-6.2-sol) and Antigravity (Google, model gemini-4-neon-high). Each round got the design with the changes from the round before. We checked each point in the sources before changing anything.
 
@@ -64,6 +70,32 @@ Rejected:
 | Drinking in gulps smaller than 50 ml never starts the timer | both | beer in a bong flows by gravity in one piece. It stays as a known limit in firmware-and-app.md. |
 | Sensor powered straight from the battery | our own question to both models | the voltage falls below 3.5 V on a nearly empty battery and reaches 4.2 V on a full one, which is too high for the XIAO pin |
 
+## Sealed box and charging, decided on 2026-12-23
+
+The owner raised two points after the parts arrived. The bong gets covered in beer, so an open USB port will be flooded. And parts under the lid mean a bundle of wires between the lid and the base. The layout was redone for both. The details are in [wiring.md](wiring.md) and in [build-guide.html](build-guide.html).
+
+Ways to charge the battery:
+
+| Way | Extra parts | New openings | Verdict |
+|---|---|---|---|
+| USB-C port of the XIAO, with the lid off | none | none | chosen for the first build. The cost is four screws and taking the box off the hose, about once every 20 hours of use. |
+| Qi receiver with its coil on the floor under the battery | receiver for 14.00 PLN and a Qi pad | none | first choice for later. The box charges face down on the pad and stays on the hose. Not tested. The size of the coil is not on the shop page, and the coil warms the battery a little. |
+| Magnetic connector glued into a wall | 39.90 PLN | one, filled with epoxy | second choice for later. The contacts are bare, but they carry no voltage on battery power. Not tested. |
+| USB-C opening in a wall, with or without a rubber plug | none | one | rejected. It cannot be made tight at home, and beer in the port corrodes the contacts. |
+| Another socket, for example a round power socket | the socket and a cable | one | rejected. An open socket is no tighter than USB-C. A sealed socket with a cap is as big as the magnetic connector. |
+
+Both later ways feed 5 V into the 5V and GND pads of the XIAO. Three things about that:
+
+- By the schematic the 5V pad is on the same line as the supply from the USB port, so the charger should work from it. Nobody tested it.
+- The Seeed wiki asks for a diode between an outside source and the 5V pad. The 1N4007 from the parts list loses about 0.8 V, which leaves too little for the charger. A Schottky diode loses about 0.3 V and is the right part. Without a diode, never plug in USB while the other source is connected.
+- The battery charges only with the switch on, as with USB.
+
+Why the box is not filled with resin:
+
+- The battery is a soft pouch. It swells a little with age and needs room. Hard resin around it is a safety risk.
+- A potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway.
+- Hot glue over everything is not tight for long, because it does not bond to wire insulation. It is fine for holding wires and the cable. It must not touch the battery, because it is applied hot.
+
 ## Rejected variants
 
 Prices are from the shop pages on 2026-12-21.
@@ -75,6 +107,8 @@ Prices are from the shop pages on 2026-12-21.
 | M5StickC Plus SE, 48 x 24 x 13.5 mm, with display, battery and case in one piece | 101.30 PLN at Kamami for the module alone | its battery has 120 mAh, and the sensor alone takes 15 mA |
 | Toggle switch 250 V / 3 A, pack of 5 | 11.90 PLN | 31 mm high, and the largest current in the battery wire is only 380 mA. It has a nut, so it holds better than a glued switch. It is the choice if the slide switch turns out too weak. |
 | 1 inch flow sensor ZJ-G1 | 56.90 PLN | 60 pulses per litre, so the time resolution is six times worse |
+| Display, switch and antenna under the lid, USB-C opening in the end wall, in the Kradex Z75. This was the layout until 2026-12-22. | 0 PLN | many wires between the lid and the base, five openings that are hard to seal, and the owner rejected it |
+| Kradex Z75 with every part in the base | 0 PLN | the display and the battery need 80.5 mm between the screw posts, and the box has 72 mm |
 | Sonoff Hydro ONE garden valve with flow meter (SWV-ZFE), which we already own | 0 PLN | made for a water pressure of 0.6 to 8 bar, and the bong gives below 0.1 bar. Its flow meter starts at 2 l/min and the pulses per litre are not published. The maker does not recommend it for drinking water. Its Telink chip has Bluetooth, but new firmware needs the Telink tools and a port by hand, and the device has no display. At 152 x 100 x 46 mm it is bigger than the whole planned box. |
 
 The Hydro ONE values come from the Sonoff help page (https://help.sonoff.tech/docs/SWVZFU-SWVZFE): chip TLSR8656, Zigbee 3.0 and Bluetooth Low Energy, four AA batteries, working water pressure 0.06 to 0.8 MPa, flow meter range 2 to 45 l/min.
@@ -85,9 +119,9 @@ What the Expansion Board did, checked in the Seeed schematic: an ETA1038 convert
 
 | Decision | Options | Our pick |
 |---|---|---|
-| Reserve parts | order the step-up converter, the level converter and the spare box (46.70 PLN) with the first order, or leave them out and order later if needed | order them |
 | Signal level in the 5 V version | the Pololu board, or five resistors from the 10 kOhm pack, which saves 12.90 PLN and needs more soldering | the board |
-| Power switch | slide switch glued to the lid (small, 4.90 PLN), or toggle switch with a nut (holds better, 31 mm high, 11.90 PLN) | slide switch |
+| Power switch | slide switch glued behind a slot in the end wall (small, 4.90 PLN), or toggle switch with a nut (holds better, 31 mm high, 11.90 PLN) | slide switch |
+| Charging with the lid closed | stay with the lid off, add the Qi receiver (14.00 PLN and a pad), or add the magnetic connector (39.90 PLN) | build with the lid off first, then try the Qi receiver on the bench |
 | Battery level | build the option with two resistors, or leave it out | build it |
 | Drink contact | accept the brass connectors and the plastic sensor, or look for connectors with a drinking water approval | the owner decides |
 | Place of the sensor | above the valve as now, or below the valve if the valve has a hose end on its outlet. Below the valve no filling passes the sensor, but the part at the mouth gets longer and heavier. This option was not reviewed. | above the valve |
@@ -96,12 +130,14 @@ What the Expansion Board did, checked in the Seeed schematic: an ETA1038 convert
 
 - The turbine in the sensor narrows the flow. We do not know by how much. Test 1 in wiring.md measures it with water. If the sensor fails, no good replacement is in stock.
 - Nothing in the drink path has a food contact certificate. The sensor is a plastic part made for water, and the alloy of the brass connectors is not stated on the shop page. Brass for garden fittings often contains lead. The contact lasts a few seconds per drink. Rinse everything after use. This risk is the owner's to accept.
-- The layout in the small box is an estimate from the drawing, and it is tight. The display thickness, the slider height of the switch and the antenna size are not on the shop pages. The bigger box Z76 is the spare.
+- The layout in the Z76 box is an estimate from the drawing. The battery has only 1 mm of length left, and the antenna has 0.8 mm of height left. The display thickness, the slider height of the switch, the antenna size and the place of the wall ribs are not confirmed.
 - We do not know how many pulses a filling of the funnel gives. It is measured after the build, and the start limit of the timer is set above it.
-- The slide switch is held only by glue.
+- The slide switch is held only by glue. It is not a sealed part, so its slot is the weakest seal of the box.
 - In the 5 V version the step-up converter starts together with the XIAO. If the XIAO restarts when it is switched on, a 100 uF capacitor between 3V3 and ground is the fix. Nobody measured this.
 - The battery life of about 20 hours is an estimate and was not measured.
-- The box is not sealed after cutting the window and the slot.
+- The seals were not tested. The test under the tap from wiring.md comes before the first use.
+- The screws of the lid cut their thread into plastic posts. Opening the box for each charge wears this thread.
+- The XIAO lies on the battery, and its charger gets warm. We expect about half a watt. Nobody measured it.
 
 ## Notes about shops
 

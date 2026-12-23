@@ -33,7 +33,7 @@ If the test is passed, build the simple version below, without the diode. If one
 3. Screw one brass connector on each end of the sensor by hand. The sensor is plastic, so do not use a wrench.
 4. Push the hose ends on the connectors and tighten the worm clamps.
 5. Check that the arrow on the sensor points down, towards the valve.
-6. Strap the box to the hose above the sensor with cable ties.
+6. Strap the box to the hose above the sensor, with the window to the front. Use two hook-and-loop straps or cable ties that open again, because the box comes off the hose for charging. The loop around the box and a hose of 26 mm is about 20 cm long, so each strap must be 25 cm or longer.
 
 ## Electrical connections
 
@@ -84,23 +84,52 @@ Pin D1 is free of the boot function. Pins D0, D8 and D9 are used during boot and
 
 ## Layout in the box
 
-The drawings are in [build-guide.html](build-guide.html): the finished device, the wiring, scale plans of the base and the lid, a section and the order of the work. Open the file in a browser.
+The drawings are in [build-guide.html](build-guide.html): the finished device, the wiring, a scale plan of the base, a section, the seals, the charging and the order of the work. Open the file in a browser.
 
-The inside of the box is 90 x 40.4 mm and 17.65 mm high, and the lid is about 3 mm thick. The layout is our design from the Kradex drawing. It is tight, mostly in the 5 V version. Try it with the real parts and wires before gluing anything. If it does not fit, use the spare box Kradex Z76 from the parts list. Its inside is about 105 x 55 mm and 22.65 mm high, so the same layout fits with room on every side.
+The box is the Kradex Z76. Its inside is 105.4 x 55.55 mm and 22.65 mm high. Every part is fixed in the base. The lid is a plain plate: nothing is mounted on it and no wire goes to it. The floor of the base is the front of the device, with the window of the display. The lid is the back and lies against the hose.
 
-The box hangs on the hose with one end down, towards the sensor. This is the sensor end. The other one is the far end.
+The smaller Kradex Z75 does not work for this layout. The display and the battery are both too wide to lie between its screw posts, so they must share the 72 mm between the posts at the two ends. Together they are 80.5 mm long.
 
-1. Cut off the four posts on the floor of the box. The battery is 34 mm wide and does not fit between them. File the stumps flat and cover them with tape, because the battery is a soft pouch and a sharp edge can pierce it.
-2. Put the XIAO at the sensor end, between the two screw posts. They are 22.8 mm apart and the XIAO is 17.8 mm wide. It takes 21 mm of the length. Cut an opening of about 13 x 7 mm in the end wall for the USB-C plug. The wall is 2.5 mm thick, so the whole head of the plug must pass through it.
-3. Drill a hole of about 4 mm for the sensor cable in the left side wall, 16 mm from the sensor end. Both wall openings are then at the lower end, away from beer that runs down the hose.
-4. Put the battery flat on the floor behind the XIAO, pushed against the right wall, and fix it with double-sided tape. Its data sheet allows up to 52.5 x 35 x 9.5 mm, so plan with these numbers. The room is 58.6 mm long. A channel of about 4.5 mm stays along the left wall for the battery wires.
-5. Remove the pin header from the display and solder the wires straight to its board.
-6. Cut a window of about 24 x 13 mm in the lid, above the far half of the battery, and cover it with clear foil. Glue the display behind it with the pads towards the far end. The battery is up to 9.5 mm high and the display about 4 mm, so about 3.6 mm is left between them. Cover the solder points on the back of the display with tape, so they cannot press into the battery.
-7. Cut a slot of about 6 x 2.5 mm for the slide switch in the lid, above the free far end of the box, and glue the switch behind it with epoxy, so the whole body sits in glue.
-8. Drill a hole of 2 mm in the lid above the charge light of the XIAO.
-9. The XIAO comes with an antenna on a short cable. Plug it in and stick it to the inside of the lid near the sensor end. In the drawings it is 40 x 20 mm, and about half of it lies above the battery. The foil of the battery weakens the signal, so test the range before gluing.
-10. Lead all wires from the lid down along the left long side, so the lid opens like a book.
-11. In the 5 V version the two converter boards lie in the pockets beside the XIAO: the step-up converter on the left, the level converter on the right. The level converter has 0.3 mm to the XIAO and 0.1 mm to the wall ribs. File the ribs off or stack the two boards with tape between them.
+The layout is our design from the Kradex drawing. Try it with the real parts and wires before gluing anything.
+
+The box hangs on the hose with one end down, towards the sensor. This is the sensor end. The other one is the far end. Left and right are meant as you look into the open base from the back.
+
+1. Leave the first 22 mm from the sensor end free. The cable comes in there, the switch sits there, and the wires are joined there. In the 5 V version the two converter boards lie flat on the floor of this bay.
+2. Drill the hole for the sensor cable in the sensor end wall, about 15 mm from the left inner wall. Make it only as wide as the cable, about 4 mm.
+3. Cut a slot of about 6 x 2.5 mm for the slider of the switch in the same wall, about 41 mm from the left inner wall. Glue the body of the switch to the inside of the wall with epoxy. The wall is about 2.2 mm thick.
+4. Cut a window of about 24 x 13 mm in the floor, centred across the width. Its lower edge is 27 mm from the inner face of the sensor end wall. Trace the lit area of your display before you cut.
+5. Remove the pin header from the display and solder the wires straight to its board. Lay the display face down over the window, with the pads towards the far end, and fix it at its edges with hot glue. It takes the length from 22 to 50 mm.
+6. Put the battery flat on the floor behind the display, between the two far screw posts, and fix it with two small pieces of double-sided tape. Its data sheet allows up to 52.5 x 35 x 9.5 mm, so plan with these numbers. The posts are 37.9 mm apart. Only 1 mm of length is left at the far wall.
+7. Stick the XIAO on top of the battery with two strips of foam tape, at the end near the display. The USB port points to the sensor end. The battery wires run between the strips to the pads on the underside. The stack is 16.2 mm high, so 6.4 mm stay free under the lid. During charging the USB plug lies above the display.
+8. The four posts on the floor stay. The sensor wires run up the left side between the posts and the display, and the two battery wires run along the right side. Each channel is about 5.4 mm wide.
+9. The XIAO comes with an antenna on a short cable. Stick it to the inside of the right side wall, between the sensor end and the far edge of the display. In the drawings it is 40 x 20 mm. Cut off the two ribs on that part of the wall first. The wall is 20.8 mm high under the lip of the lid, so the antenna has 0.8 mm of play.
+
+## Sealing the box
+
+Beer runs over the box, so every opening is sealed. One tube of neutral silicone and a little epoxy are enough.
+
+1. Lid: a gasket formed from silicone. Lay a bead on the rim of the base and a ring on top of each screw post. Rub a thin film of vaseline on the underside of the lid, screw the lid on until the silicone just spreads, and let it cure for a day. The gasket then sticks to the base only. Do this before the electronics go in.
+2. Window: a clear plate of about 30 x 20 mm, cut from thin acrylic or from a clear package. Glue it over the window from outside, with glue all around the edge.
+3. Cable: silicone around the cable on both sides of the wall, and a knot or a small cable tie on the inside against pulling.
+4. Switch: the body sits in epoxy, and vaseline is pressed into the slot around the slider. This is the weakest seal of the box.
+
+Both wall openings are in the end wall that points down, so beer that runs down the box drips off below them.
+
+Before the first party, close the empty box with a piece of dry paper inside and hold it under the tap for a minute. The paper must stay dry. The box is made for spilled beer and a rinse, not for lying under water.
+
+Do not fill the box with resin. The battery is a soft pouch and needs room. A potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway. Hot glue is fine for holding wires and the cable, but keep it away from the battery.
+
+## Charging
+
+The box has no charging port on the outside. To charge it:
+
+1. Take the box off the hose and wipe it dry.
+2. Take out the four screws and lift the lid.
+3. Plug a USB-C cable into the XIAO and move the switch to on. The switch disconnects the battery, so it charges only with the switch on.
+4. The red light on the XIAO is on while the battery charges and goes off at the end. By our estimate a full charge takes about 5 hours: 1600 mAh at 380 mA, plus the slow last phase.
+5. Unplug, put the lid back and tighten the screws evenly.
+
+A full battery lasts about 20 hours with the switch on. This is an estimate and was not measured. Two ways to charge with the lid closed are described in [decisions.md](decisions.md). They can be added later.
 
 ## Optional: battery level
 
@@ -118,6 +147,6 @@ One case gives a wrong reading. With the switch off and a USB cable plugged in, 
 ## Things to watch
 
 - The battery pads on the back of the XIAO are small. Use thin wire and fix it with a drop of glue, so a pull on the wire does not tear the pad off.
-- The battery charges through the USB-C port of the XIAO. It charges only when the switch is on, because the switch disconnects the battery.
-- The red charge light of the XIAO is hidden inside the black box. By the schematic it is on while the battery charges and goes off at the end. A 2 mm hole in the lid above the light, closed with a drop of clear glue, makes it visible. A full charge of the empty battery takes about 5 hours. This is our estimate: 1600 mAh at 380 mA, plus the slow last phase.
-- The box is not sealed after cutting the window and the slot. Mount it above the sensor, where beer does not reach it.
+- The XIAO lies on the battery. The foam tape must cover the solder points on its underside, so they cannot press into the pouch.
+- The seals were not tested. Do the test under the tap before the first use.
+- Dry the box before you open it, so no beer drips inside.
