@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beer bong timer build</title>
-<meta name="claude:search" content="Build drawings for a hobby beer bong timer: a flow sensor on the hose, a small ESP32 board, a display and a battery in a sealed plastic box. The page shows a wiring diagram, scale drawings of where each part sits in the base of the box, how the box is sealed against beer, how the battery is charged and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.">
+<meta name="claude:search" content="Build drawings for a hobby beer bong timer: a flow sensor on the hose, a small ESP32 board, a display and a battery in a sealed plastic box. The page shows a wiring diagram, scale drawings of where each part sits in the base of the box, how the box is sealed against beer, how the battery is charged through two screw contacts and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
@@ -306,7 +306,7 @@ svg.hero .digits { font-size: 64px; }
 <header class="top">
   <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-23</p>
   <h1>How the timer goes together</h1>
-  <p class="lead">Every part sits in the base of the box. The lid is a plain plate on a silicone gasket, and the box has no charging port on the outside. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
+  <p class="lead">Every part sits in the base of the box. The lid is a plain plate on a silicone gasket. The box has no open charging port: it charges through two screw contacts in the end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
 </header>
 
 <section id="device">
@@ -314,7 +314,7 @@ svg.hero .digits { font-size: 64px; }
   <div class="split">
     <figure class="fig">
       <div class="sheet">
-        <svg class="hero" viewBox="0 0 1720 3260" role="img" aria-label="Front view of the beer bong: funnel, hose, the box with the display window strapped to the hose, then the flow sensor between two brass connectors, a short hose piece and the valve.">
+        <svg class="hero" viewBox="0 0 1720 3360" role="img" aria-label="Front view of the beer bong: funnel, hose, the box with the display window strapped to the hose, with the slide switch and two charging contacts at its lower end, then the flow sensor between two brass connectors, a short hose piece and the valve.">
 @@HERO@@
         </svg>
       </div>
@@ -324,10 +324,11 @@ svg.hero .digits { font-size: 64px; }
       <li>The box is the Kradex Z76, 110 x 60 x 28 mm. It hangs on the hose just above the flow sensor.</li>
       <li>The floor of the base is the front. The display looks out through a window in it, and a clear plate is glued over the window.</li>
       <li>The lid is the back and lies against the hose. Nothing is mounted on it and no wire goes to it.</li>
-      <li>Only two openings go through the walls: the sensor cable and the slider of the switch. Both are in the end wall that points down, so beer that runs down the box drips off below them.</li>
-      <li>There is no charging port outside. The USB-C port is inside, and the battery is charged with the lid off.</li>
+      <li>Everything that goes through a wall is in the end wall that points down: the sensor cable, the slider of the switch and the two charging contacts. Beer that runs down the box drips off below them.</li>
+      <li>The charging contacts are two screws with nuts on the outside, 11 mm apart. A USB cable with two clips goes on them. The USB-C port stays inside the box and is used only for new firmware.</li>
+      <li>Leave about 3 cm of hose free under the box, so the clips have room.</li>
       <li>The pads of the display point up. Then the picture is the right way up when the funnel is held high.</li>
-      <li>The box must come off the hose before the lid opens. Use two hook-and-loop straps, or cable ties that open again. The loop around the box and the hose is about 20 cm long, so each strap must be 25 cm or longer.</li>
+      <li>The box stays on the hose for charging. It comes off only to open the lid. Use two hook-and-loop straps, or cable ties that open again. The loop around the box and the hose is about 20 cm long, so each strap must be 25 cm or longer.</li>
     </ul>
   </div>
 </section>
@@ -433,7 +434,7 @@ svg.hero .digits { font-size: 64px; }
         <text class="t-s" x="572" y="470">pulses</text>
       </svg>
     </div>
-    <figcaption><b>Figure 2.</b> Simple version. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.</figcaption>
+    <figcaption><b>Figure 2.</b> Simple version, without the charging contacts. Figure 7 shows them. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -449,6 +450,8 @@ svg.hero .digits { font-size: 64px; }
         <tr><td><span class="sw blue"></span>blue</td><td>display <span class="mono">SDA</span></td><td><span class="mono">D4</span></td></tr>
         <tr><td><span class="sw green"></span>green</td><td>display <span class="mono">SCL</span></td><td><span class="mono">D5</span></td></tr>
         <tr><td><span class="sw yellow"></span>yellow</td><td>yellow sensor wire</td><td><span class="mono">D1</span></td></tr>
+        <tr><td><span class="sw red"></span>red</td><td>plus charging contact, through the diode</td><td><span class="mono">5V</span></td></tr>
+        <tr><td><span class="sw black"></span>black</td><td>other charging contact</td><td><span class="mono">GND</span></td></tr>
         <tr><td><span class="sw part"></span>10 kΩ</td><td>yellow sensor wire</td><td>red sensor wire, which is the same as <span class="mono">D1</span> to <span class="mono">3V3</span></td></tr>
         <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>optional battery level: <span class="mono">BAT+</span> pad to <span class="mono">D2</span></td><td><span class="mono">D2</span> to <span class="mono">GND</span></td></tr>
       </tbody>
@@ -519,10 +522,10 @@ svg.hero .digits { font-size: 64px; }
 
 <section id="box">
   <h2>Where each part sits</h2>
-  <p>All parts are fixed in the base. From the sensor end there is first a free bay of 22 mm. The cable comes in there, the switch sits there, and the wires are joined there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay.</p>
+  <p>All parts are fixed in the base. From the sensor end there is first a free bay of 22 mm. The cable comes in there, the switch and the charging contacts sit there, and the wires are joined there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="60 20 1130 1270" role="img" aria-label="Scale drawing of the inside of the base, seen from the back with the lid off. From the sensor end: a free bay with the cable entry and the slide switch, the display face down over the window, then the battery with the XIAO on top of it. The antenna stands on the right side wall.">
+      <svg class="mm" viewBox="60 20 1130 1340" role="img" aria-label="Scale drawing of the inside of the base, seen from the back with the lid off. From the sensor end: a free bay with the cable entry, two charging contacts and the slide switch, the display face down over the window, then the battery with the XIAO on top of it. The antenna stands on the right side wall.">
 @@INSIDE@@
       </svg>
     </div>
@@ -535,7 +538,7 @@ svg.hero .digits { font-size: 64px; }
 @@SECTION@@
       </svg>
     </div>
-    <figcaption><b>Figure 5.</b> Section along the box, sensor end on the left. The dashed outline is the USB-C plug during charging. It comes in above the display, and the cable leaves through the open back.</figcaption>
+    <figcaption><b>Figure 5.</b> Section along the box, sensor end on the left. The dashed outline is a USB-C plug in the port of the XIAO, with the lid off. It comes in above the display, and the cable leaves through the open back. One of the two charging contacts is drawn in the end wall.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -557,7 +560,7 @@ svg.hero .digits { font-size: 64px; }
 
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="60 640 1130 650" role="img" aria-label="Sensor end of the base in the 5 volt version. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.">
+      <svg class="mm" viewBox="60 640 1130 720" role="img" aria-label="Sensor end of the base in the 5 volt version. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.">
 @@BAY@@
       </svg>
     </div>
@@ -567,12 +570,13 @@ svg.hero .digits { font-size: 64px; }
 
 <section id="sealing">
   <h2>Keeping the beer out</h2>
-  <p>The box stays tight because of four seals. All of them can be made at home with one tube of neutral silicone and a little epoxy.</p>
+  <p>The box stays tight because of five seals. All of them can be made at home with one tube of neutral silicone and a little epoxy.</p>
   <ol class="steps">
     <li><span>Gasket under the lid. Lay a bead of silicone on the rim of the base and a ring on top of each screw post. Rub a thin film of vaseline on the underside of the lid, screw the lid on until the silicone just spreads, and let it cure for a day. The gasket then sticks to the base only, and the lid opens and closes as often as needed. Make the gasket before the electronics go in.</span></li>
     <li><span>Window. Cut a clear plate of about 30 x 20 mm from thin acrylic or from a clear package. Glue it over the window from outside, with glue all around the edge.</span></li>
     <li><span>Cable entry. Drill the hole only as wide as the cable. Fill the gap with silicone from both sides. A knot or a small cable tie on the inside takes the pull.</span></li>
     <li><span>Switch. The body sits in epoxy on the inside of the end wall, and only the slider goes through the slot. Press vaseline into the slot around the slider. This is the weakest point of the box.</span></li>
+    <li><span>Charging contacts. Each screw fills its own hole of 3 mm. Put silicone into the hole and under the washer on the outside, then tighten the nut. A solid screw seals well and can be wiped clean. A socket would be a hole that fills with beer.</span></li>
   </ol>
   <p>With these seals the box can take spilled beer and a rinse under the tap. It is not made to lie under water. Before the first party, close the empty box with a piece of dry paper inside, hold it under the tap for a minute, and check that the paper is still dry.</p>
   <p class="caution">Do not fill the box with resin. The battery is a soft pouch and needs room, a potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway. Hot glue is fine for holding wires and the cable, but keep it away from the battery.</p>
@@ -580,19 +584,54 @@ svg.hero .digits { font-size: 64px; }
 
 <section id="charging">
   <h2>Charging</h2>
-  <p>A full battery lasts about 20 hours with the switch on. This is our estimate and was not measured. So the box is opened once every few parties.</p>
+  <p>The battery is charged through two screws in the end wall, with the lid closed and the box on the hose. A full battery lasts about 20 hours with the switch on. This is our estimate and was not measured.</p>
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="px" viewBox="0 0 765 222" role="img" aria-label="Charging path. A USB charger feeds a red and a black clip. The clips sit on two screw contacts in the end wall of the box. Inside the box the plus contact goes through a diode to the 5V pad of the XIAO, and the other contact goes to GND.">
+        <rect class="p-light o" x="20" y="70" width="124" height="96" rx="8"/>
+        <text x="82" y="113" text-anchor="middle">USB charger</text>
+        <text class="t-s muted" x="82" y="132" text-anchor="middle">with a cut USB cable</text>
+        <path class="wire w-red" d="M144 98 H262"/>
+        <path class="wire w-black" d="M144 138 H262"/>
+        <rect class="knob o" x="262" y="87" width="40" height="22" rx="4"/>
+        <rect class="knob o" x="262" y="127" width="40" height="22" rx="4"/>
+        <rect class="p-wall" x="330" y="44" width="22" height="150"/>
+        <rect class="p-metal o" x="290" y="91" width="40" height="14" rx="6"/>
+        <rect class="p-metal" x="330" y="94" width="22" height="8"/>
+        <rect class="p-metal o" x="352" y="88" width="10" height="20" rx="2"/>
+        <rect class="p-metal o" x="290" y="131" width="40" height="14" rx="6"/>
+        <rect class="p-metal" x="330" y="134" width="22" height="8"/>
+        <rect class="p-metal o" x="352" y="128" width="10" height="20" rx="2"/>
+        <path class="wire w-red" d="M362 98 H426"/>
+        <path class="wire w-red" d="M472 98 H600"/>
+        <rect class="p-plastic o" x="426" y="88" width="46" height="20" rx="3"/>
+        <rect class="p-light" x="458" y="88" width="7" height="20"/>
+        <path class="wire w-black" d="M362 138 H600"/>
+        <rect class="p-pcb o" x="594" y="52" width="150" height="126" rx="8"/>
+        <text class="on-dark" x="684" y="80" text-anchor="middle">XIAO</text>
+        <circle class="p-pad" cx="606" cy="98" r="6"/>
+        <circle class="p-pad" cx="606" cy="138" r="6"/>
+        <text class="mono t-s on-dark" x="618" y="102">5V</text>
+        <text class="mono t-s on-dark" x="618" y="142">GND</text>
+        <text class="t-s" x="236" y="80" text-anchor="middle">red clip on the plus contact</text>
+        <text class="t-s" x="236" y="166" text-anchor="middle">black clip on the other contact</text>
+        <text class="t-s" x="449" y="80" text-anchor="middle">diode, stripe to the XIAO</text>
+        <text class="t-s" x="341" y="36" text-anchor="middle">end wall</text>
+        <text class="t-s muted" x="230" y="212" text-anchor="middle">outside</text>
+        <text class="t-s muted" x="470" y="212" text-anchor="middle">inside the box</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 7.</b> Charging path. The plus contact is the one marked with red paint. The diode protects the XIAO if the clips are swapped.</figcaption>
+  </figure>
   <ol class="steps">
-    <li><span>Take the box off the hose and wipe it dry.</span></li>
-    <li><span>Take out the four screws and lift the lid.</span></li>
-    <li><span>Plug a USB-C cable into the XIAO and move the switch to on. The battery charges only with the switch on.</span></li>
-    <li><span>The red light on the XIAO is on while the battery charges and goes off at the end. A full charge takes about 5 hours.</span></li>
-    <li><span>Unplug, put the lid back and tighten the screws evenly.</span></li>
+    <li><span>Wipe the two contacts dry. With 5 V on wet contacts the plus contact corrodes.</span></li>
+    <li><span>Put the red clip on the plus contact and the black clip on the other one.</span></li>
+    <li><span>Plug the cable into a USB charger and move the switch to on. The battery charges only with the switch on.</span></li>
+    <li><span>Charge for about 5 hours from empty. The charger of the XIAO stops by itself, so a longer time does no harm. The red charge light is inside the box and cannot be seen with the lid closed.</span></li>
   </ol>
-  <p>If the screws become a nuisance, there are two ways to charge with the lid closed. Both feed 5 V into the <span class="mono">5V</span> and <span class="mono">GND</span> pads of the XIAO, and neither was tested.</p>
-  <ul class="checks">
-    <li>Wireless charging. A Qi receiver module gives 5 V and up to 1 A. Its flat coil lies on the floor under the battery, and its small board lies in the free bay. The box then charges face down on a Qi pad. It stays on the hose and gets no new opening. The size of the coil is not on the shop page, so check that it fits between the posts, which are 38 mm apart.</li>
-    <li>Magnetic connector. A pair of magnetic contacts is glued into a wall with epoxy. On battery power the <span class="mono">5V</span> pad has no voltage, so beer on the contacts does no harm.</li>
-  </ul>
+  <p>The contacts carry no voltage while the device runs on its battery, because the <span class="mono">5V</span> pad is fed only from the USB side. Beer between them does nothing, at any distance. By the Seeed schematic the charger takes its supply from this pad, the same way as from the USB port. We did not test it on the board.</p>
+  <p class="caution">The diode decides if the battery gets full. The 1N4007 from the parts list takes about 0.8 V, so the charger may get too little. Test it with the lid off: with the clips on, the red light on the XIAO must come on. If it stays off, or the battery does not last, use a Schottky diode, for example a 1N5819. It takes about 0.4 V.</p>
+  <p>The USB-C port inside still charges the battery too. It needs the lid off, so it is the way for new firmware and a spare way to charge.</p>
 </section>
 
 <section id="steps">
@@ -600,18 +639,19 @@ svg.hero .digits { font-size: 64px; }
   <ol class="steps">
     <li><span>Run the two bench tests from <span class="mono">docs/wiring.md</span> first: the flow test and the test at 3.3 V. They decide if you build this version or the 5 V version.</span></li>
     <li><span>Base: cut the window in the floor, about 24 x 13 mm, centred across the width. Its lower edge is about 29 mm from the outside of the sensor end. Lay the display in the base and trace its lit area before you cut.</span></li>
-    <li><span>Base: in the sensor end wall, drill the hole for the sensor cable and cut a slot of about 6 x 2.5 mm for the slider of the switch. Cut off the ribs on the right side wall where the antenna goes.</span></li>
+    <li><span>Base: in the sensor end wall, drill the hole for the sensor cable, cut a slot of about 6 x 2.5 mm for the slider of the switch and drill two holes of 3 mm for the charging contacts. The two holes are 11 mm apart and about 17 mm from the floor. Cut off the ribs on the right side wall where the antenna goes.</span></li>
     <li><span>Make the gasket and glue the clear plate over the window, as described above. Let both cure for a day.</span></li>
     <li><span>Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the far end, and fix it at its edges with hot glue. Keep the glue off the glass.</span></li>
     <li><span>Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.</span></li>
+    <li><span>Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.</span></li>
     <li><span>Sensor cable: cut off the plug, push the cable through the hole, tie the knot and seal the hole. Solder the 10 kΩ resistor between the yellow and the red wire.</span></li>
     <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue.</span></li>
-    <li><span>Battery: stick it to the floor with two small pieces of double-sided tape, between the far screw posts, with its wires towards the display. Small pieces let you lift the battery again if a charging coil is added later.</span></li>
+    <li><span>Battery: stick it to the floor with double-sided tape, between the far screw posts, with its wires towards the display.</span></li>
     <li><span>Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the sensor end. Plug in your USB cable once to check that it fits.</span></li>
-    <li><span>Join the wires in the free bay. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>.</span></li>
+    <li><span>Join the wires in the free bay. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>.</span></li>
     <li><span>Battery wires last. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class="mono">BAT+</span>.</span></li>
     <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.</span></li>
-    <li><span>Before closing: switch on and check the display. Plug in USB and check that the charge light comes on.</span></li>
+    <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on.</span></li>
     <li><span>Put the lid on and tighten the four screws evenly. Strap the box to the hose with the window to the front.</span></li>
   </ol>
   <p class="caution">Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.</p>
@@ -627,6 +667,7 @@ svg.hero .digits { font-size: 64px; }
     <li>USB plug: drawn 24 mm long and 6.5 mm thick. Measure the plug of your cable.</li>
     <li>Battery: the drawings use the largest size from its data sheet, 52.5 x 35 x 9.5 mm. The shop page says 50 x 34 x 9 mm. With the largest size only 1 mm of length is left.</li>
     <li>Battery pads, charge light and antenna socket: take their exact places from the board. In the drawings they are only close.</li>
+    <li>Charging contacts: a stainless M3 screw of 10 mm takes the wall, a washer, a nut and a dome nut. The plain nut does the clamping, because a dome nut alone can hit the end of the screw before it is tight. Solder does not hold on stainless steel, so clamp the wire under the head or use a ring terminal.</li>
     <li>Straps: the 20 cm loop is counted for a hose with an outer diameter of 26 mm. Measure your hose before you buy them.</li>
   </ul>
 </section>

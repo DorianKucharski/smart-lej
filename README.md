@@ -29,7 +29,7 @@ The electronics are in one sealed box of 110 x 60 x 28 mm, strapped to the hose 
 
 The last two parts are needed only if the sensor does not work at 3.3 V. A short test decides it before soldering. The test is in [docs/wiring.md](docs/wiring.md).
 
-Beer runs over the box, so every part sits in the base and the lid is a plain plate on a silicone gasket. The display looks out through a sealed window. The box has no charging port on the outside: the battery is charged through the USB-C port of the controller with the lid off, about once every 20 hours of use.
+Beer runs over the box, so every part sits in the base and the lid is a plain plate on a silicone gasket. The display looks out through a sealed window. The box has no open charging port. Two screws in the end wall are the charging contacts, and a USB cable with two clips goes on them. By our estimate one charge lasts about 20 hours of use.
 
 ## Measurement
 

@@ -31,6 +31,14 @@ SWITCH_SLOT = (38.0, 44.0)
 SWITCH_KNOB = (39.5, 42.5)
 CABLE_HOLE = (13.0, 17.0)
 ANTENNA = (9.5, 49.5)
+CONTACT_MINUS_ACROSS = 20.0
+CONTACT_PLUS_ACROSS = 31.0
+CONTACT_HEIGHT = 17.5
+CONTACT_NUT_LENGTH = 9.5
+CONTACT_NUT_WIDTH = 5.5
+CONTACT_SHANK_WIDTH = 3.0
+CONTACT_HEAD_HEIGHT = 2.4
+CONTACT_HEAD_WIDTH = 5.6
 STEP_UP = (9.0, 20.5, 18.5, 27.5)
 LEVEL_CONVERTER = (11.0, 21.0, 28.0, 41.0)
 
@@ -52,7 +60,7 @@ HERO_BOX_LEFT = 32.05
 HERO_BOX_TOP = 62
 HERO_BOX_WIDTH = 59.9
 HERO_BOX_LENGTH = 109.9
-HERO_SHIFT = 14.9
+HERO_SHIFT = 24.9
 
 
 def n(value):
@@ -179,6 +187,8 @@ def hero():
         out.append(rect(HERO_BOX_LEFT - 1, strap_top, HERO_BOX_WIDTH + 2, 4.8, 'tie o', 0.6))
         out.append(rect(HERO_BOX_LEFT + HERO_BOX_WIDTH - 0.6, strap_top - 0.6, 3.2, 6, 'tie o', 0.5))
     out.append(rect(hero_x(SWITCH_KNOB[1]), box_bottom, SWITCH_KNOB[1] - SWITCH_KNOB[0], 1.5, 'knob o', 0.3))
+    for contact_across in (CONTACT_MINUS_ACROSS, CONTACT_PLUS_ACROSS):
+        out.append(rect(hero_x(contact_across) - CONTACT_NUT_WIDTH / 2, box_bottom, CONTACT_NUT_WIDTH, CONTACT_NUT_LENGTH, 'p-metal o', 1.6))
     out += clamp(161.5 + below, 43.5)
     out += nut(168 + below)
     out.append(rect(47, 182 + below, 30, 44, 'p-plastic o', 1.5))
@@ -197,7 +207,7 @@ def hero():
     out.append(path(f'M52 {304 + below} H72', 'p-none o'))
     cable_start = hero_x(15)
     housing_middle = 204.5 + below
-    out.append(path(f'M{cable_start} {box_bottom} C{cable_start} 188 95 182 95 198 S93 {housing_middle} 87 {housing_middle}', 'cable'))
+    out.append(path(f'M{cable_start} {box_bottom} C{cable_start} {173.1 + below} 95 {167.1 + below} 95 {183.1 + below} S93 {housing_middle} 87 {housing_middle}', 'cable'))
     labels = [
         ('M110 17 H97', 18.3, 'Funnel'),
         ('M110 44 H76', 45.3, 'Hose, 19 mm inside'),
@@ -205,8 +215,8 @@ def hero():
         ('M110 104 H92.5', 105.3, 'Box, 110 x 60 x 28 mm'),
         ('M110 136.1 H74.6', 137.4, 'Display behind a sealed window'),
         ('M110 157 H95.2', 158.3, 'Strap'),
-        ('M110 187 H90', 188.3, 'Sensor cable'),
-        ('M110 195.5 H78.6', 196.8, 'Brass connector'),
+        (f'M110 {172.1 + below} H90', 173.4 + below, 'Sensor cable'),
+        (f'M110 {180.6 + below} H78.6', 181.9 + below, 'Brass connector'),
         (f'M110 {housing_middle} H87.6', housing_middle + 1.3, 'Flow sensor FS300A'),
         (f'M110 {233 + below} H78.6', 234.3 + below, 'Brass connector'),
         (f'M110 {245.2 + below} H81.2', 246.5 + below, 'Hose clamp'),
@@ -220,6 +230,10 @@ def hero():
     out.append(text(112, housing_middle + 6, 'arrow points down', 't-s muted'))
     out.append(path(f'M26 {box_bottom + 0.8} H46.6', 'lead'))
     out.append(text(25, box_bottom + 2.1, 'Slide switch', '', 'end'))
+    left_contact_edge = hero_x(CONTACT_PLUS_ACROSS) - CONTACT_NUT_WIDTH / 2
+    out.append(path(f'M26 {box_bottom + 4.6} H{left_contact_edge - 0.4}', 'lead'))
+    out.append(text(25, box_bottom + 5.9, 'Charging', '', 'end'))
+    out.append(text(25, box_bottom + 9.6, 'contacts', '', 'end'))
     return '\n'.join(out)
 
 
@@ -275,6 +289,46 @@ def display_on_plan():
     return board + pads + labels
 
 
+def contact_on_plan(across):
+    outer_wall_face = plan_y(0) + END_WALL
+    return [
+        rect(plan_x(across - CONTACT_NUT_WIDTH / 2), outer_wall_face, CONTACT_NUT_WIDTH, CONTACT_NUT_LENGTH, 'p-metal o', 1.6),
+        rect(plan_x(across - CONTACT_SHANK_WIDTH / 2), plan_y(0), CONTACT_SHANK_WIDTH, END_WALL, 'p-metal'),
+        rect(plan_x(across - CONTACT_HEAD_WIDTH / 2), plan_y(CONTACT_HEAD_HEIGHT), CONTACT_HEAD_WIDTH, CONTACT_HEAD_HEIGHT, 'p-metal o', 0.6),
+    ]
+
+
+def contacts_on_plan():
+    return contact_on_plan(CONTACT_MINUS_ACROSS) + contact_on_plan(CONTACT_PLUS_ACROSS)
+
+
+def sensor_end_labels():
+    contacts_middle = plan_x((CONTACT_MINUS_ACROSS + CONTACT_PLUS_ACROSS) / 2)
+    box_middle = PLAN_LEFT + OUTER_WIDTH / 2
+    return [
+        text(contacts_middle, 131.4, 'Charging contacts', '', 'middle'),
+        text(box_middle, 134.6, 'sensor end', 't-s muted', 'middle'),
+        plan_text(0.6, CONTACT_MINUS_ACROSS + 3.4, '-', 'mono t-s'),
+        plan_text(0.6, CONTACT_PLUS_ACROSS + 3.4, '+', 'mono t-s'),
+    ]
+
+
+def charging_wires():
+    five_volt_along = XIAO[0] + PAD_OFFSETS[0]
+    five_volt_pad_across = XIAO[2] + PAD_INSET
+    diode_from, diode_to = 23.5, 27.5
+    diode_along = 6.5
+    return [
+        plan_line([(CONTACT_HEAD_HEIGHT, CONTACT_PLUS_ACROSS), (diode_along, 29.5), (diode_along, diode_to)], 'wire w-red'),
+        plan_line([(diode_along, diode_from), (diode_along, 16.5), (10, 13.3), (five_volt_along, 13.3), (five_volt_along, five_volt_pad_across - 0.7)], 'wire w-red'),
+        rect(plan_x(diode_from), plan_y(diode_along) - 0.9, diode_to - diode_from, 1.8, 'p-plastic o', 0.3),
+        rect(plan_x(diode_from) + 0.5, plan_y(diode_along) - 0.9, 0.7, 1.8, 'p-light'),
+        plan_text(8.4, 25.5, 'diode, stripe to the XIAO', 't-xs muted', 'middle'),
+        plan_line([(CONTACT_HEAD_HEIGHT, CONTACT_MINUS_ACROSS), (3.6, 13.95)], 'wire w-black'),
+        plan_circ(3.6, 13.95, 0.6, 'dot-black'),
+    ]
+
+
 def switch_on_plan():
     return [
         plan_rect(SWITCH, 'p-light o', 0.3),
@@ -328,7 +382,6 @@ def inside():
 
     out.append(text(box_middle, 4.6, 'Inside the base, seen from the back', 'hd', 'middle'))
     out.append(text(box_middle, 8, 'far end, towards the funnel', 't-s muted', 'middle'))
-    out.append(text(box_middle, 122.3, 'sensor end', 't-s muted', 'middle'))
 
     out += cable_on_plan()
     out += base_frame()
@@ -341,6 +394,9 @@ def inside():
     out.append(plan_text(86.8, 27.8, 'on double-sided tape', 't-s muted', 'middle'))
     out += posts()
     out += switch_on_plan()
+    out += contacts_on_plan()
+    out += sensor_end_labels()
+    out += charging_wires()
 
     out.append(plan_line([(51.9, 40.5), (50.95, 40.5), (50.95, 42.8), (11.5, 42.8), (8, 41)], 'wire w-red'))
     out.append(plan_line([(8, 43.54), (11, 44.2), (69.7, 44.2), (69.7, XIAO[3])], 'wire w-red'))
@@ -351,7 +407,7 @@ def inside():
     out.append(plan_line([(48.7, 30.3), (53, 38.2), (67.2, 38.2), (67.2, 36.4)], 'ribbon'))
     out.append(plan_line([ANTENNA_SOCKET, (75, 36.5), (75, 46.2), (64.5, 46.2), (56, 54.2), (ANTENNA[1], 54.9)], 'coax'))
 
-    out += xiao_on_plan({'GND', '3V3', 'D1', 'D4', 'D5'})
+    out += xiao_on_plan({'5V', 'GND', '3V3', 'D1', 'D4', 'D5'})
     out.append(plan_line([(69.7, XIAO[3]), (69.7, BAT_PLUS_PAD[1] + 0.7)], 'wire w-red hid'))
     out.append(plan_line([(51.9, 28), (BAT_MINUS_PAD[0] - 0.7, BAT_MINUS_PAD[1] + 0.1)], 'wire w-black hid'))
     out.append(plan_line([(0, 15), (7, 11.5), (59.6, 11.5), (59.6, 37.4), (pulse_along, 37.4), (pulse_along, right_pad_across + 0.7)], 'wire w-yellow'))
@@ -381,6 +437,8 @@ def bay():
     out += display_on_plan()
     out += posts()
     out += switch_on_plan()
+    out += contacts_on_plan()
+    out += sensor_end_labels()
     out.append(plan_rect(STEP_UP, 'p-board o', 0.4))
     out.append(plan_text(15.4, 23, 'step-', 't-xs on-dark', 'middle'))
     out.append(plan_text(13.6, 23, 'up', 't-xs on-dark', 'middle'))
@@ -431,6 +489,13 @@ def section():
     out.append(rect(SECTION_LEFT - 1.6, section_y(12.65), END_WALL + 1.6, 1.3, 'knob o', 0.2))
     out.append(path(f'M{section_x(6.5)} {section_y(12.6)} H{section_x(10)} M{section_x(6.5)} {section_y(11.4)} H{section_x(10)}', 'pinline'))
     out.append(rect(3, section_y(cable_hole[1]), section_x(1.5) - 3, 4, 'p-plastic', 2))
+    contact_middle = section_y(CONTACT_HEIGHT)
+    out.append(rect(SECTION_LEFT - CONTACT_NUT_LENGTH, contact_middle - CONTACT_NUT_WIDTH / 2, CONTACT_NUT_LENGTH, CONTACT_NUT_WIDTH, 'p-metal o', 1.6))
+    out.append(rect(SECTION_LEFT, contact_middle - CONTACT_SHANK_WIDTH / 2, END_WALL, CONTACT_SHANK_WIDTH, 'p-metal'))
+    out.append(rect(section_x(0), contact_middle - CONTACT_HEAD_WIDTH / 2, CONTACT_HEAD_HEIGHT, CONTACT_HEAD_WIDTH, 'p-metal o', 0.6))
+    contact_label_right = SECTION_LEFT - CONTACT_NUT_LENGTH - 0.8
+    out.append(text(contact_label_right, contact_middle - 0.4, 'Charging', '', 'end'))
+    out.append(text(contact_label_right, contact_middle + 1.9, 'contact', '', 'end'))
 
     height_line = section_x(16)
     out.append(path(f'M{height_line} {lid_bottom} V{SECTION_FLOOR} M{height_line - 0.75} {lid_bottom} H{height_line + 0.75} M{height_line - 0.75} {SECTION_FLOOR} H{height_line + 0.75}', 'dimline'))

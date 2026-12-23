@@ -18,7 +18,7 @@ Each product page showed the status "Dostępny, wysyłka w środę" (available, 
 | 8 | Enclosure Kradex Z75, 95 x 45 x 23 mm, black ABS, IP54 | smaller box, not used, because it is too small when every part sits in the base | 8.90 | https://botland.com.pl/obudowy/5323-obudowa-plastikowa-kradex-z75-95x45x23mm-czarna-5905275013739.html |
 | 9 | Heat shrink tubes, 100 pieces | insulation of solder joints | 9.95 | https://botland.com.pl/rurki-termokurczliwe/5375-zestaw-rurek-termokurczliwych-100szt-rozne-kolory-5901969414615.html |
 | 10 | Resistors 10 kOhm, pack of 30 | pull-up for the sensor signal and the optional battery level, up to three pieces are used | 2.60 | https://botland.com.pl/rezystory-przewlekane/20150-rezystor-justpi-tht-cf-weglowy-14w-10k-30szt-5904422329280.html |
-| 11 | Diodes 1N4007, pack of 10 | lowers the sensor supply in the 3.3 V test, one piece is used | 1.00 | https://botland.com.pl/diody-prostownicze/1803-dioda-prostownicza-1n4007-1a-1000v-10szt-5903351244435.html |
+| 11 | Diodes 1N4007, pack of 10 | one piece lowers the sensor supply in the 3.3 V test, one piece sits in the plus wire of the charging contacts | 1.00 | https://botland.com.pl/diody-prostownicze/1803-dioda-prostownicza-1n4007-1a-1000v-10szt-5903351244435.html |
 | 12 | Enclosure Kradex Z76, 109 x 59.5 x 28 mm, black ABS, IP54 | box for the electronics | 9.90 | https://botland.com.pl/obudowy/6188-obudowa-plastikowa-kradex-z76-109x59x28mm-czarna-5905275013753.html |
 
 Botland total: 183.65 PLN.
@@ -56,10 +56,13 @@ These were not checked in any shop and are not in the totals. Any DIY store has 
 - clear plate of about 30 x 20 mm: thin acrylic or a piece of a clear package
 - two hook-and-loop straps or cable ties that open again, 25 cm or longer: hold the box on the hose. One cable tie of 200 mm is too short for the loop around this box.
 - foam tape and double-sided tape: hold the XIAO and the battery
+- two stainless M3 screws of 10 mm, two washers, two nuts and two dome nuts: the charging contacts
+- two crocodile clips and any old USB cable: the charging cable
+- a Schottky diode, for example 1N5819: needed only if the battery does not get full with the 1N4007. The Botland search shows no single Schottky diode.
 
-## Optional later: charging with the lid closed
+## Other ways to charge with the lid closed
 
-Not ordered. Both pages were read on 2026-12-23 and marked the part as in stock. The two ways are compared in [decisions.md](decisions.md).
+Not ordered, and not needed with the screw contacts. Both pages were read on 2026-12-23 and marked the part as in stock. All ways are compared in [decisions.md](decisions.md).
 
 | Part | Price | Link |
 |---|---|---|
@@ -87,6 +90,7 @@ Seeed XIAO ESP32-C3 (https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/ 
 - no battery level measurement on the board. Seeed shows a way with two resistors on an analog pin.
 - the 5V pin is connected to the USB port only. A diode blocks the battery from it, so the pin has no voltage on battery power.
 - the wiki allows 5 V from an outside source on the 5V pin, with a diode between the source and the pin
+- schematic v1.3 (https://files.seeedstudio.com/wiki/XIAO_WiFi/Resources/XIAO_ESP32C3_v1.3_SCH_260116.pdf, read on 2026-12-23): the 5V pin is the supply line of the USB port. Behind a fuse of 500 mA this line feeds the charger. The battery reaches the 3.3 V regulator by another path, through a transistor, and a diode keeps it away from the USB line.
 - with a USB cable plugged in, the board runs from USB and the charger feeds only what is connected to the BAT pads
 - the boot pins are GPIO2, GPIO8 and GPIO9, which are D0, D8 and D9. Pin D1 is GPIO3. Pins D4 and D5 are the I2C pins.
 

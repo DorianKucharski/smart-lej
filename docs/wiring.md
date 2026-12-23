@@ -33,7 +33,7 @@ If the test is passed, build the simple version below, without the diode. If one
 3. Screw one brass connector on each end of the sensor by hand. The sensor is plastic, so do not use a wrench.
 4. Push the hose ends on the connectors and tighten the worm clamps.
 5. Check that the arrow on the sensor points down, towards the valve.
-6. Strap the box to the hose above the sensor, with the window to the front. Use two hook-and-loop straps or cable ties that open again, because the box comes off the hose for charging. The loop around the box and a hose of 26 mm is about 20 cm long, so each strap must be 25 cm or longer.
+6. Strap the box to the hose above the sensor, with the window to the front. Leave about 3 cm of hose free under the box, so the charging clips have room. Use two hook-and-loop straps or cable ties that open again, because the box comes off the hose when the lid must open. The loop around the box and a hose of 26 mm is about 20 cm long, so each strap must be 25 cm or longer.
 
 ## Electrical connections
 
@@ -48,6 +48,8 @@ Both versions share these connections:
 | Display VCC | XIAO 3V3 |
 | Display SDA and SCL | XIAO D4 and D5 |
 | All grounds | together |
+| Plus charging contact | diode, then the 5V pad of the XIAO. The stripe of the diode points to the XIAO. |
+| Other charging contact | ground |
 
 ### Simple version, sensor at 3.3 V
 
@@ -94,7 +96,7 @@ The layout is our design from the Kradex drawing. Try it with the real parts and
 
 The box hangs on the hose with one end down, towards the sensor. This is the sensor end. The other one is the far end. Left and right are meant as you look into the open base from the back.
 
-1. Leave the first 22 mm from the sensor end free. The cable comes in there, the switch sits there, and the wires are joined there. In the 5 V version the two converter boards lie flat on the floor of this bay.
+1. Leave the first 22 mm from the sensor end free. The cable comes in there, the switch and the two charging contacts sit there, and the wires are joined there. In the 5 V version the two converter boards lie flat on the floor of this bay.
 2. Drill the hole for the sensor cable in the sensor end wall, about 15 mm from the left inner wall. Make it only as wide as the cable, about 4 mm.
 3. Cut a slot of about 6 x 2.5 mm for the slider of the switch in the same wall, about 41 mm from the left inner wall. Glue the body of the switch to the inside of the wall with epoxy. The wall is about 2.2 mm thick.
 4. Cut a window of about 24 x 13 mm in the floor, centred across the width. Its lower edge is 27 mm from the inner face of the sensor end wall. Trace the lit area of your display before you cut.
@@ -112,8 +114,9 @@ Beer runs over the box, so every opening is sealed. One tube of neutral silicone
 2. Window: a clear plate of about 30 x 20 mm, cut from thin acrylic or from a clear package. Glue it over the window from outside, with glue all around the edge.
 3. Cable: silicone around the cable on both sides of the wall, and a knot or a small cable tie on the inside against pulling.
 4. Switch: the body sits in epoxy, and vaseline is pressed into the slot around the slider. This is the weakest seal of the box.
+5. Charging contacts: each screw fills its own hole, with silicone in the hole and under the washer on the outside.
 
-Both wall openings are in the end wall that points down, so beer that runs down the box drips off below them.
+Everything that goes through a wall is in the end wall that points down, so beer that runs down the box drips off below it.
 
 Before the first party, close the empty box with a piece of dry paper inside and hold it under the tap for a minute. The paper must stay dry. The box is made for spilled beer and a rinse, not for lying under water.
 
@@ -121,15 +124,34 @@ Do not fill the box with resin. The battery is a soft pouch and needs room. A po
 
 ## Charging
 
-The box has no charging port on the outside. To charge it:
+The box has no open charging port. Two screws in the sensor end wall are the charging contacts, and a USB cable with two clips goes on them. The lid stays closed and the box stays on the hose.
 
-1. Take the box off the hose and wipe it dry.
-2. Take out the four screws and lift the lid.
-3. Plug a USB-C cable into the XIAO and move the switch to on. The switch disconnects the battery, so it charges only with the switch on.
-4. The red light on the XIAO is on while the battery charges and goes off at the end. By our estimate a full charge takes about 5 hours: 1600 mAh at 380 mA, plus the slow last phase.
-5. Unplug, put the lid back and tighten the screws evenly.
+How the contacts are made:
 
-A full battery lasts about 20 hours with the switch on. This is an estimate and was not measured. Two ways to charge with the lid closed are described in [decisions.md](decisions.md). They can be added later.
+1. Drill two holes of 3 mm in the sensor end wall, 11 mm apart, about 17 mm from the floor. They sit between the cable hole and the switch, 20 and 31 mm from the left inner wall.
+2. Put a stainless M3 screw of 10 mm through each hole from the inside, with the bare end of a wire clamped under its head. Solder does not hold on stainless steel.
+3. Put silicone into the hole and under a washer on the outside, and tighten a nut on it. A dome nut on top covers the sharp end. The plain nut does the clamping, because a dome nut alone can hit the end of the screw before it is tight.
+4. Mark the contact at 31 mm with red paint. This is the plus contact.
+5. Solder a diode into the wire of the plus contact, with its stripe towards the XIAO, and join the wire to the 5V pad. Join the wire of the other contact to ground.
+
+How the cable is made: cut the small plug off any USB cable. The red wire inside is 5 V and the black wire is ground. Solder a crocodile clip to each, and mark the clip on the red wire.
+
+To charge:
+
+1. Wipe the two contacts dry. With 5 V on wet contacts the plus contact corrodes.
+2. Put the marked clip on the plus contact and the other clip on the second contact. Plug the cable into a USB charger.
+3. Move the switch to on. The switch disconnects the battery, so it charges only with the switch on.
+4. Charge for about 5 hours from empty. This is our estimate: 1600 mAh at 380 mA, plus the slow last phase. The charger of the XIAO stops by itself. The red charge light is inside the box and cannot be seen with the lid closed.
+
+Why this is safe in beer:
+
+- The contacts carry no voltage while the device runs on its battery. By the Seeed schematic the 5V pad is the supply line of the USB port, and the battery cannot reach it. So nothing flows between the contacts, at any distance.
+- The same schematic shows that the charger takes its supply from this line, behind a fuse of 500 mA. So 5 V on the 5V pad charges the battery the same way as the USB port. We did not test it on the board.
+- If the clips are swapped, the diode blocks the current and nothing happens.
+
+The diode decides if the battery gets full. The 1N4007 from the parts list takes about 0.8 V, so the charger may get too little. Test it with the lid off: with the clips on, the red light on the XIAO must come on. If it stays off, or the battery does not last, use a Schottky diode, for example a 1N5819. It takes about 0.4 V.
+
+The USB-C port inside still charges the battery too. It needs the lid off, so it is the way for new firmware and a spare way to charge. A full battery lasts about 20 hours with the switch on. This is an estimate and was not measured.
 
 ## Optional: battery level
 

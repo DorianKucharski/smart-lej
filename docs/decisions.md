@@ -13,7 +13,7 @@
 - Every part sits in the base of the box, and the lid is a plain plate. The owner asked for this on 2026-12-23. Parts under the lid mean many wires between the lid and the base, and a lid with openings is hard to seal.
 - The box is the bigger Kradex Z76, because the Z75 is too small for this layout. The floor of the base is the front with the display window, and the lid is the back against the hose.
 - The box is sealed with a silicone gasket under the lid, a clear plate over the window, silicone at the cable and epoxy at the switch. It is not filled with resin.
-- The box has no charging port on the outside. The battery is charged through the USB-C port of the XIAO with the lid off. This needs no extra part and no extra opening.
+- The box has no open charging port. The battery is charged through two screw contacts in the end wall, with a USB cable that ends in two clips. The owner proposed two contacts and a home-made cable on 2026-12-23. The USB-C port inside the box stays for new firmware.
 - The timer starts only on a flow of at least 50 ml in one piece. This keeps the filling of the hose out of the result. After the start, a flow counts from 25 ml in one piece, which keeps the last drops out.
 
 ## Design review on 2026-12-21
@@ -78,16 +78,20 @@ Ways to charge the battery:
 
 | Way | Extra parts | New openings | Verdict |
 |---|---|---|---|
-| USB-C port of the XIAO, with the lid off | none | none | chosen for the first build. The cost is four screws and taking the box off the hose, about once every 20 hours of use. |
-| Qi receiver with its coil on the floor under the battery | receiver for 14.00 PLN and a Qi pad | none | first choice for later. The box charges face down on the pad and stays on the hose. Not tested. The size of the coil is not on the shop page, and the coil warms the battery a little. |
-| Magnetic connector glued into a wall | 39.90 PLN | one, filled with epoxy | second choice for later. The contacts are bare, but they carry no voltage on battery power. Not tested. |
+| Two stainless screws in the end wall as contacts, and a USB cable with two clips | two M3 screws with nuts, two clips, one diode | two holes of 3 mm, each filled by its screw and silicone | chosen. The lid stays closed and the box stays on the hose. A solid screw seals well and can be wiped clean. |
+| Two female pin sockets in the wall and a cable with two pins. This was the first form of the owner's idea. | sockets and pins from a starter kit | two | changed to the screws. A socket is a hole that fills with beer and sugar and cannot be wiped, and the thin spring inside corrodes. Watches put the flat contacts on the watch and the springs in the charger for this reason. |
+| USB-C port of the XIAO, with the lid off | none | none | spare way to charge, and the way for new firmware. The cost is four screws and taking the box off the hose. |
+| Qi receiver with its coil on the floor under the battery | receiver for 14.00 PLN and a Qi pad | none | possible later. The box charges face down on the pad. Not tested. The size of the coil is not on the shop page, and the coil warms the battery a little. |
+| Magnetic connector glued into a wall | 39.90 PLN | one, filled with epoxy | possible later. It does the same as the screws, for more money. Not tested. |
 | USB-C opening in a wall, with or without a rubber plug | none | one | rejected. It cannot be made tight at home, and beer in the port corrodes the contacts. |
 | Another socket, for example a round power socket | the socket and a cable | one | rejected. An open socket is no tighter than USB-C. A sealed socket with a cap is as big as the magnetic connector. |
 
-Both later ways feed 5 V into the 5V and GND pads of the XIAO. Three things about that:
+Every way except the USB-C port feeds 5 V into the 5V and GND pads of the XIAO. Five things about that:
 
-- By the schematic the 5V pad is on the same line as the supply from the USB port, so the charger should work from it. Nobody tested it.
-- The Seeed wiki asks for a diode between an outside source and the 5V pad. The 1N4007 from the parts list loses about 0.8 V, which leaves too little for the charger. A Schottky diode loses about 0.3 V and is the right part. Without a diode, never plug in USB while the other source is connected.
+- By the Seeed schematic v1.3 the 5V pad is the supply line of the USB port, and the charger takes its supply from this line behind a fuse of 500 mA. So 5 V on the pad charges the battery like the USB port does. Read on 2026-12-23. Nobody tested it on the board.
+- The same schematic shows that the battery cannot reach this line. So the contacts carry no voltage while the device runs on its battery, and beer between them does nothing, at any distance between them.
+- Beer conducts. During charging the contacts do carry 5 V, and a wet plus contact corrodes. So the contacts are wiped dry first.
+- The Seeed wiki asks for a diode between an outside source and the 5V pad. The diode also blocks swapped clips, which would destroy the XIAO. The 1N4007 from the parts list loses about 0.8 V, which may leave too little for the charger. A Schottky diode loses about 0.4 V and is the right part.
 - The battery charges only with the switch on, as with USB.
 
 Why the box is not filled with resin:
@@ -121,7 +125,7 @@ What the Expansion Board did, checked in the Seeed schematic: an ETA1038 convert
 |---|---|---|
 | Signal level in the 5 V version | the Pololu board, or five resistors from the 10 kOhm pack, which saves 12.90 PLN and needs more soldering | the board |
 | Power switch | slide switch glued behind a slot in the end wall (small, 4.90 PLN), or toggle switch with a nut (holds better, 31 mm high, 11.90 PLN) | slide switch |
-| Charging with the lid closed | stay with the lid off, add the Qi receiver (14.00 PLN and a pad), or add the magnetic connector (39.90 PLN) | build with the lid off first, then try the Qi receiver on the bench |
+| Diode in the plus wire of the charging contacts | the 1N4007 from the pack, or a Schottky diode that must be bought | start with the 1N4007 and test if the charge light comes on |
 | Battery level | build the option with two resistors, or leave it out | build it |
 | Drink contact | accept the brass connectors and the plastic sensor, or look for connectors with a drinking water approval | the owner decides |
 | Place of the sensor | above the valve as now, or below the valve if the valve has a hose end on its outlet. Below the valve no filling passes the sensor, but the part at the mouth gets longer and heavier. This option was not reviewed. | above the valve |
@@ -136,7 +140,8 @@ What the Expansion Board did, checked in the Seeed schematic: an ETA1038 convert
 - In the 5 V version the step-up converter starts together with the XIAO. If the XIAO restarts when it is switched on, a 100 uF capacitor between 3V3 and ground is the fix. Nobody measured this.
 - The battery life of about 20 hours is an estimate and was not measured.
 - The seals were not tested. The test under the tap from wiring.md comes before the first use.
-- The screws of the lid cut their thread into plastic posts. Opening the box for each charge wears this thread.
+- Charging through the 5V pad was checked in the schematic only. With the 1N4007 in the wire the charger may get too little voltage.
+- With the lid closed nothing shows the end of charging. The battery level option on pin D2 could show it on the display, but the firmware does not read it yet.
 - The XIAO lies on the battery, and its charger gets warm. We expect about half a watt. Nobody measured it.
 
 ## Notes about shops
