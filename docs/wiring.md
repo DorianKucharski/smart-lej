@@ -92,7 +92,7 @@ The box is the Kradex Z76. Its inside is 105.4 x 55.55 mm and 22.65 mm high. Eve
 
 The smaller Kradex Z75 does not work for this layout. The display and the battery are both too wide to lie between its screw posts, so they must share the 72 mm between the posts at the two ends. Together they are 80.5 mm long.
 
-The layout is our design from the Kradex drawing. Try it with the real parts and wires before gluing anything.
+The layout is our design from the Kradex drawing. Try it with the real parts and wires before gluing anything. The sheet `docs/build-templates-a4.pdf` has this layout and the holes of the box as 1:1 templates. Print it at 100 % and check that both rulers on it are 100 mm long.
 
 The box sits on the sensor with one end down, towards the valve. This is the lower end. The other one is the upper end. Left and right are meant as you look into the open base from the back.
 
@@ -112,7 +112,7 @@ The box sits on the flow sensor and not on the hose. This keeps the stiff part o
 
 1. The lid goes on the cover of the sensor. This is the side with the small screws and the cable. The flat side with the arrow is flush with the connectors, so a box glued there would block them.
 2. Put the sensor in the middle of the lid, with the hose along the box. Then both connectors stay free, and the four lid screws stay in reach beside the hose. By the Kradex drawing their heads are 22.2 mm from the centre line of the lid.
-3. Mark the cover screws and the cable exit on the outer side of the lid. A pencil rubbing of the cover on paper copies the screw pattern. Drill a hole for each screw and a hole of about 4 mm for the cable.
+3. Mark the cover screws and the cable exit with a pencil rubbing of the cover on template 2 of the template sheet. Put the rubbing into the inner side of the lid, because on the outer side it would be mirrored. Drill a hole for each screw and a hole of about 4 mm for the cable.
 4. Make the silicone gasket of the lid now, while the lid is still loose. The next section describes it.
 5. Sand the outer side of the lid and the cover of the sensor, and wipe both with alcohol.
 6. Take out the cover screws and keep the cover pressed down, so nothing under it moves. Spread epoxy on the cover, push the cable through its hole and lay the lid on.

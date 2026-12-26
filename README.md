@@ -46,9 +46,11 @@ The sensor gives 360 pulses per litre, so the device also knows the volume. A me
 
 - [docs/parts.md](docs/parts.md) - parts list with links, prices and availability
 - [docs/wiring.md](docs/wiring.md) - tests before soldering, connections, the layout in the box, the seals and the charging
-- [docs/build-guide.html](docs/build-guide.html) - drawings: the finished device, the wiring, the layout in the box, the seals and the order of the work
+- [docs/build-guide.html](docs/build-guide.html) - drawings and the step by step guide: the finished device, the wiring, the layout in the box, the seals, the 1:1 templates and the build in seven stages
 - [docs/build-guide.pl.html](docs/build-guide.pl.html) - the same page in Polish
-- [tools/build_guide](tools/build_guide) - the script, the page template and one file of texts per language (`texts_en.json`, `texts_pl.json`) that make the drawings. After a change run `python3 tools/build_guide/build_guide.py tools/build_guide/build_guide_template.html tools/build_guide/texts_en.json docs/build-guide.html`, and the same command with `texts_pl.json` and `docs/build-guide.pl.html` for the Polish page.
+- [docs/build-templates-a4.pdf](docs/build-templates-a4.pdf) - one A4 sheet of 1:1 templates for the window, the holes in the lower end wall, the lid and the place of each part. Print it at 100 % and measure the two check rulers
+- [docs/build-templates-a4.pl.pdf](docs/build-templates-a4.pl.pdf) - the same sheet in Polish
+- [tools/build_guide](tools/build_guide) - the script, the page template and one file of texts per language (`texts_en.json`, `texts_pl.json`) that make the drawings. After a change run `python3 tools/build_guide/build_guide.py tools/build_guide/build_guide_template.html tools/build_guide/texts_en.json docs/build-guide.html`, and the same command with `texts_pl.json` and `docs/build-guide.pl.html` for the Polish page. Then make the template sheets with `tools/build_guide/print_templates.sh docs/build-guide.html docs/build-templates-a4.pdf` and the same for the Polish page. This script needs Google Chrome.
 - [docs/firmware-and-app.md](docs/firmware-and-app.md) - firmware logic, Bluetooth interface, the Android app and how to build both
 - [firmware/beer_bong_timer](firmware/beer_bong_timer) - Arduino sketch for the XIAO ESP32-C3
 - [android](android) - Android app in Kotlin

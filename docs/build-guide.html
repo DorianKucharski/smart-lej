@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beer bong timer build</title>
-<meta name="claude:search" content="Build drawings for a hobby beer bong timer. A flow sensor on the hose, a small ESP32 board, a display and a battery sit in a sealed plastic box. The box is glued and screwed onto the flow sensor. The page shows a wiring diagram and scale drawings of where each part sits in the base of the box. It also shows how the box is sealed against beer, how the battery is charged through two screw contacts and the order of the work. It looks like a technical drawing sheet. Also known as an assembly guide or wiring plan.">
+<meta name="claude:search" content="Build drawings and a step by step guide for a hobby beer bong timer: a flow sensor, an ESP32 board, a display and a battery in a sealed box screwed onto the sensor. The page shows a wiring diagram, scale drawings and an A4 sheet of 1:1 templates for drilling the box. It also covers the seals, charging through two contacts and the build in seven stages. It looks like a technical drawing sheet, also known as an assembly guide or drilling templates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
@@ -188,6 +188,33 @@ th {
   max-width: 78ch;
 }
 .checks { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 78ch; }
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.15;
+}
+.phases { display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
+.phases .steps { counter-reset: none; }
+.phases h3 { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); max-width: 78ch; }
+.phases h3:first-child { margin-top: 0; }
+.need { font-size: 15.5px; color: var(--muted); }
+.sheet.a4 svg { min-width: 900px; background: #fff; outline: 1px solid var(--rule); }
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.save[hidden] { display: none; }
+.save button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.save button:hover { background: #174f9e; }
+.save button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 footer {
   border-top: 1px solid var(--rule);
   padding-top: 18px;
@@ -300,13 +327,46 @@ svg.hero .lead { stroke-width: 3; }
 svg.hero .cable { stroke-width: 18; }
 svg.hero .arrow { stroke-width: 9; }
 svg.hero .digits { font-size: 64px; }
+
+svg.tpl { stroke-width: 2.5; --dash: 12 9; }
+svg.tpl text { font-size: 32px; }
+svg.tpl .t-s { font-size: 28px; }
+svg.tpl .hd { font-size: 44px; }
+svg.tpl .t-title { font-family: var(--font-display); font-weight: 600; font-size: 64px; }
+svg.tpl .halo { paint-order: stroke; stroke: #fff; stroke-width: 16; stroke-linejoin: round; }
+svg.tpl .lead { stroke-width: 2; }
+svg.tpl .cable { stroke-width: 15; }
+svg.tpl .dimline { stroke-width: 2; }
+svg.tpl .t-cut { fill: none; stroke: var(--ink); stroke-width: 3; }
+svg.tpl .t-edge { fill: none; stroke: #8b97a3; stroke-width: 2; stroke-dasharray: var(--dash); }
+svg.tpl .t-open { fill: #fbe1dd; stroke: var(--w-red); stroke-width: 3; }
+svg.tpl .t-maybe { fill: none; stroke-dasharray: 8 6; }
+svg.tpl .t-drill { fill: none; stroke: var(--w-red); stroke-width: 1.5; }
+svg.tpl .t-cross { fill: none; stroke: var(--w-red); stroke-width: 1.5; }
+svg.tpl .t-hole { fill: #9aa5b0; stroke: var(--ink); stroke-width: 1.5; }
+svg.tpl .t-axis { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 30 8 4 8; }
+svg.tpl .t-rim { fill: none; stroke: var(--ink); stroke-width: 7; }
+svg.tpl .t-mark { fill: var(--ink); }
+svg.tpl .t-arrow { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .page { display: block; max-width: none; margin: 0; padding: 0; }
+  .page > *, #templates > * { display: none; }
+  .page > #templates, #templates > .print-sheet { display: block; margin: 0; }
+  .print-sheet figcaption { display: none; }
+  .print-sheet .sheet.a4 { padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #fff; height: 297mm; }
+  .print-sheet .sheet.a4 svg { width: 210mm; min-width: 0; height: 297mm; outline: 0; }
+}
 </style>
 </head>
 <body>
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-23</p>
+  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-26</p>
   <h1>How the timer goes together</h1>
   <p class="lead">Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
 </header>
@@ -385,7 +445,7 @@ svg.hero .digits { font-size: 64px; }
 
 <section id="wiring">
   <h2>What connects to what</h2>
-  <p>Everything is soldered. The XIAO is drawn as it lies in the box when you look in from the back, with the USB port down, so the left and right pads match the drawings further below.</p>
+  <p>Everything is soldered. The XIAO is drawn as it lies in the box when you look in from the back, with the USB port down. So the left and right pads match the drawings further below.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
       <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Wiring diagram of the simple version. The battery goes through the slide switch to the battery pads of the XIAO. The display uses 3V3, GND, D4 and D5. The flow sensor uses 3V3, GND and D1, with a 10 kilo-ohm resistor between its yellow and red wire.">
@@ -919,8 +979,8 @@ svg.hero .digits { font-size: 64px; }
     <li><span>Switch. The body sits in epoxy on the inside of the lower end wall, and only the slider goes through the slot. Press vaseline into the slot around the slider. This is the weakest point of the box.</span></li>
     <li><span>Charging contacts. Each screw fills its own hole of 3 mm. Put silicone into the hole and under the washer on the outside, then tighten the nut. A solid screw seals well and can be wiped clean. A socket would be a hole that fills with beer.</span></li>
   </ol>
-  <p>With these seals the box can take spilled beer and a rinse under the tap. It is not made to lie under water. Before the first party, close the empty box with a piece of dry paper inside, hold it under the tap for a minute, and check that the paper is still dry.</p>
-  <p class="caution">Do not fill the box with resin. The battery is a soft pouch and needs room, a potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway. Hot glue is fine for holding wires and the cable, but keep it away from the battery.</p>
+  <p>With these seals the box can take spilled beer and a rinse under the tap. It is not made to lie under water. Before the first party, close the empty box with a piece of dry paper inside. Hold it under the tap for a minute and check that the paper is still dry.</p>
+  <p class="caution">Do not fill the box with resin. The battery is a soft pouch and needs room. A potted board cannot be repaired or loaded with new firmware, and the USB port and the switch cannot be covered anyway. Hot glue is fine for holding wires and the cable, but keep it away from the battery.</p>
 </section>
 
 <section id="charging">
@@ -975,30 +1035,328 @@ svg.hero .digits { font-size: 64px; }
   <p>The USB-C port inside still charges the battery too. It needs the box open, so it is the way for new firmware and a spare way to charge.</p>
 </section>
 
+<section id="templates">
+  <h2>Templates to print at 1:1</h2>
+  <p>The A4 sheet has five templates in real size. You cut out three and hold them to the box, so you do not measure the holes. The fourth shows the place of each part in the base, and the fifth is the pattern of the clear plate.</p>
+  <p>Print the file <span class="mono">docs/build-templates-a4.pdf</span> from the repository. Print it at 100 %, which is the actual size, with no fit to page. Then measure both check rulers. Each must be 100 mm long.</p>
+  <p class="save" id="templates-save" hidden>
+    <button type="button" data-file="build-templates-a4.pdf" data-saved="File saved." data-failed="The file could not be saved. It is also in the repository.">Save the sheet as PDF</button>
+    <span role="status"></span>
+  </p>
+  <figure class="fig print-sheet">
+    <div class="sheet a4">
+      <svg class="tpl" viewBox="0 0 2100 2970" role="img" aria-label="A4 sheet with five templates at 1:1. A template of the floor with the window and crosses for drilling. A template of the inner side of the lid with its four holes, a centre cross and room for a rubbing of the sensor cover. A drawing of the inside of the base with the outline of each part. A template of the lower end wall with two contact holes and the slot of the slider. The outline of the clear plate. Two check rulers of 100 mm.">
+<text class="t-title" x="100" y="170">1:1 templates for the Kradex Z76 box</text>
+<text class="mono" x="2000" y="170" text-anchor="end">A4 · 1:1</text>
+<text x="100" y="238">Print at 100 %, with no fit to page. Both check rulers must be 100 mm long.</text>
+<rect class="t-edge" x="100" y="300" width="598.5" height="1098" rx="30"/>
+<rect class="t-cut" x="120" y="320" width="558.5" height="1058"/>
+<rect class="t-open" x="279.5" y="976" width="240" height="130"/>
+<circle class="t-drill" cx="304.5" cy="1001" r="15"/>
+<path class="t-cross" d="M285.5 1001 L323.5 1001 M304.5 982 L304.5 1020"/>
+<circle class="t-drill" cx="342.5" cy="1001" r="15"/>
+<path class="t-cross" d="M323.5 1001 L361.5 1001 M342.5 982 L342.5 1020"/>
+<circle class="t-drill" cx="380.5" cy="1001" r="15"/>
+<path class="t-cross" d="M361.5 1001 L399.5 1001 M380.5 982 L380.5 1020"/>
+<circle class="t-drill" cx="418.5" cy="1001" r="15"/>
+<path class="t-cross" d="M399.5 1001 L437.5 1001 M418.5 982 L418.5 1020"/>
+<circle class="t-drill" cx="456.5" cy="1001" r="15"/>
+<path class="t-cross" d="M437.5 1001 L475.5 1001 M456.5 982 L456.5 1020"/>
+<circle class="t-drill" cx="494.5" cy="1001" r="15"/>
+<path class="t-cross" d="M475.5 1001 L513.5 1001 M494.5 982 L494.5 1020"/>
+<circle class="t-drill" cx="304.5" cy="1081" r="15"/>
+<path class="t-cross" d="M285.5 1081 L323.5 1081 M304.5 1062 L304.5 1100"/>
+<circle class="t-drill" cx="342.5" cy="1081" r="15"/>
+<path class="t-cross" d="M323.5 1081 L361.5 1081 M342.5 1062 L342.5 1100"/>
+<circle class="t-drill" cx="380.5" cy="1081" r="15"/>
+<path class="t-cross" d="M361.5 1081 L399.5 1081 M380.5 1062 L380.5 1100"/>
+<circle class="t-drill" cx="418.5" cy="1081" r="15"/>
+<path class="t-cross" d="M399.5 1081 L437.5 1081 M418.5 1062 L418.5 1100"/>
+<circle class="t-drill" cx="456.5" cy="1081" r="15"/>
+<path class="t-cross" d="M437.5 1081 L475.5 1081 M456.5 1062 L456.5 1100"/>
+<circle class="t-drill" cx="494.5" cy="1081" r="15"/>
+<path class="t-cross" d="M475.5 1081 L513.5 1081 M494.5 1062 L494.5 1100"/>
+<circle class="t-drill" cx="304.5" cy="1041" r="15"/>
+<path class="t-cross" d="M285.5 1041 L323.5 1041 M304.5 1022 L304.5 1060"/>
+<circle class="t-drill" cx="494.5" cy="1041" r="15"/>
+<path class="t-cross" d="M475.5 1041 L513.5 1041 M494.5 1022 L494.5 1060"/>
+<path class="dimline" d="M165 1106 L165 1398 M156 1106 L174 1106 M156 1398 L174 1398"/>
+<text class="mono t-s dim" x="153" y="1252" text-anchor="middle" transform="rotate(-90 153 1252)">29.2</text>
+<path class="dimline" d="M100 1041 L279.5 1041 M100 1032 L100 1050 M279.5 1032 L279.5 1050"/>
+<text class="mono t-s dim" x="189.8" y="1029" text-anchor="middle">18</text>
+<text class="t-s muted" x="399.2" y="395" text-anchor="middle">upper end, towards the funnel</text>
+<text class="hd" x="399.2" y="510" text-anchor="middle">1 · FLOOR</text>
+<text x="399.2" y="565" text-anchor="middle">outer side</text>
+<text x="399.2" y="944" text-anchor="middle">window 24 x 13</text>
+<text class="t-s muted" x="399.2" y="1338" text-anchor="middle">lower end, towards the valve</text>
+<text class="t-s muted" x="399.2" y="660" text-anchor="middle">a margin of 2 mm stays</text>
+<text class="t-s muted" x="399.2" y="705" text-anchor="middle">around the paper</text>
+<text class="t-s" x="399.2" y="1171" text-anchor="middle">drill 3 mm at the crosses,</text>
+<text class="t-s" x="399.2" y="1216" text-anchor="middle">then file to the line</text>
+<rect class="t-edge" x="750" y="300" width="599" height="1099" rx="30"/>
+<rect class="t-cut" x="787.8" y="340.5" width="523.5" height="1018" rx="25"/>
+<rect class="t-edge" x="869.5" y="629.5" width="360" height="440" rx="30"/>
+<path class="t-axis" d="M1049.5 340.5 L1049.5 1358.5 M787.8 849.5 L1311.2 849.5"/>
+<path class="t-arrow" d="M1049.5 1099.5 L1049.5 1179.5 M1025.5 1149.5 L1049.5 1179.5 M1073.5 1149.5 L1049.5 1179.5"/>
+<circle class="t-hole" cx="828" cy="378.8" r="18.2"/>
+<circle class="t-hole" cx="828" cy="1320.2" r="18.2"/>
+<circle class="t-hole" cx="1271" cy="378.8" r="18.2"/>
+<circle class="t-hole" cx="1271" cy="1320.2" r="18.2"/>
+<circle class="t-open t-maybe" cx="1272.5" cy="892" r="20"/>
+<path class="t-cross" d="M1248.5 892 L1296.5 892 M1272.5 868 L1272.5 916"/>
+<text class="t-s muted halo" x="1049.5" y="440" text-anchor="middle">upper end, towards the funnel</text>
+<text class="hd halo" x="1049.5" y="520" text-anchor="middle">2 · LID</text>
+<text class="halo" x="1049.5" y="575" text-anchor="middle">inner side</text>
+<text class="t-s halo" x="1297.5" y="958" text-anchor="end">cable, 4 mm</text>
+<text class="t-s halo" x="1049.5" y="1229.5" text-anchor="middle">direction of flow</text>
+<text class="t-s muted halo" x="1049.5" y="1304" text-anchor="middle">lower end, towards the valve</text>
+<text class="t-s muted halo" x="1049.5" y="729.5" text-anchor="middle">rub the sensor cover</text>
+<text class="t-s muted halo" x="1049.5" y="774.5" text-anchor="middle">here with a pencil</text>
+<rect class="t-cut" x="1410" y="300" width="300" height="200"/>
+<text class="hd" x="1560" y="390" text-anchor="middle">5 · PLATE</text>
+<text class="mono t-s" x="1560" y="445" text-anchor="middle">30 x 20</text>
+<text class="hd" x="1410" y="620">How to use</text>
+<text x="1410" y="685">1 and 4: cut along the solid line.</text>
+<text x="1410" y="730">Tape them on with a 2 mm margin</text>
+<text x="1410" y="775">to the edges of the box.</text>
+<text x="1410" y="820">4: top edge level with the open</text>
+<text x="1410" y="865">rim of the base.</text>
+<text x="1410" y="910">2: lay it on the sensor cover, rub</text>
+<text x="1410" y="955">with a pencil, then put it into</text>
+<text x="1410" y="1000">the inner side of the lid.</text>
+<text x="1410" y="1045">3: do not cut. Lay the parts on it.</text>
+<text x="1410" y="1090">5: trace it on the clear plate.</text>
+<text x="1410" y="1135">The guide has the full steps.</text>
+<g transform="translate(90 1410)">
+<rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
+<rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
+<rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
+<rect class="p-wall" x="331.5" y="865" width="15" height="11"/>
+<rect class="cut" x="872" y="865" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="830" width="15" height="11"/>
+<rect class="cut" x="872" y="830" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="427" width="15" height="11"/>
+<rect class="p-wall" x="872" y="427" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="392" width="15" height="11"/>
+<rect class="p-wall" x="872" y="392" width="15" height="11"/>
+<rect class="antfill" x="879" y="671" width="6" height="400"/>
+<rect class="p-oled o" x="472.5" y="666" width="273" height="280" rx="5"/>
+<rect class="p-glass winmark" x="489" y="766" width="240" height="130" rx="5"/>
+<circle class="p-pad" cx="570.9" cy="679" r="6.5"/>
+<circle class="p-pad" cx="596.3" cy="679" r="6.5"/>
+<circle class="p-pad" cx="621.7" cy="679" r="6.5"/>
+<circle class="p-pad" cx="647.1" cy="679" r="6.5"/>
+<rect class="p-batt o" x="434.5" y="122" width="350" height="525" rx="15"/>
+<rect class="batt-tab" x="464.5" y="621" width="290" height="26"/>
+<circle class="fpost o" cx="387.5" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="387.5" cy="819" r="12"/>
+<circle class="fpost o" cx="832" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="832" cy="819" r="12"/>
+<circle class="fpost o" cx="384.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="384.5" cy="458.5" r="12"/>
+<circle class="fpost o" cx="834.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="834.5" cy="458.5" r="12"/>
+<circle class="post o" cx="385.5" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="1112" r="17"/>
+<circle class="post o" cx="831" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="1112" r="17"/>
+<circle class="post o" cx="385.5" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="171" r="17"/>
+<circle class="post o" cx="831" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="171" r="17"/>
+<rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
+<rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
+<rect class="p-metal o" x="564" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="576.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="563.5" y="1142" width="56" height="24" rx="6"/>
+<path class="cable" d="M386.5 681 L413.5 661"/>
+<circle class="cut" cx="386.5" cy="681" r="20"/>
+<rect class="p-pcb o" x="520" y="427" width="178" height="210" rx="8"/>
+<rect class="p-metal o" x="564" y="578.5" width="90" height="73.5" rx="6"/>
+<circle class="p-pad" cx="532.8" cy="608.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="608.2" r="7"/>
+<circle class="p-pad" cx="532.8" cy="582.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="582.8" r="7"/>
+<circle class="p-pad" cx="532.8" cy="557.4" r="7"/>
+<circle class="p-pad" cx="685.2" cy="557.4" r="7"/>
+<circle class="p-pad" cx="532.8" cy="532" r="7"/>
+<circle class="p-pad" cx="685.2" cy="532" r="7"/>
+<circle class="p-pad" cx="532.8" cy="506.6" r="7"/>
+<circle class="p-pad" cx="685.2" cy="506.6" r="7"/>
+<circle class="p-pad" cx="532.8" cy="481.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="481.2" r="7"/>
+<circle class="p-pad" cx="532.8" cy="455.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="455.8" r="7"/>
+<text class="t-s muted" x="609.2" y="72" text-anchor="middle">upper end, towards the funnel</text>
+<text class="hd" x="609.2" y="186" text-anchor="middle">3 · INSIDE</text>
+<text class="t-s" x="609.2" y="232" text-anchor="middle">seen from the back, lid off</text>
+<text x="609.2" y="321" text-anchor="middle">battery</text>
+<text class="t-s muted" x="609.2" y="366" text-anchor="middle">up to 52.5 x 35</text>
+<text class="on-dark" x="609.2" y="531" text-anchor="middle">XIAO</text>
+<text class="t-s" x="609.2" y="629" text-anchor="middle">USB</text>
+<text class="on-dark" x="609.2" y="740" text-anchor="middle">display</text>
+<text class="on-dark" x="609.2" y="843" text-anchor="middle">window</text>
+<text class="t-s on-dark" x="609.2" y="933" text-anchor="middle">glass down</text>
+<text class="t-s muted" x="609.2" y="1021" text-anchor="middle">free bay</text>
+<text class="mono" x="481.5" y="1120" text-anchor="middle">-</text>
+<text class="mono" x="591.5" y="1120" text-anchor="middle">+</text>
+<text class="t-s muted" x="609.2" y="1325" text-anchor="middle">lower end, towards the valve</text>
+<path class="lead" d="M300 171 L351.5 171"/>
+<text x="293" y="182" text-anchor="end">screw post</text>
+<path class="lead" d="M300 458.5 L352.5 458.5"/>
+<text x="293" y="469.5" text-anchor="end">floor post,</text>
+<text x="293" y="513.5" text-anchor="end">stays</text>
+<path class="lead" d="M300 681 L365.5 681"/>
+<text x="293" y="692" text-anchor="end">sensor cable,</text>
+<text x="293" y="736" text-anchor="end">through the lid</text>
+<path class="lead" d="M300 1238 L453 1238"/>
+<text x="293" y="1249" text-anchor="end">charging contacts</text>
+<path class="lead" d="M920 616 L657 616"/>
+<text x="926" y="627">USB port</text>
+<path class="lead" d="M920 700 L889 700"/>
+<text x="926" y="711">antenna 40 x 20</text>
+<path class="lead" d="M920 770 L732 770"/>
+<text x="926" y="781">window 24 x 13</text>
+<path class="lead" d="M920 870 L889 870"/>
+<text x="926" y="881">cut the ribs</text>
+<path class="lead" d="M920 1226 L780 1226 L759.5 1206"/>
+<text x="926" y="1237">switch</text>
+</g>
+<rect class="t-edge" x="1400" y="1500" width="598.5" height="251.5" rx="20"/>
+<rect class="t-cut" x="1420" y="1500" width="558.5" height="231.5"/>
+<path class="t-rim" d="M1420 1500 L1978.5 1500"/>
+<rect class="t-open" x="1801.5" y="1594" width="60" height="25"/>
+<polygon class="t-mark" points="1439,1534 1471,1534 1455,1509"/>
+<polygon class="t-mark" points="1489,1534 1521,1534 1505,1509"/>
+<circle class="t-open" cx="1571.5" cy="1551.5" r="15"/>
+<path class="t-cross" d="M1552.5 1551.5 L1590.5 1551.5 M1571.5 1532.5 L1571.5 1570.5"/>
+<circle class="t-open" cx="1681.5" cy="1551.5" r="15"/>
+<path class="t-cross" d="M1662.5 1551.5 L1700.5 1551.5 M1681.5 1532.5 L1681.5 1570.5"/>
+<circle class="t-drill" cx="1814" cy="1606.5" r="12.5"/>
+<path class="t-cross" d="M1797.5 1606.5 L1830.5 1606.5 M1814 1590 L1814 1623"/>
+<circle class="t-drill" cx="1849" cy="1606.5" r="12.5"/>
+<path class="t-cross" d="M1832.5 1606.5 L1865.5 1606.5 M1849 1590 L1849 1623"/>
+<text class="mono" x="1571.5" y="1621.5" text-anchor="middle">-</text>
+<text class="mono" x="1681.5" y="1621.5" text-anchor="middle">+</text>
+<text class="t-s" x="1837.5" y="1554" text-anchor="middle">open rim</text>
+<text class="t-s" x="1785.5" y="1616.5" text-anchor="end">slider</text>
+<text class="hd" x="1440" y="1705">4 · END WALL</text>
+<text class="t-s" x="1958.5" y="1705" text-anchor="end">lower, from outside</text>
+<path class="t-rule" d="M1460 1830 L1460 2830 M1460 1830 L1490 1830 M1460 1840 L1473 1840 M1460 1850 L1473 1850 M1460 1860 L1473 1860 M1460 1870 L1473 1870 M1460 1880 L1481 1880 M1460 1890 L1473 1890 M1460 1900 L1473 1900 M1460 1910 L1473 1910 M1460 1920 L1473 1920 M1460 1930 L1490 1930 M1460 1940 L1473 1940 M1460 1950 L1473 1950 M1460 1960 L1473 1960 M1460 1970 L1473 1970 M1460 1980 L1481 1980 M1460 1990 L1473 1990 M1460 2000 L1473 2000 M1460 2010 L1473 2010 M1460 2020 L1473 2020 M1460 2030 L1490 2030 M1460 2040 L1473 2040 M1460 2050 L1473 2050 M1460 2060 L1473 2060 M1460 2070 L1473 2070 M1460 2080 L1481 2080 M1460 2090 L1473 2090 M1460 2100 L1473 2100 M1460 2110 L1473 2110 M1460 2120 L1473 2120 M1460 2130 L1490 2130 M1460 2140 L1473 2140 M1460 2150 L1473 2150 M1460 2160 L1473 2160 M1460 2170 L1473 2170 M1460 2180 L1481 2180 M1460 2190 L1473 2190 M1460 2200 L1473 2200 M1460 2210 L1473 2210 M1460 2220 L1473 2220 M1460 2230 L1490 2230 M1460 2240 L1473 2240 M1460 2250 L1473 2250 M1460 2260 L1473 2260 M1460 2270 L1473 2270 M1460 2280 L1481 2280 M1460 2290 L1473 2290 M1460 2300 L1473 2300 M1460 2310 L1473 2310 M1460 2320 L1473 2320 M1460 2330 L1490 2330 M1460 2340 L1473 2340 M1460 2350 L1473 2350 M1460 2360 L1473 2360 M1460 2370 L1473 2370 M1460 2380 L1481 2380 M1460 2390 L1473 2390 M1460 2400 L1473 2400 M1460 2410 L1473 2410 M1460 2420 L1473 2420 M1460 2430 L1490 2430 M1460 2440 L1473 2440 M1460 2450 L1473 2450 M1460 2460 L1473 2460 M1460 2470 L1473 2470 M1460 2480 L1481 2480 M1460 2490 L1473 2490 M1460 2500 L1473 2500 M1460 2510 L1473 2510 M1460 2520 L1473 2520 M1460 2530 L1490 2530 M1460 2540 L1473 2540 M1460 2550 L1473 2550 M1460 2560 L1473 2560 M1460 2570 L1473 2570 M1460 2580 L1481 2580 M1460 2590 L1473 2590 M1460 2600 L1473 2600 M1460 2610 L1473 2610 M1460 2620 L1473 2620 M1460 2630 L1490 2630 M1460 2640 L1473 2640 M1460 2650 L1473 2650 M1460 2660 L1473 2660 M1460 2670 L1473 2670 M1460 2680 L1481 2680 M1460 2690 L1473 2690 M1460 2700 L1473 2700 M1460 2710 L1473 2710 M1460 2720 L1473 2720 M1460 2730 L1490 2730 M1460 2740 L1473 2740 M1460 2750 L1473 2750 M1460 2760 L1473 2760 M1460 2770 L1473 2770 M1460 2780 L1481 2780 M1460 2790 L1473 2790 M1460 2800 L1473 2800 M1460 2810 L1473 2810 M1460 2820 L1473 2820 M1460 2830 L1490 2830"/>
+<text class="mono t-s" x="1503" y="1840">0</text>
+<text class="mono t-s" x="1503" y="2340">50</text>
+<text class="mono t-s" x="1503" y="2840">100</text>
+<text class="t-s" x="1440" y="2580" text-anchor="middle" transform="rotate(-90 1440 2580)">check ruler</text>
+<text class="hd" x="1600" y="1920">Lines</text>
+<path class="t-cut" d="M1600 1980 L1690 1980"/>
+<path class="t-edge" d="M1600 2035 L1690 2035"/>
+<rect class="t-open" x="1600" y="2074" width="90" height="32"/>
+<circle class="t-hole" cx="1645" cy="2145" r="18.2"/>
+<path class="t-axis" d="M1600 2200 L1690 2200"/>
+<text class="t-s" x="1720" y="1990">cut the paper here</text>
+<text class="t-s" x="1720" y="2045">edge of the box</text>
+<text class="t-s" x="1720" y="2100">drill or cut out</text>
+<text class="t-s" x="1720" y="2155">hole is already there</text>
+<text class="t-s" x="1720" y="2210">centre line</text>
+<text x="1600" y="2330">Sizes from the Kradex</text>
+<text x="1600" y="2375">drawing. The box has</text>
+<text x="1600" y="2420">a tolerance of 0.6 mm.</text>
+<path class="t-rule" d="M100 2830 L1100 2830 M100 2830 L100 2800 M110 2830 L110 2817 M120 2830 L120 2817 M130 2830 L130 2817 M140 2830 L140 2817 M150 2830 L150 2809 M160 2830 L160 2817 M170 2830 L170 2817 M180 2830 L180 2817 M190 2830 L190 2817 M200 2830 L200 2800 M210 2830 L210 2817 M220 2830 L220 2817 M230 2830 L230 2817 M240 2830 L240 2817 M250 2830 L250 2809 M260 2830 L260 2817 M270 2830 L270 2817 M280 2830 L280 2817 M290 2830 L290 2817 M300 2830 L300 2800 M310 2830 L310 2817 M320 2830 L320 2817 M330 2830 L330 2817 M340 2830 L340 2817 M350 2830 L350 2809 M360 2830 L360 2817 M370 2830 L370 2817 M380 2830 L380 2817 M390 2830 L390 2817 M400 2830 L400 2800 M410 2830 L410 2817 M420 2830 L420 2817 M430 2830 L430 2817 M440 2830 L440 2817 M450 2830 L450 2809 M460 2830 L460 2817 M470 2830 L470 2817 M480 2830 L480 2817 M490 2830 L490 2817 M500 2830 L500 2800 M510 2830 L510 2817 M520 2830 L520 2817 M530 2830 L530 2817 M540 2830 L540 2817 M550 2830 L550 2809 M560 2830 L560 2817 M570 2830 L570 2817 M580 2830 L580 2817 M590 2830 L590 2817 M600 2830 L600 2800 M610 2830 L610 2817 M620 2830 L620 2817 M630 2830 L630 2817 M640 2830 L640 2817 M650 2830 L650 2809 M660 2830 L660 2817 M670 2830 L670 2817 M680 2830 L680 2817 M690 2830 L690 2817 M700 2830 L700 2800 M710 2830 L710 2817 M720 2830 L720 2817 M730 2830 L730 2817 M740 2830 L740 2817 M750 2830 L750 2809 M760 2830 L760 2817 M770 2830 L770 2817 M780 2830 L780 2817 M790 2830 L790 2817 M800 2830 L800 2800 M810 2830 L810 2817 M820 2830 L820 2817 M830 2830 L830 2817 M840 2830 L840 2817 M850 2830 L850 2809 M860 2830 L860 2817 M870 2830 L870 2817 M880 2830 L880 2817 M890 2830 L890 2817 M900 2830 L900 2800 M910 2830 L910 2817 M920 2830 L920 2817 M930 2830 L930 2817 M940 2830 L940 2817 M950 2830 L950 2809 M960 2830 L960 2817 M970 2830 L970 2817 M980 2830 L980 2817 M990 2830 L990 2817 M1000 2830 L1000 2800 M1010 2830 L1010 2817 M1020 2830 L1020 2817 M1030 2830 L1030 2817 M1040 2830 L1040 2817 M1050 2830 L1050 2809 M1060 2830 L1060 2817 M1070 2830 L1070 2817 M1080 2830 L1080 2817 M1090 2830 L1090 2817 M1100 2830 L1100 2800"/>
+<text class="mono t-s" x="100" y="2788" text-anchor="middle">0</text>
+<text class="mono t-s" x="600" y="2788" text-anchor="middle">50</text>
+<text class="mono t-s" x="1100" y="2788" text-anchor="middle">100</text>
+<text class="t-s" x="850" y="2788" text-anchor="middle">check ruler</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 8.</b> Preview of the template sheet. The screen does not keep the scale, only the printed PDF does. The solid black line is where you cut the paper, and the dashed grey line is an edge of the box. The red areas and crosses are places to drill and cut.</figcaption>
+  </figure>
+  <ul class="checks">
+    <li>Template 1, the floor from outside. It has the window of 24 x 13 mm and fourteen crosses for a 3 mm drill. The lower edge of the window is 29.2 mm from the edge of the floor.</li>
+    <li>Template 2, the lid from inside. First you rub the sensor cover onto it with a pencil, then you put it into the lid. Such a rubbing fits the inner side of the lid, and on the outer side it would be mirrored.</li>
+    <li>Template 3, the inside of the base seen from the back. Do not cut it out. It shows the place of the display, the battery, the XIAO, the switch, the contacts, the cable and the antenna.</li>
+    <li>Template 4, the lower end wall from outside. The centres of the contact holes are 5.15 mm below the open rim of the base. The slot of the slider starts 9.4 mm below the rim.</li>
+    <li>Template 5, the clear plate of 30 x 20 mm. Lay the acrylic on it and trace the shape.</li>
+  </ul>
+  <p class="caution">The sizes of the templates come from the Kradex drawing, and the box has a tolerance of 0.6 mm. Before you drill, hold the parts to the template on the box and check that they fit. The places of the sensor screws and of the cable hole come from your own sensor, not from the drawing.</p>
+</section>
+
 <section id="steps">
-  <h2>Order of the work</h2>
-  <ol class="steps">
-    <li><span>Run the two bench tests from <span class="mono">docs/wiring.md</span> first: the flow test and the test at 3.3 V. They decide if you build this version or the 5 V version.</span></li>
-    <li><span>Sensor module: wrap PTFE tape on both threads of the sensor and screw on the two brass connectors. Tighten them by hand only, because the thread of the sensor is plastic. Stop where the flat sides of the two nuts line up. Run water through the module and check that it stays dry outside.</span></li>
-    <li><span>Base: cut the window in the floor, about 24 x 13 mm, centred across the width. Its lower edge is about 29 mm from the outside of the lower end. Lay the display in the base and trace its lit area before you cut. Drill a row of small holes inside the line, then file the window to size by hand.</span></li>
-    <li><span>Base: in the lower end wall, cut a slot of about 6 x 2.5 mm for the slider of the switch. Drill two holes of 3 mm in it for the charging contacts. Seen from the back, the holes are 15 and 26 mm from the left inner wall and about 17 mm from the floor. The slot starts 38 mm from the same wall. Cut off the ribs on the right side wall where the antenna goes.</span></li>
-    <li><span>Lid: lay the outer side of the lid on the cover of the sensor. The sensor sits in the middle of the lid, and the hose runs along the box. Mark every cover screw and the place where the cable leaves the sensor. A pencil rubbing of the cover on paper copies the screw pattern well. Check that a screwdriver still reaches the four lid screws. Drill a hole for each screw and a hole of about 4 mm for the cable.</span></li>
-    <li><span>Make the gasket and glue the clear plate over the window, as described above. Let both cure for a day.</span></li>
-    <li><span>Lid on the sensor: sand the outer side of the lid and the cover of the sensor, then wipe both with alcohol. Take out the cover screws and keep the cover pressed down the whole time. Spread epoxy on the cover, push the cable through its hole and lay the lid on. Put in the longer screws from the inner side of the lid. Seal the cable hole with silicone and let everything cure for a day.</span></li>
-    <li><span>Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the upper end, and fix it at its edges with hot glue. Keep the glue off the glass.</span></li>
-    <li><span>Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.</span></li>
-    <li><span>Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.</span></li>
-    <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue.</span></li>
-    <li><span>Battery: stick it to the floor with double-sided tape, between the upper screw posts, with its wires towards the display.</span></li>
-    <li><span>Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the lower end. Plug in your USB cable once to check that it fits.</span></li>
-    <li><span>Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily. Solder the 10 kΩ resistor between the yellow and the red wire.</span></li>
-    <li><span>Join the wires next to the XIAO. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>.</span></li>
-    <li><span>Battery wires last. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class="mono">BAT+</span>.</span></li>
-    <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.</span></li>
-    <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts.</span></li>
-    <li><span>Fold the spare cable onto the free part of the battery. Put the base on the lid and tighten the four screws evenly from the sensor side. Push the hoses onto the connectors and tighten the hose clamps. Turn the screw housings of the clamps so that they do not cover the lid screws.</span></li>
-  </ol>
-  <p class="caution">Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.</p>
+  <h2>Step by step guide</h2>
+  <p>The steps follow the order of the work, in seven stages. Silicone and epoxy need a day to cure, twice, so the build takes three days. The PTFE tape on the threads comes early, because the lid is glued to the finished and tested sensor module.</p>
+  <div class="phases">
+    <h3>Stage 1. Preparation</h3>
+    <p class="need">You need a printer, a ruler and all the parts on the bench.</p>
+    <ol class="steps">
+      <li><span>Print the template sheet at 100 %, with no fit to page. Measure both check rulers. Each must be 100 mm long, otherwise print the sheet again.</span></li>
+      <li><span>Run the two bench tests from <span class="mono">docs/wiring.md</span>: the flow test and the test at 3.3 V. They decide if you build this version or the 5 V version.</span></li>
+      <li><span>Lay the parts on template 3 and check that they fit their outlines. Lay the display with its pads towards the upper end. Its lit area must sit inside the outline of the window. If it does not, move the window on template 1 by the same amount.</span></li>
+      <li><span>Take one screw out of the sensor cover, measure it and count them all. To screw the lid on, you need the same kind of screw, about 3 mm longer.</span></li>
+    </ol>
+    <h3>Stage 2. Sensor module</h3>
+    <p class="need">You need the flow sensor, the two brass connectors and PTFE tape.</p>
+    <ol class="steps">
+      <li><span>Wrap PTFE tape on both threads of the sensor, about 10 turns on each. Wind it tight and in the direction in which the connector is screwed on. Then the tape does not slip off when the connector goes on.</span></li>
+      <li><span>Screw one brass connector on each thread. Tighten by hand only, with no wrench, because the thread of the sensor is plastic. Stop where the flat sides of the two nuts line up.</span></li>
+      <li><span>Run water through the module and check that it stays dry outside. If a thread leaks, add tape or put a flat 3/4 inch rubber washer into the connector. Then wipe the module dry.</span></li>
+    </ol>
+    <h3>Stage 3. Box: cutting and drilling</h3>
+    <p class="need">You need scissors, sticky tape, a pin and a soft pencil. You also need drill bits of 2.5 mm, 3 mm and 4 mm, a needle file and a sharp knife.</p>
+    <ol class="steps">
+      <li><span>Cut out templates 1, 2 and 4 along the solid black lines. Leave template 3 whole.</span></li>
+      <li><span>Floor: tape template 1 on the outer side of the floor. An even margin of 2 mm must stay around the paper. The end marked "lower end" later gets the switch and the contacts.</span></li>
+      <li><span>Window: prick the middle of each cross with a pin and drill holes of 3 mm there. Drill at low speed, because the plastic melts. Cut the bridges between the holes and file the edges to the line of the window. Try the display often.</span></li>
+      <li><span>Lower end wall: stand the base with its open side up. Tape template 4 on the outside of the wall at the lower end. Its thick top edge is level with the open rim of the base, with even margins at both sides.</span></li>
+      <li><span>Drill two holes of 3 mm for the charging contacts. For the slot of the slider, drill two holes of 2.5 mm at the crosses. Cut the bridge between them and file the slot to the line.</span></li>
+      <li><span>Cut off the two ribs on the right side wall where the antenna goes. Template 3 shows them with a dashed line.</span></li>
+      <li><span>Lid: lay template 2 on the cover of the sensor, printed side up. The long centre line runs along the pipe, and the cross sits on the middle of the sensor. The arrow of the template points the same way as the flow arrow on the sensor. Tape the template down.</span></li>
+      <li><span>Rub the paper with the side of a soft pencil. The screw heads and the edge of the cover show on it. Mark the cable hole too, right beside the cover, where the cable leaves it. The dashed ring on the template is only a proposal.</span></li>
+      <li><span>Put template 2 into the inner side of the lid, printed side towards you. The four grey circles must sit on the four holes of the lid. Tape the template down.</span></li>
+      <li><span>Prick the middle of each rubbed screw head and drill a hole there, half a millimetre wider than the screw. Drill the cable hole only as wide as the cable, about 4 mm.</span></li>
+      <li><span>Hold the lid to the sensor and check that the holes meet the screws. Check also that a screwdriver reaches the four lid screws beside the connectors.</span></li>
+    </ol>
+    <h3>Stage 4. Gluing and sealing</h3>
+    <p class="need">You need neutral silicone, vaseline, epoxy, sandpaper, alcohol and a small cable tie. You wait a day, twice.</p>
+    <ol class="steps">
+      <li><span>Gasket: lay a bead of silicone on the rim of the base and a ring on each screw post. Rub vaseline on the underside of the lid and screw it lightly on the empty base. The section about the seals has the details.</span></li>
+      <li><span>Window: cut the clear plate to template 5. Glue it over the window from outside, with glue all around the edge. Leave the box for a day.</span></li>
+      <li><span>Lid on the sensor: unscrew the lid from the base. Sand the outer side of the lid and the cover of the sensor, then wipe both with alcohol.</span></li>
+      <li><span>Take out the cover screws and keep the cover pressed down the whole time. Spread epoxy on the cover, push the cable through its hole and lay the lid on. Put in the longer screws from the inner side of the lid.</span></li>
+      <li><span>Put a small cable tie on the cable on the inner side of the lid. Fill the gap around the cable with silicone from both sides and leave everything for a day.</span></li>
+    </ol>
+    <h3>Stage 5. Parts in the base</h3>
+    <p class="need">You need a soldering iron, hot glue, epoxy, double-sided tape and foam tape. Template 3 shows the place of each part. You can do this stage while the glue on the lid cures.</p>
+    <ol class="steps">
+      <li><span>Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the upper end, and fix it at its edges with hot glue. Keep the glue off the glass.</span></li>
+      <li><span>Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.</span></li>
+      <li><span>Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.</span></li>
+      <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue.</span></li>
+      <li><span>Battery: stick it to the floor with double-sided tape, between the upper screw posts, with its wires towards the display.</span></li>
+      <li><span>Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the lower end. Plug in your USB cable once to check that it fits.</span></li>
+      <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.</span></li>
+    </ol>
+    <h3>Stage 6. Connections and tests</h3>
+    <p class="need">You need a soldering iron and insulating tape or heat-shrink tube.</p>
+    <p class="caution">Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.</p>
+    <ol class="steps">
+      <li><span>Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily. Solder the 10 kΩ resistor between the yellow and the red wire.</span></li>
+      <li><span>Join the wires next to the XIAO. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>.</span></li>
+      <li><span>Battery wires last. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class="mono">BAT+</span>.</span></li>
+      <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts.</span></li>
+    </ol>
+    <h3>Stage 7. Closing the box and building the bong</h3>
+    <p class="need">You need a screwdriver, the two worm clamps and a sharp knife for the hose.</p>
+    <ol class="steps">
+      <li><span>Fold the spare cable onto the free part of the battery. Put the base on the lid and tighten the four screws evenly from the sensor side.</span></li>
+      <li><span>Cut the hose above the valve, as low as the connectors allow. A piece of about 4 cm at the valve is enough.</span></li>
+      <li><span>Push both hose ends onto the connectors. The arrow on the sensor must point down, towards the valve. If the hose goes on hard, hold its end in hot water for a minute.</span></li>
+      <li><span>Tighten both worm clamps. Turn their screw housings so that they do not cover the lid screws.</span></li>
+      <li><span>Water test: close the valve, fill the funnel and look at every joint. They must stay dry. The timer must not start from filling the funnel alone.</span></li>
+      <li><span>Open the valve and check that the timer starts and stops together with the water. If it started during filling, raise the start limit in the firmware. The file <span class="mono">docs/wiring.md</span> describes it.</span></li>
+    </ol>
+  </div>
 </section>
 
 <section id="check">
@@ -1021,9 +1379,37 @@ svg.hero .digits { font-size: 64px; }
 </section>
 
 <footer>
-  <p>Sources: Kradex drawing of the Z76 box, Seeed wiki and schematic of the XIAO ESP32-C3, Seeed data sheet of the XIAO ESP32C3 antenna, Akyga data sheet of the battery, Pololu pages of the two converters, Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class="mono">docs/wiring.md</span> and <span class="mono">docs/parts.md</span> of the repository.</p>
+  <p>Sources: Kradex drawing of the Z76 box and Akyga data sheet of the battery. Seeed wiki, schematic of the XIAO ESP32-C3 and data sheet of its antenna. Pololu pages of the two converters and Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class="mono">docs/wiring.md</span> and <span class="mono">docs/parts.md</span> of the repository.</p>
 </footer>
 
 </main>
+<script>
+(() => {
+  const offer = document.getElementById('templates-save');
+  const button = offer.querySelector('button');
+  const status = offer.querySelector('[role="status"]');
+  const fileName = button.dataset.file;
+  const prepare = async () => {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    const downloads = await window.claude.use('downloads');
+    if (!downloads) return;
+    const response = await fetch(fileName);
+    if (!response.ok) return;
+    const sheet = await response.blob();
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await downloads.save({filename: fileName, data: sheet});
+        status.textContent = button.dataset.saved;
+      } catch (refusal) {
+        const viewerSaidNo = Boolean(refusal) && refusal.code === 'declined';
+        status.textContent = viewerSaidNo ? '' : button.dataset.failed;
+      }
+    });
+    offer.hidden = false;
+  };
+  prepare().catch(() => {});
+})();
+</script>
 </body>
 </html>

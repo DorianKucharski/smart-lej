@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budowa stopera do beer bonga</title>
-<meta name="claude:search" content="Rysunki montażowe hobbystycznego stopera do beer bonga: czujnik przepływu na wężu, mała płytka ESP32, wyświetlacz i akumulator w szczelnej plastikowej obudowie. Obudowa jest przyklejona i przykręcona do czujnika przepływu. Strona pokazuje schemat połączeń i rysunki w skali z miejscem każdej części w korpusie obudowy. Opisuje też uszczelnienie obudowy przed piwem, ładowanie akumulatora przez dwa styki śrubowe i kolejność prac. Wygląda jak arkusz rysunku technicznego. Inne nazwy: instrukcja montażu, plan połączeń.">
+<meta name="claude:search" content="Rysunki montażowe i instrukcja krok po kroku hobbystycznego stopera do beer bonga: czujnik przepływu, płytka ESP32, wyświetlacz i akumulator w szczelnej obudowie przykręconej do czujnika. Strona pokazuje schemat połączeń, rysunki w skali i arkusz A4 z szablonami 1:1 do wiercenia obudowy. Opisuje też uszczelnienie, ładowanie przez dwa styki i budowę w siedmiu etapach. Wygląda jak arkusz rysunku technicznego, inne nazwy to instrukcja montażu i szablony wiercenia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
@@ -188,6 +188,33 @@ th {
   max-width: 78ch;
 }
 .checks { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 78ch; }
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.15;
+}
+.phases { display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
+.phases .steps { counter-reset: none; }
+.phases h3 { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); max-width: 78ch; }
+.phases h3:first-child { margin-top: 0; }
+.need { font-size: 15.5px; color: var(--muted); }
+.sheet.a4 svg { min-width: 900px; background: #fff; outline: 1px solid var(--rule); }
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.save[hidden] { display: none; }
+.save button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.save button:hover { background: #174f9e; }
+.save button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 footer {
   border-top: 1px solid var(--rule);
   padding-top: 18px;
@@ -300,13 +327,46 @@ svg.hero .lead { stroke-width: 3; }
 svg.hero .cable { stroke-width: 18; }
 svg.hero .arrow { stroke-width: 9; }
 svg.hero .digits { font-size: 64px; }
+
+svg.tpl { stroke-width: 2.5; --dash: 12 9; }
+svg.tpl text { font-size: 32px; }
+svg.tpl .t-s { font-size: 28px; }
+svg.tpl .hd { font-size: 44px; }
+svg.tpl .t-title { font-family: var(--font-display); font-weight: 600; font-size: 64px; }
+svg.tpl .halo { paint-order: stroke; stroke: #fff; stroke-width: 16; stroke-linejoin: round; }
+svg.tpl .lead { stroke-width: 2; }
+svg.tpl .cable { stroke-width: 15; }
+svg.tpl .dimline { stroke-width: 2; }
+svg.tpl .t-cut { fill: none; stroke: var(--ink); stroke-width: 3; }
+svg.tpl .t-edge { fill: none; stroke: #8b97a3; stroke-width: 2; stroke-dasharray: var(--dash); }
+svg.tpl .t-open { fill: #fbe1dd; stroke: var(--w-red); stroke-width: 3; }
+svg.tpl .t-maybe { fill: none; stroke-dasharray: 8 6; }
+svg.tpl .t-drill { fill: none; stroke: var(--w-red); stroke-width: 1.5; }
+svg.tpl .t-cross { fill: none; stroke: var(--w-red); stroke-width: 1.5; }
+svg.tpl .t-hole { fill: #9aa5b0; stroke: var(--ink); stroke-width: 1.5; }
+svg.tpl .t-axis { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 30 8 4 8; }
+svg.tpl .t-rim { fill: none; stroke: var(--ink); stroke-width: 7; }
+svg.tpl .t-mark { fill: var(--ink); }
+svg.tpl .t-arrow { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .page { display: block; max-width: none; margin: 0; padding: 0; }
+  .page > *, #templates > * { display: none; }
+  .page > #templates, #templates > .print-sheet { display: block; margin: 0; }
+  .print-sheet figcaption { display: none; }
+  .print-sheet .sheet.a4 { padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #fff; height: 297mm; }
+  .print-sheet .sheet.a4 svg { width: 210mm; min-width: 0; height: 297mm; outline: 0; }
+}
 </style>
 </head>
 <body>
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-23</p>
+  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-26</p>
   <h1>Jak złożyć stoper</h1>
   <p class="lead">Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko jest przyklejone i przykręcone do czujnika przepływu, a przechodzi przez nie tylko kabel czujnika. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w dolnej ściance czołowej. Rysunki pokazują wersję prostą, z czujnikiem przepływu zasilanym napięciem 3,3 V. Wszystkie wymiary są w milimetrach.</p>
 </header>
@@ -977,30 +1037,328 @@ svg.hero .digits { font-size: 64px; }
   <p>Port USB-C w środku też nadal ładuje akumulator. Wymaga otwarcia obudowy, więc służy do wgrywania nowego oprogramowania i jako zapasowy sposób ładowania.</p>
 </section>
 
+<section id="templates">
+  <h2>Szablony do druku w skali 1:1</h2>
+  <p>Arkusz A4 ma pięć szablonów w prawdziwych wymiarach. Trzy wycinasz i przykładasz do obudowy, więc otworów nie musisz wymierzać. Czwarty pokazuje miejsce każdej części w korpusie, a piąty to wzór przezroczystej płytki.</p>
+  <p>Do druku służy plik <span class="mono">docs/build-templates-a4.pl.pdf</span> z repozytorium. Drukuj go w skali 100 %, czyli w rozmiarze rzeczywistym, bez dopasowania do strony. Po wydruku zmierz obie linijki kontrolne. Każda musi mieć 100 mm.</p>
+  <p class="save" id="templates-save" hidden>
+    <button type="button" data-file="build-templates-a4.pl.pdf" data-saved="Plik zapisany." data-failed="Nie udało się zapisać pliku. Jest też w repozytorium.">Zapisz arkusz jako PDF</button>
+    <span role="status"></span>
+  </p>
+  <figure class="fig print-sheet">
+    <div class="sheet a4">
+      <svg class="tpl" viewBox="0 0 2100 2970" role="img" aria-label="Arkusz A4 z pięcioma szablonami w skali 1:1. Szablon dna z okienkiem i krzyżykami do wiercenia. Szablon wewnętrznej strony wieka z czterema otworami, krzyżem środka i miejscem na odbitkę pokrywki czujnika. Rysunek wnętrza korpusu z obrysem każdej części. Szablon dolnej ścianki czołowej z dwoma otworami na styki i szczeliną suwaka. Obrys przezroczystej płytki. Dwie linijki kontrolne po 100 mm.">
+<text class="t-title" x="100" y="170">Szablony 1:1 do obudowy Kradex Z76</text>
+<text class="mono" x="2000" y="170" text-anchor="end">A4 · 1:1</text>
+<text x="100" y="238">Drukuj w skali 100 %, bez dopasowania do strony. Obie linijki kontrolne muszą mieć po 100 mm.</text>
+<rect class="t-edge" x="100" y="300" width="598.5" height="1098" rx="30"/>
+<rect class="t-cut" x="120" y="320" width="558.5" height="1058"/>
+<rect class="t-open" x="279.5" y="976" width="240" height="130"/>
+<circle class="t-drill" cx="304.5" cy="1001" r="15"/>
+<path class="t-cross" d="M285.5 1001 L323.5 1001 M304.5 982 L304.5 1020"/>
+<circle class="t-drill" cx="342.5" cy="1001" r="15"/>
+<path class="t-cross" d="M323.5 1001 L361.5 1001 M342.5 982 L342.5 1020"/>
+<circle class="t-drill" cx="380.5" cy="1001" r="15"/>
+<path class="t-cross" d="M361.5 1001 L399.5 1001 M380.5 982 L380.5 1020"/>
+<circle class="t-drill" cx="418.5" cy="1001" r="15"/>
+<path class="t-cross" d="M399.5 1001 L437.5 1001 M418.5 982 L418.5 1020"/>
+<circle class="t-drill" cx="456.5" cy="1001" r="15"/>
+<path class="t-cross" d="M437.5 1001 L475.5 1001 M456.5 982 L456.5 1020"/>
+<circle class="t-drill" cx="494.5" cy="1001" r="15"/>
+<path class="t-cross" d="M475.5 1001 L513.5 1001 M494.5 982 L494.5 1020"/>
+<circle class="t-drill" cx="304.5" cy="1081" r="15"/>
+<path class="t-cross" d="M285.5 1081 L323.5 1081 M304.5 1062 L304.5 1100"/>
+<circle class="t-drill" cx="342.5" cy="1081" r="15"/>
+<path class="t-cross" d="M323.5 1081 L361.5 1081 M342.5 1062 L342.5 1100"/>
+<circle class="t-drill" cx="380.5" cy="1081" r="15"/>
+<path class="t-cross" d="M361.5 1081 L399.5 1081 M380.5 1062 L380.5 1100"/>
+<circle class="t-drill" cx="418.5" cy="1081" r="15"/>
+<path class="t-cross" d="M399.5 1081 L437.5 1081 M418.5 1062 L418.5 1100"/>
+<circle class="t-drill" cx="456.5" cy="1081" r="15"/>
+<path class="t-cross" d="M437.5 1081 L475.5 1081 M456.5 1062 L456.5 1100"/>
+<circle class="t-drill" cx="494.5" cy="1081" r="15"/>
+<path class="t-cross" d="M475.5 1081 L513.5 1081 M494.5 1062 L494.5 1100"/>
+<circle class="t-drill" cx="304.5" cy="1041" r="15"/>
+<path class="t-cross" d="M285.5 1041 L323.5 1041 M304.5 1022 L304.5 1060"/>
+<circle class="t-drill" cx="494.5" cy="1041" r="15"/>
+<path class="t-cross" d="M475.5 1041 L513.5 1041 M494.5 1022 L494.5 1060"/>
+<path class="dimline" d="M165 1106 L165 1398 M156 1106 L174 1106 M156 1398 L174 1398"/>
+<text class="mono t-s dim" x="153" y="1252" text-anchor="middle" transform="rotate(-90 153 1252)">29,2</text>
+<path class="dimline" d="M100 1041 L279.5 1041 M100 1032 L100 1050 M279.5 1032 L279.5 1050"/>
+<text class="mono t-s dim" x="189.8" y="1029" text-anchor="middle">18</text>
+<text class="t-s muted" x="399.2" y="395" text-anchor="middle">górny koniec, w stronę lejka</text>
+<text class="hd" x="399.2" y="510" text-anchor="middle">1 · DNO</text>
+<text x="399.2" y="565" text-anchor="middle">strona zewnętrzna</text>
+<text x="399.2" y="944" text-anchor="middle">okienko 24 x 13</text>
+<text class="t-s muted" x="399.2" y="1338" text-anchor="middle">dolny koniec, w stronę zaworu</text>
+<text class="t-s muted" x="399.2" y="660" text-anchor="middle">wokół papieru zostaje</text>
+<text class="t-s muted" x="399.2" y="705" text-anchor="middle">margines 2 mm</text>
+<text class="t-s" x="399.2" y="1171" text-anchor="middle">wierć 3 mm w krzyżykach,</text>
+<text class="t-s" x="399.2" y="1216" text-anchor="middle">potem piłuj do linii</text>
+<rect class="t-edge" x="750" y="300" width="599" height="1099" rx="30"/>
+<rect class="t-cut" x="787.8" y="340.5" width="523.5" height="1018" rx="25"/>
+<rect class="t-edge" x="869.5" y="629.5" width="360" height="440" rx="30"/>
+<path class="t-axis" d="M1049.5 340.5 L1049.5 1358.5 M787.8 849.5 L1311.2 849.5"/>
+<path class="t-arrow" d="M1049.5 1099.5 L1049.5 1179.5 M1025.5 1149.5 L1049.5 1179.5 M1073.5 1149.5 L1049.5 1179.5"/>
+<circle class="t-hole" cx="828" cy="378.8" r="18.2"/>
+<circle class="t-hole" cx="828" cy="1320.2" r="18.2"/>
+<circle class="t-hole" cx="1271" cy="378.8" r="18.2"/>
+<circle class="t-hole" cx="1271" cy="1320.2" r="18.2"/>
+<circle class="t-open t-maybe" cx="1272.5" cy="892" r="20"/>
+<path class="t-cross" d="M1248.5 892 L1296.5 892 M1272.5 868 L1272.5 916"/>
+<text class="t-s muted halo" x="1049.5" y="440" text-anchor="middle">górny koniec, w stronę lejka</text>
+<text class="hd halo" x="1049.5" y="520" text-anchor="middle">2 · WIEKO</text>
+<text class="halo" x="1049.5" y="575" text-anchor="middle">strona wewnętrzna</text>
+<text class="t-s halo" x="1297.5" y="958" text-anchor="end">kabel, 4 mm</text>
+<text class="t-s halo" x="1049.5" y="1229.5" text-anchor="middle">kierunek przepływu</text>
+<text class="t-s muted halo" x="1049.5" y="1304" text-anchor="middle">dolny koniec, w stronę zaworu</text>
+<text class="t-s muted halo" x="1049.5" y="729.5" text-anchor="middle">tu odbij ołówkiem</text>
+<text class="t-s muted halo" x="1049.5" y="774.5" text-anchor="middle">pokrywkę czujnika</text>
+<rect class="t-cut" x="1410" y="300" width="300" height="200"/>
+<text class="hd" x="1560" y="390" text-anchor="middle">5 · PŁYTKA</text>
+<text class="mono t-s" x="1560" y="445" text-anchor="middle">30 x 20</text>
+<text class="hd" x="1410" y="620">Jak użyć</text>
+<text x="1410" y="685">1 i 4: wytnij po linii ciągłej.</text>
+<text x="1410" y="730">Przyklej taśmą, z marginesem 2 mm</text>
+<text x="1410" y="775">do krawędzi obudowy.</text>
+<text x="1410" y="820">4: górna krawędź równo z otwartą</text>
+<text x="1410" y="865">krawędzią korpusu.</text>
+<text x="1410" y="910">2: połóż na pokrywce czujnika,</text>
+<text x="1410" y="955">potrzyj ołówkiem, potem włóż</text>
+<text x="1410" y="1000">w wieko od środka.</text>
+<text x="1410" y="1045">3: nie tnij. Układasz na nim części.</text>
+<text x="1410" y="1090">5: odrysuj na przezroczystej płytce.</text>
+<text x="1410" y="1135">Dokładny opis jest w instrukcji.</text>
+<g transform="translate(90 1410)">
+<rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
+<rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
+<rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
+<rect class="p-wall" x="331.5" y="865" width="15" height="11"/>
+<rect class="cut" x="872" y="865" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="830" width="15" height="11"/>
+<rect class="cut" x="872" y="830" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="427" width="15" height="11"/>
+<rect class="p-wall" x="872" y="427" width="15" height="11"/>
+<rect class="p-wall" x="331.5" y="392" width="15" height="11"/>
+<rect class="p-wall" x="872" y="392" width="15" height="11"/>
+<rect class="antfill" x="879" y="671" width="6" height="400"/>
+<rect class="p-oled o" x="472.5" y="666" width="273" height="280" rx="5"/>
+<rect class="p-glass winmark" x="489" y="766" width="240" height="130" rx="5"/>
+<circle class="p-pad" cx="570.9" cy="679" r="6.5"/>
+<circle class="p-pad" cx="596.3" cy="679" r="6.5"/>
+<circle class="p-pad" cx="621.7" cy="679" r="6.5"/>
+<circle class="p-pad" cx="647.1" cy="679" r="6.5"/>
+<rect class="p-batt o" x="434.5" y="122" width="350" height="525" rx="15"/>
+<rect class="batt-tab" x="464.5" y="621" width="290" height="26"/>
+<circle class="fpost o" cx="387.5" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="387.5" cy="819" r="12"/>
+<circle class="fpost o" cx="832" cy="819" r="31.2"/>
+<circle class="p-floor o" cx="832" cy="819" r="12"/>
+<circle class="fpost o" cx="384.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="384.5" cy="458.5" r="12"/>
+<circle class="fpost o" cx="834.5" cy="458.5" r="31.2"/>
+<circle class="p-floor o" cx="834.5" cy="458.5" r="12"/>
+<circle class="post o" cx="385.5" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="1112" r="17"/>
+<circle class="post o" cx="831" cy="1112" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="1112" r="17"/>
+<circle class="post o" cx="385.5" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="385.5" cy="171" r="17"/>
+<circle class="post o" cx="831" cy="171" r="33.2"/>
+<circle class="p-floor o" cx="831" cy="171" r="17"/>
+<rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
+<rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
+<rect class="p-metal o" x="564" y="1188" width="55" height="95" rx="16"/>
+<rect class="p-metal" x="576.5" y="1166" width="30" height="22"/>
+<rect class="p-metal o" x="563.5" y="1142" width="56" height="24" rx="6"/>
+<path class="cable" d="M386.5 681 L413.5 661"/>
+<circle class="cut" cx="386.5" cy="681" r="20"/>
+<rect class="p-pcb o" x="520" y="427" width="178" height="210" rx="8"/>
+<rect class="p-metal o" x="564" y="578.5" width="90" height="73.5" rx="6"/>
+<circle class="p-pad" cx="532.8" cy="608.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="608.2" r="7"/>
+<circle class="p-pad" cx="532.8" cy="582.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="582.8" r="7"/>
+<circle class="p-pad" cx="532.8" cy="557.4" r="7"/>
+<circle class="p-pad" cx="685.2" cy="557.4" r="7"/>
+<circle class="p-pad" cx="532.8" cy="532" r="7"/>
+<circle class="p-pad" cx="685.2" cy="532" r="7"/>
+<circle class="p-pad" cx="532.8" cy="506.6" r="7"/>
+<circle class="p-pad" cx="685.2" cy="506.6" r="7"/>
+<circle class="p-pad" cx="532.8" cy="481.2" r="7"/>
+<circle class="p-pad" cx="685.2" cy="481.2" r="7"/>
+<circle class="p-pad" cx="532.8" cy="455.8" r="7"/>
+<circle class="p-pad" cx="685.2" cy="455.8" r="7"/>
+<text class="t-s muted" x="609.2" y="72" text-anchor="middle">górny koniec, w stronę lejka</text>
+<text class="hd" x="609.2" y="186" text-anchor="middle">3 · WNĘTRZE</text>
+<text class="t-s" x="609.2" y="232" text-anchor="middle">widok od tyłu, bez wieka</text>
+<text x="609.2" y="321" text-anchor="middle">akumulator</text>
+<text class="t-s muted" x="609.2" y="366" text-anchor="middle">do 52,5 x 35</text>
+<text class="on-dark" x="609.2" y="531" text-anchor="middle">XIAO</text>
+<text class="t-s" x="609.2" y="629" text-anchor="middle">USB</text>
+<text class="on-dark" x="609.2" y="740" text-anchor="middle">wyświetlacz</text>
+<text class="on-dark" x="609.2" y="843" text-anchor="middle">okienko</text>
+<text class="t-s on-dark" x="609.2" y="933" text-anchor="middle">szkłem w dół</text>
+<text class="t-s muted" x="609.2" y="1021" text-anchor="middle">wolna komora</text>
+<text class="mono" x="481.5" y="1120" text-anchor="middle">-</text>
+<text class="mono" x="591.5" y="1120" text-anchor="middle">+</text>
+<text class="t-s muted" x="609.2" y="1325" text-anchor="middle">dolny koniec, w stronę zaworu</text>
+<path class="lead" d="M300 171 L351.5 171"/>
+<text x="293" y="182" text-anchor="end">słupek na wkręt</text>
+<path class="lead" d="M300 458.5 L352.5 458.5"/>
+<text x="293" y="469.5" text-anchor="end">słupek w dnie,</text>
+<text x="293" y="513.5" text-anchor="end">zostaje</text>
+<path class="lead" d="M300 681 L365.5 681"/>
+<text x="293" y="692" text-anchor="end">kabel czujnika,</text>
+<text x="293" y="736" text-anchor="end">przez wieko</text>
+<path class="lead" d="M300 1238 L453 1238"/>
+<text x="293" y="1249" text-anchor="end">styki ładowania</text>
+<path class="lead" d="M920 616 L657 616"/>
+<text x="926" y="627">port USB</text>
+<path class="lead" d="M920 700 L889 700"/>
+<text x="926" y="711">antena 40 x 20</text>
+<path class="lead" d="M920 770 L732 770"/>
+<text x="926" y="781">okienko 24 x 13</text>
+<path class="lead" d="M920 870 L889 870"/>
+<text x="926" y="881">żebra ściąć</text>
+<path class="lead" d="M920 1226 L780 1226 L759.5 1206"/>
+<text x="926" y="1237">przełącznik</text>
+</g>
+<rect class="t-edge" x="1400" y="1500" width="598.5" height="251.5" rx="20"/>
+<rect class="t-cut" x="1420" y="1500" width="558.5" height="231.5"/>
+<path class="t-rim" d="M1420 1500 L1978.5 1500"/>
+<rect class="t-open" x="1801.5" y="1594" width="60" height="25"/>
+<polygon class="t-mark" points="1439,1534 1471,1534 1455,1509"/>
+<polygon class="t-mark" points="1489,1534 1521,1534 1505,1509"/>
+<circle class="t-open" cx="1571.5" cy="1551.5" r="15"/>
+<path class="t-cross" d="M1552.5 1551.5 L1590.5 1551.5 M1571.5 1532.5 L1571.5 1570.5"/>
+<circle class="t-open" cx="1681.5" cy="1551.5" r="15"/>
+<path class="t-cross" d="M1662.5 1551.5 L1700.5 1551.5 M1681.5 1532.5 L1681.5 1570.5"/>
+<circle class="t-drill" cx="1814" cy="1606.5" r="12.5"/>
+<path class="t-cross" d="M1797.5 1606.5 L1830.5 1606.5 M1814 1590 L1814 1623"/>
+<circle class="t-drill" cx="1849" cy="1606.5" r="12.5"/>
+<path class="t-cross" d="M1832.5 1606.5 L1865.5 1606.5 M1849 1590 L1849 1623"/>
+<text class="mono" x="1571.5" y="1621.5" text-anchor="middle">-</text>
+<text class="mono" x="1681.5" y="1621.5" text-anchor="middle">+</text>
+<text class="t-s" x="1837.5" y="1554" text-anchor="middle">otwarta krawędź</text>
+<text class="t-s" x="1785.5" y="1616.5" text-anchor="end">suwak</text>
+<text class="hd" x="1440" y="1705">4 · ŚCIANKA</text>
+<text class="t-s" x="1958.5" y="1705" text-anchor="end">dolna, od zewnątrz</text>
+<path class="t-rule" d="M1460 1830 L1460 2830 M1460 1830 L1490 1830 M1460 1840 L1473 1840 M1460 1850 L1473 1850 M1460 1860 L1473 1860 M1460 1870 L1473 1870 M1460 1880 L1481 1880 M1460 1890 L1473 1890 M1460 1900 L1473 1900 M1460 1910 L1473 1910 M1460 1920 L1473 1920 M1460 1930 L1490 1930 M1460 1940 L1473 1940 M1460 1950 L1473 1950 M1460 1960 L1473 1960 M1460 1970 L1473 1970 M1460 1980 L1481 1980 M1460 1990 L1473 1990 M1460 2000 L1473 2000 M1460 2010 L1473 2010 M1460 2020 L1473 2020 M1460 2030 L1490 2030 M1460 2040 L1473 2040 M1460 2050 L1473 2050 M1460 2060 L1473 2060 M1460 2070 L1473 2070 M1460 2080 L1481 2080 M1460 2090 L1473 2090 M1460 2100 L1473 2100 M1460 2110 L1473 2110 M1460 2120 L1473 2120 M1460 2130 L1490 2130 M1460 2140 L1473 2140 M1460 2150 L1473 2150 M1460 2160 L1473 2160 M1460 2170 L1473 2170 M1460 2180 L1481 2180 M1460 2190 L1473 2190 M1460 2200 L1473 2200 M1460 2210 L1473 2210 M1460 2220 L1473 2220 M1460 2230 L1490 2230 M1460 2240 L1473 2240 M1460 2250 L1473 2250 M1460 2260 L1473 2260 M1460 2270 L1473 2270 M1460 2280 L1481 2280 M1460 2290 L1473 2290 M1460 2300 L1473 2300 M1460 2310 L1473 2310 M1460 2320 L1473 2320 M1460 2330 L1490 2330 M1460 2340 L1473 2340 M1460 2350 L1473 2350 M1460 2360 L1473 2360 M1460 2370 L1473 2370 M1460 2380 L1481 2380 M1460 2390 L1473 2390 M1460 2400 L1473 2400 M1460 2410 L1473 2410 M1460 2420 L1473 2420 M1460 2430 L1490 2430 M1460 2440 L1473 2440 M1460 2450 L1473 2450 M1460 2460 L1473 2460 M1460 2470 L1473 2470 M1460 2480 L1481 2480 M1460 2490 L1473 2490 M1460 2500 L1473 2500 M1460 2510 L1473 2510 M1460 2520 L1473 2520 M1460 2530 L1490 2530 M1460 2540 L1473 2540 M1460 2550 L1473 2550 M1460 2560 L1473 2560 M1460 2570 L1473 2570 M1460 2580 L1481 2580 M1460 2590 L1473 2590 M1460 2600 L1473 2600 M1460 2610 L1473 2610 M1460 2620 L1473 2620 M1460 2630 L1490 2630 M1460 2640 L1473 2640 M1460 2650 L1473 2650 M1460 2660 L1473 2660 M1460 2670 L1473 2670 M1460 2680 L1481 2680 M1460 2690 L1473 2690 M1460 2700 L1473 2700 M1460 2710 L1473 2710 M1460 2720 L1473 2720 M1460 2730 L1490 2730 M1460 2740 L1473 2740 M1460 2750 L1473 2750 M1460 2760 L1473 2760 M1460 2770 L1473 2770 M1460 2780 L1481 2780 M1460 2790 L1473 2790 M1460 2800 L1473 2800 M1460 2810 L1473 2810 M1460 2820 L1473 2820 M1460 2830 L1490 2830"/>
+<text class="mono t-s" x="1503" y="1840">0</text>
+<text class="mono t-s" x="1503" y="2340">50</text>
+<text class="mono t-s" x="1503" y="2840">100</text>
+<text class="t-s" x="1440" y="2580" text-anchor="middle" transform="rotate(-90 1440 2580)">linijka kontrolna</text>
+<text class="hd" x="1600" y="1920">Linie</text>
+<path class="t-cut" d="M1600 1980 L1690 1980"/>
+<path class="t-edge" d="M1600 2035 L1690 2035"/>
+<rect class="t-open" x="1600" y="2074" width="90" height="32"/>
+<circle class="t-hole" cx="1645" cy="2145" r="18.2"/>
+<path class="t-axis" d="M1600 2200 L1690 2200"/>
+<text class="t-s" x="1720" y="1990">tu tnij papier</text>
+<text class="t-s" x="1720" y="2045">krawędź obudowy</text>
+<text class="t-s" x="1720" y="2100">wywierć albo wytnij</text>
+<text class="t-s" x="1720" y="2155">otwór już jest</text>
+<text class="t-s" x="1720" y="2210">linia środkowa</text>
+<text x="1600" y="2330">Wymiary z rysunku</text>
+<text x="1600" y="2375">Kradex. Obudowa ma</text>
+<text x="1600" y="2420">tolerancję 0,6 mm.</text>
+<path class="t-rule" d="M100 2830 L1100 2830 M100 2830 L100 2800 M110 2830 L110 2817 M120 2830 L120 2817 M130 2830 L130 2817 M140 2830 L140 2817 M150 2830 L150 2809 M160 2830 L160 2817 M170 2830 L170 2817 M180 2830 L180 2817 M190 2830 L190 2817 M200 2830 L200 2800 M210 2830 L210 2817 M220 2830 L220 2817 M230 2830 L230 2817 M240 2830 L240 2817 M250 2830 L250 2809 M260 2830 L260 2817 M270 2830 L270 2817 M280 2830 L280 2817 M290 2830 L290 2817 M300 2830 L300 2800 M310 2830 L310 2817 M320 2830 L320 2817 M330 2830 L330 2817 M340 2830 L340 2817 M350 2830 L350 2809 M360 2830 L360 2817 M370 2830 L370 2817 M380 2830 L380 2817 M390 2830 L390 2817 M400 2830 L400 2800 M410 2830 L410 2817 M420 2830 L420 2817 M430 2830 L430 2817 M440 2830 L440 2817 M450 2830 L450 2809 M460 2830 L460 2817 M470 2830 L470 2817 M480 2830 L480 2817 M490 2830 L490 2817 M500 2830 L500 2800 M510 2830 L510 2817 M520 2830 L520 2817 M530 2830 L530 2817 M540 2830 L540 2817 M550 2830 L550 2809 M560 2830 L560 2817 M570 2830 L570 2817 M580 2830 L580 2817 M590 2830 L590 2817 M600 2830 L600 2800 M610 2830 L610 2817 M620 2830 L620 2817 M630 2830 L630 2817 M640 2830 L640 2817 M650 2830 L650 2809 M660 2830 L660 2817 M670 2830 L670 2817 M680 2830 L680 2817 M690 2830 L690 2817 M700 2830 L700 2800 M710 2830 L710 2817 M720 2830 L720 2817 M730 2830 L730 2817 M740 2830 L740 2817 M750 2830 L750 2809 M760 2830 L760 2817 M770 2830 L770 2817 M780 2830 L780 2817 M790 2830 L790 2817 M800 2830 L800 2800 M810 2830 L810 2817 M820 2830 L820 2817 M830 2830 L830 2817 M840 2830 L840 2817 M850 2830 L850 2809 M860 2830 L860 2817 M870 2830 L870 2817 M880 2830 L880 2817 M890 2830 L890 2817 M900 2830 L900 2800 M910 2830 L910 2817 M920 2830 L920 2817 M930 2830 L930 2817 M940 2830 L940 2817 M950 2830 L950 2809 M960 2830 L960 2817 M970 2830 L970 2817 M980 2830 L980 2817 M990 2830 L990 2817 M1000 2830 L1000 2800 M1010 2830 L1010 2817 M1020 2830 L1020 2817 M1030 2830 L1030 2817 M1040 2830 L1040 2817 M1050 2830 L1050 2809 M1060 2830 L1060 2817 M1070 2830 L1070 2817 M1080 2830 L1080 2817 M1090 2830 L1090 2817 M1100 2830 L1100 2800"/>
+<text class="mono t-s" x="100" y="2788" text-anchor="middle">0</text>
+<text class="mono t-s" x="600" y="2788" text-anchor="middle">50</text>
+<text class="mono t-s" x="1100" y="2788" text-anchor="middle">100</text>
+<text class="t-s" x="850" y="2788" text-anchor="middle">linijka kontrolna</text>
+      </svg>
+    </div>
+    <figcaption><b>Rysunek 8.</b> Podgląd arkusza szablonów. Ekran nie trzyma skali, trzyma ją dopiero wydruk pliku PDF. Czarna linia ciągła to linia cięcia papieru, a szara przerywana to krawędź obudowy. Czerwone pola i krzyżyki to miejsca do wiercenia i wycinania.</figcaption>
+  </figure>
+  <ul class="checks">
+    <li>Szablon 1, dno od zewnątrz. Ma okienko 24 x 13 mm i czternaście krzyżyków pod wiertło 3 mm. Dolna krawędź okienka jest 29,2 mm od krawędzi dna.</li>
+    <li>Szablon 2, wieko od środka. Najpierw odbijasz na nim ołówkiem pokrywkę czujnika, potem wkładasz go w wieko. Taka odbitka pasuje do wewnętrznej strony wieka, a na zewnętrznej byłaby lustrzana.</li>
+    <li>Szablon 3, wnętrze korpusu w widoku od tyłu. Nie wycinaj go. Pokazuje miejsce wyświetlacza, akumulatora, płytki XIAO, przełącznika, styków, kabla i anteny.</li>
+    <li>Szablon 4, dolna ścianka czołowa od zewnątrz. Środki otworów na styki są 5,15 mm pod otwartą krawędzią korpusu, a szczelina suwaka zaczyna się 9,4 mm pod nią.</li>
+    <li>Szablon 5, przezroczysta płytka 30 x 20 mm. Połóż na nim pleksi i odrysuj kształt.</li>
+  </ul>
+  <p class="caution">Wymiary szablonów pochodzą z rysunku Kradex, a obudowa ma tolerancję 0,6 mm. Zanim zaczniesz wiercić, przyłóż części do szablonu na obudowie i sprawdź, czy pasują. Miejsca wkrętów czujnika i otworu na kabel bierzesz z własnego czujnika, nie z rysunku.</p>
+</section>
+
 <section id="steps">
-  <h2>Kolejność prac</h2>
-  <ol class="steps">
-    <li><span>Najpierw zrób dwa testy na biurku z pliku <span class="mono">docs/wiring.md</span>: test przepływu i test przy 3,3 V. Od nich zależy, czy budujesz tę wersję, czy wersję 5 V.</span></li>
-    <li><span>Moduł czujnika: owiń oba gwinty czujnika taśmą PTFE i nakręć dwie złączki mosiężne. Dokręcaj je tylko ręką, bo gwint czujnika jest plastikowy. Zatrzymaj się tam, gdzie płaskie boki obu nakrętek są ustawione równo. Przepuść przez moduł wodę i sprawdź, czy z zewnątrz zostaje suchy.</span></li>
-    <li><span>Korpus: wytnij w dnie okienko około 24 x 13 mm, na środku szerokości. Dolna krawędź okienka jest około 29 mm od zewnętrznej powierzchni dolnej ścianki czołowej. Zanim zaczniesz ciąć, połóż wyświetlacz w korpusie i odrysuj jego świecące pole. Nawierć rząd małych otworów wewnątrz linii, a potem dopiłuj okienko ręcznie do wymiaru.</span></li>
-    <li><span>Korpus: w dolnej ściance czołowej wytnij szczelinę około 6 x 2,5 mm na suwak przełącznika. Wywierć w niej też dwa otwory 3 mm na styki ładowania. Patrząc od tyłu, otwory są 15 i 26 mm od lewej ścianki wewnętrznej i około 17 mm nad dnem. Szczelina zaczyna się 38 mm od tej samej ścianki. Zetnij żebra na prawej ściance bocznej tam, gdzie przyjdzie antena.</span></li>
-    <li><span>Wieko: przyłóż zewnętrzną stronę wieka do pokrywki czujnika, tak żeby czujnik był na środku wieka, a wąż szedł wzdłuż obudowy. Zaznacz każdy wkręt pokrywki i miejsce, w którym kabel wychodzi z czujnika. Układ wkrętów dobrze przenosi odbitka ołówkiem na papierze. Sprawdź, czy śrubokręt nadal sięga do czterech wkrętów wieka. Wywierć otwór na każdy wkręt i otwór około 4 mm na kabel.</span></li>
-    <li><span>Zrób uszczelkę i przyklej przezroczystą płytkę na okienko, tak jak opisano wyżej. Zostaw obie rzeczy na dobę do utwardzenia.</span></li>
-    <li><span>Wieko na czujniku: przeszlifuj papierem ściernym zewnętrzną stronę wieka i pokrywkę czujnika, a potem przetrzyj obie alkoholem. Wykręć wkręty pokrywki i cały czas dociskaj pokrywkę. Rozprowadź klej epoksydowy na pokrywce, przełóż kabel przez jego otwór i połóż wieko. Wkręć dłuższe wkręty od wewnętrznej strony wieka. Uszczelnij otwór na kabel silikonem i zostaw wszystko na dobę.</span></li>
-    <li><span>Wyświetlacz: wylutuj listwę pinów, przylutuj do pól cztery przewody po około 8 cm i zaklej punkty lutowania taśmą. Połóż wyświetlacz ekranem w dół nad okienkiem, polami w stronę górnego końca, i przymocuj go przy krawędziach klejem na gorąco. Nie dopuść kleju do szkła.</span></li>
-    <li><span>Przełącznik: przylutuj dwa przewody, do środkowego pinu i do jednego skrajnego. Posmaruj suwak odrobiną wazeliny, przełóż go przez szczelinę i osadź przełącznik w kleju epoksydowym.</span></li>
-    <li><span>Styki ładowania: przełóż każdą śrubę przez jej otwór od środka, z odizolowanym końcem przewodu zaciśniętym pod łbem. Uszczelnij otwór silikonem i dokręć na zewnątrz podkładkę i nakrętkę. Nakrętka kołpakowa na wierzchu zakrywa ostry koniec. Oznacz styk plusowy czerwoną farbą. Wlutuj diodę w przewód plusowy, paskiem w stronę płytki XIAO.</span></li>
-    <li><span>XIAO: przylutuj po jednym przewodzie do pól <span class="mono">BAT+</span> i <span class="mono">BAT-</span> na spodzie i unieruchom oba kroplą kleju.</span></li>
-    <li><span>Akumulator: przyklej go do dna taśmą dwustronną, między górnymi słupkami na wkręty, przewodami w stronę wyświetlacza.</span></li>
-    <li><span>Przyklej płytkę XIAO do akumulatora dwoma paskami taśmy piankowej, z przewodami akumulatora między paskami. Port USB jest skierowany do dolnego końca. Włóż raz swój kabel USB i sprawdź, czy pasuje.</span></li>
-    <li><span>Kabel czujnika: połóż korpus obok wieka, bo kabel jest krótki. Utnij wtyczkę i zostaw w obudowie około 8 cm kabla. Zdejmij zewnętrzną izolację, jeśli kabel ją ma, żeby trzy przewody łatwo się układały. Przylutuj rezystor 10 kΩ między przewód żółty a czerwony.</span></li>
-    <li><span>Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class="mono">3V3</span>, czarny do <span class="mono">GND</span>, żółty do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">VCC</span> do <span class="mono">3V3</span>, <span class="mono">GND</span> do <span class="mono">GND</span>, <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>.</span></li>
-    <li><span>Przewody akumulatora na końcu. Czarny idzie do przewodu <span class="mono">BAT-</span>. Czerwony idzie do przełącznika, a drugi przewód przełącznika wraca wzdłuż prawej ścianki do <span class="mono">BAT+</span>.</span></li>
-    <li><span>Antena: wepnij jej kabel w gniazdo na płytce XIAO i przyklej antenę do prawej ścianki bocznej.</span></li>
-    <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza.</span></li>
-    <li><span>Ułóż zapas kabla na wolnej części akumulatora. Przyłóż korpus do wieka i dokręć równo cztery wkręty od strony czujnika. Wciśnij węże na złączki i dokręć opaski ślimakowe. Obróć zamki opasek tak, żeby nie zasłaniały wkrętów wieka.</span></li>
-  </ol>
-  <p class="caution">Przewody akumulatora tnij i lutuj pojedynczo. Akumulator jest zawsze pod napięciem, a dwa gołe końce, które się zetkną, to zwarcie.</p>
+  <h2>Instrukcja krok po kroku</h2>
+  <p>Kroki idą w kolejności pracy i dzielą się na siedem etapów. Silikon i klej epoksydowy twardnieją dobę, dwa razy, więc budowa zajmuje trzy dni. Taśma PTFE na gwintach idzie wcześnie, bo wieko przykleja się do gotowego i sprawdzonego modułu czujnika.</p>
+  <div class="phases">
+    <h3>Etap 1. Przygotowanie</h3>
+    <p class="need">Potrzebne: drukarka, linijka i wszystkie części na biurku.</p>
+    <ol class="steps">
+      <li><span>Wydrukuj arkusz szablonów w skali 100 %, bez dopasowania do strony. Zmierz obie linijki kontrolne. Każda musi mieć 100 mm, inaczej wydrukuj arkusz jeszcze raz.</span></li>
+      <li><span>Zrób dwa testy na biurku z pliku <span class="mono">docs/wiring.md</span>: test przepływu i test przy 3,3 V. Od nich zależy, czy budujesz tę wersję, czy wersję 5 V.</span></li>
+      <li><span>Połóż części na szablonie 3 i sprawdź, czy mieszczą się w swoich obrysach. Wyświetlacz połóż polami lutowniczymi w stronę górnego końca. Jego świecące pole musi leżeć w obrysie okienka. Jeśli wychodzi poza obrys, przesuń okienko na szablonie 1 o tyle samo.</span></li>
+      <li><span>Wykręć jeden wkręt z pokrywki czujnika, zmierz go i policz wszystkie. Do przykręcenia wieka potrzebne są takie same wkręty, dłuższe o około 3 mm.</span></li>
+    </ol>
+    <h3>Etap 2. Moduł czujnika</h3>
+    <p class="need">Potrzebne: czujnik przepływu, dwie złączki mosiężne i taśma PTFE.</p>
+    <ol class="steps">
+      <li><span>Owiń oba gwinty czujnika taśmą PTFE, około 10 zwojów na gwint. Nawijaj ciasno i w tę stronę, w którą nakręca się złączkę. Wtedy taśma nie zsuwa się przy nakręcaniu.</span></li>
+      <li><span>Nakręć na każdy gwint złączkę mosiężną. Dokręcaj tylko ręką, bez klucza, bo gwint czujnika jest plastikowy. Zatrzymaj się tam, gdzie płaskie boki obu nakrętek są ustawione równo.</span></li>
+      <li><span>Przepuść przez moduł wodę i sprawdź, czy z zewnątrz zostaje suchy. Jeśli cieknie na gwincie, dołóż taśmy albo włóż do złączki płaską gumową uszczelkę 3/4 cala. Potem wytrzyj moduł do sucha.</span></li>
+    </ol>
+    <h3>Etap 3. Obudowa: cięcie i wiercenie</h3>
+    <p class="need">Potrzebne: nożyczki, taśma klejąca, szpilka, miękki ołówek, wiertła 2,5 mm, 3 mm i 4 mm, pilnik iglak i ostry nożyk.</p>
+    <ol class="steps">
+      <li><span>Wytnij szablony 1, 2 i 4 po czarnych liniach ciągłych. Szablon 3 zostaw w całości.</span></li>
+      <li><span>Dno: przyklej szablon 1 taśmą na zewnętrzną stronę dna. Wokół papieru ma zostać równy margines 2 mm. Koniec z napisem „dolny koniec” dostanie potem przełącznik i styki.</span></li>
+      <li><span>Okienko: nakłuj szpilką środek każdego krzyżyka i wywierć tam otwory 3 mm. Wierć na wolnych obrotach, bo plastik się topi. Przetnij mostki między otworami i dopiłuj krawędzie do linii okienka. Często przymierzaj wyświetlacz.</span></li>
+      <li><span>Dolna ścianka czołowa: postaw korpus otwartą stroną do góry. Przyklej szablon 4 od zewnątrz na ściankę przy dolnym końcu. Jego gruba górna krawędź leży równo z otwartą krawędzią korpusu, a po bokach zostają równe marginesy.</span></li>
+      <li><span>Wywierć dwa otwory 3 mm na styki ładowania. Na szczelinę suwaka wywierć dwa otwory 2,5 mm w krzyżykach. Wytnij mostek między nimi i wyrównaj szczelinę pilnikiem do linii.</span></li>
+      <li><span>Zetnij dwa żebra na prawej ściance bocznej tam, gdzie przyjdzie antena. Szablon 3 pokazuje je przerywaną linią.</span></li>
+      <li><span>Wieko: połóż szablon 2 na pokrywce czujnika, nadrukiem do góry. Długa linia środkowa idzie wzdłuż rury, a krzyż leży na środku czujnika. Strzałka szablonu pokazuje ten sam kierunek co strzałka przepływu na czujniku. Przyklej szablon taśmą.</span></li>
+      <li><span>Potrzyj papier bokiem miękkiego ołówka. Odbiją się na nim łby wkrętów i krawędź pokrywki. Zaznacz też otwór na kabel, tuż obok pokrywki, tam gdzie kabel z niej wychodzi. Przerywane kółko na szablonie to tylko propozycja.</span></li>
+      <li><span>Włóż szablon 2 w wewnętrzną stronę wieka, nadrukiem do siebie. Cztery szare kółka muszą trafić w cztery otwory wieka. Przyklej szablon taśmą.</span></li>
+      <li><span>Nakłuj środek każdego odbitego łba i wywierć tam otwór o pół milimetra szerszy od wkrętu. Wywierć otwór na kabel tylko tak szeroki jak kabel, czyli około 4 mm.</span></li>
+      <li><span>Przyłóż wieko do czujnika i sprawdź, czy otwory trafiają we wkręty. Sprawdź też, czy śrubokręt sięga do czterech wkrętów wieka obok złączek.</span></li>
+    </ol>
+    <h3>Etap 4. Klejenie i uszczelnianie</h3>
+    <p class="need">Potrzebne: silikon neutralny, wazelina, klej epoksydowy, papier ścierny, alkohol i mała opaska zaciskowa. Dwa razy czekasz dobę.</p>
+    <ol class="steps">
+      <li><span>Uszczelka: połóż wałek silikonu na krawędzi korpusu i pierścień na każdym słupku na wkręt. Posmaruj spód wieka wazeliną i przykręć je lekko do pustego korpusu. Dokładny opis jest w części o uszczelnieniach.</span></li>
+      <li><span>Okienko: wytnij przezroczystą płytkę według szablonu 5. Przyklej ją od zewnątrz na okienko, z klejem dookoła całej krawędzi. Zostaw obudowę na dobę.</span></li>
+      <li><span>Wieko na czujniku: odkręć wieko od korpusu. Przeszlifuj papierem ściernym zewnętrzną stronę wieka i pokrywkę czujnika, a potem przetrzyj obie alkoholem.</span></li>
+      <li><span>Wykręć wkręty pokrywki i cały czas dociskaj pokrywkę. Rozprowadź klej epoksydowy na pokrywce, przełóż kabel przez jego otwór i połóż wieko. Wkręć dłuższe wkręty od wewnętrznej strony wieka.</span></li>
+      <li><span>Załóż na kabel małą opaskę zaciskową po wewnętrznej stronie wieka. Wypełnij szczelinę wokół kabla silikonem z obu stron i zostaw wszystko na dobę.</span></li>
+    </ol>
+    <h3>Etap 5. Układanie części w korpusie</h3>
+    <p class="need">Potrzebne: lutownica, klej na gorąco, klej epoksydowy, taśma dwustronna i taśma piankowa. Miejsce każdej części pokazuje szablon 3. Ten etap możesz robić, gdy klej na wieku twardnieje.</p>
+    <ol class="steps">
+      <li><span>Wyświetlacz: wylutuj listwę pinów, przylutuj do pól cztery przewody po około 8 cm i zaklej punkty lutowania taśmą. Połóż wyświetlacz ekranem w dół nad okienkiem, polami w stronę górnego końca, i przymocuj go przy krawędziach klejem na gorąco. Nie dopuść kleju do szkła.</span></li>
+      <li><span>Przełącznik: przylutuj dwa przewody, do środkowego pinu i do jednego skrajnego. Posmaruj suwak odrobiną wazeliny, przełóż go przez szczelinę i osadź przełącznik w kleju epoksydowym.</span></li>
+      <li><span>Styki ładowania: przełóż każdą śrubę przez jej otwór od środka, z odizolowanym końcem przewodu zaciśniętym pod łbem. Uszczelnij otwór silikonem i dokręć na zewnątrz podkładkę i nakrętkę. Nakrętka kołpakowa na wierzchu zakrywa ostry koniec. Oznacz styk plusowy czerwoną farbą. Wlutuj diodę w przewód plusowy, paskiem w stronę płytki XIAO.</span></li>
+      <li><span>XIAO: przylutuj po jednym przewodzie do pól <span class="mono">BAT+</span> i <span class="mono">BAT-</span> na spodzie i unieruchom oba kroplą kleju.</span></li>
+      <li><span>Akumulator: przyklej go do dna taśmą dwustronną, między górnymi słupkami na wkręty, przewodami w stronę wyświetlacza.</span></li>
+      <li><span>Przyklej płytkę XIAO do akumulatora dwoma paskami taśmy piankowej, z przewodami akumulatora między paskami. Port USB jest skierowany do dolnego końca. Włóż raz swój kabel USB i sprawdź, czy pasuje.</span></li>
+      <li><span>Antena: wepnij jej kabel w gniazdo na płytce XIAO i przyklej antenę do prawej ścianki bocznej.</span></li>
+    </ol>
+    <h3>Etap 6. Połączenia i testy</h3>
+    <p class="need">Potrzebne: lutownica i taśma izolacyjna albo koszulki termokurczliwe.</p>
+    <p class="caution">Przewody akumulatora tnij i lutuj pojedynczo. Akumulator jest zawsze pod napięciem, a dwa gołe końce, które się zetkną, to zwarcie.</p>
+    <ol class="steps">
+      <li><span>Kabel czujnika: połóż korpus obok wieka, bo kabel jest krótki. Utnij wtyczkę i zostaw w obudowie około 8 cm kabla. Zdejmij zewnętrzną izolację, jeśli kabel ją ma, żeby trzy przewody łatwo się układały. Przylutuj rezystor 10 kΩ między przewód żółty a czerwony.</span></li>
+      <li><span>Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class="mono">3V3</span>, czarny do <span class="mono">GND</span>, żółty do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">VCC</span> do <span class="mono">3V3</span>, <span class="mono">GND</span> do <span class="mono">GND</span>, <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>.</span></li>
+      <li><span>Przewody akumulatora na końcu. Czarny idzie do przewodu <span class="mono">BAT-</span>. Czerwony idzie do przełącznika, a drugi przewód przełącznika wraca wzdłuż prawej ścianki do <span class="mono">BAT+</span>.</span></li>
+      <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza.</span></li>
+    </ol>
+    <h3>Etap 7. Zamknięcie obudowy i składanie leja</h3>
+    <p class="need">Potrzebne: śrubokręt, dwie opaski ślimakowe i ostry nóż do węża.</p>
+    <ol class="steps">
+      <li><span>Ułóż zapas kabla na wolnej części akumulatora. Przyłóż korpus do wieka i dokręć równo cztery wkręty od strony czujnika.</span></li>
+      <li><span>Przetnij wąż nad zaworem, tak nisko, jak pozwalają złączki. Przy zaworze wystarcza kawałek około 4 cm.</span></li>
+      <li><span>Wciśnij oba końce węża na złączki. Strzałka na czujniku musi pokazywać w dół, w stronę zaworu. Jeśli wąż wchodzi ciężko, zanurz jego koniec na minutę w gorącej wodzie.</span></li>
+      <li><span>Dokręć obie opaski ślimakowe. Obróć ich zamki tak, żeby nie zasłaniały wkrętów wieka.</span></li>
+      <li><span>Próba z wodą: zamknij zawór, napełnij lejek i obejrzyj wszystkie połączenia. Muszą zostać suche. Stoper nie może ruszyć od samego napełniania lejka.</span></li>
+      <li><span>Otwórz zawór i sprawdź, czy stoper rusza i zatrzymuje się razem z wodą. Jeśli ruszył już przy napełnianiu, podnieś próg startu w oprogramowaniu. Opisuje to plik <span class="mono">docs/wiring.md</span>.</span></li>
+    </ol>
+  </div>
 </section>
 
 <section id="check">
@@ -1027,5 +1385,33 @@ svg.hero .digits { font-size: 64px; }
 </footer>
 
 </main>
+<script>
+(() => {
+  const offer = document.getElementById('templates-save');
+  const button = offer.querySelector('button');
+  const status = offer.querySelector('[role="status"]');
+  const fileName = button.dataset.file;
+  const prepare = async () => {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    const downloads = await window.claude.use('downloads');
+    if (!downloads) return;
+    const response = await fetch(fileName);
+    if (!response.ok) return;
+    const sheet = await response.blob();
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await downloads.save({filename: fileName, data: sheet});
+        status.textContent = button.dataset.saved;
+      } catch (refusal) {
+        const viewerSaidNo = Boolean(refusal) && refusal.code === 'declined';
+        status.textContent = viewerSaidNo ? '' : button.dataset.failed;
+      }
+    });
+    offer.hidden = false;
+  };
+  prepare().catch(() => {});
+})();
+</script>
 </body>
 </html>

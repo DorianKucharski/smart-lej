@@ -188,6 +188,33 @@ th {
   max-width: 78ch;
 }
 .checks { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 78ch; }
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.15;
+}
+.phases { display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
+.phases .steps { counter-reset: none; }
+.phases h3 { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); max-width: 78ch; }
+.phases h3:first-child { margin-top: 0; }
+.need { font-size: 15.5px; color: var(--muted); }
+.sheet.a4 svg { min-width: 900px; background: #fff; outline: 1px solid var(--rule); }
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.save[hidden] { display: none; }
+.save button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.save button:hover { background: #174f9e; }
+.save button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 footer {
   border-top: 1px solid var(--rule);
   padding-top: 18px;
@@ -300,6 +327,39 @@ svg.hero .lead { stroke-width: 3; }
 svg.hero .cable { stroke-width: 18; }
 svg.hero .arrow { stroke-width: 9; }
 svg.hero .digits { font-size: 64px; }
+
+svg.tpl { stroke-width: 2.5; --dash: 12 9; }
+svg.tpl text { font-size: 32px; }
+svg.tpl .t-s { font-size: 28px; }
+svg.tpl .hd { font-size: 44px; }
+svg.tpl .t-title { font-family: var(--font-display); font-weight: 600; font-size: 64px; }
+svg.tpl .halo { paint-order: stroke; stroke: #fff; stroke-width: 16; stroke-linejoin: round; }
+svg.tpl .lead { stroke-width: 2; }
+svg.tpl .cable { stroke-width: 15; }
+svg.tpl .dimline { stroke-width: 2; }
+svg.tpl .t-cut { fill: none; stroke: var(--ink); stroke-width: 3; }
+svg.tpl .t-edge { fill: none; stroke: #8b97a3; stroke-width: 2; stroke-dasharray: var(--dash); }
+svg.tpl .t-open { fill: #fbe1dd; stroke: var(--w-red); stroke-width: 3; }
+svg.tpl .t-maybe { fill: none; stroke-dasharray: 8 6; }
+svg.tpl .t-drill { fill: none; stroke: var(--w-red); stroke-width: 1.5; }
+svg.tpl .t-cross { fill: none; stroke: var(--w-red); stroke-width: 1.5; }
+svg.tpl .t-hole { fill: #9aa5b0; stroke: var(--ink); stroke-width: 1.5; }
+svg.tpl .t-axis { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 30 8 4 8; }
+svg.tpl .t-rim { fill: none; stroke: var(--ink); stroke-width: 7; }
+svg.tpl .t-mark { fill: var(--ink); }
+svg.tpl .t-arrow { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .page { display: block; max-width: none; margin: 0; padding: 0; }
+  .page > *, #templates > * { display: none; }
+  .page > #templates, #templates > .print-sheet { display: block; margin: 0; }
+  .print-sheet figcaption { display: none; }
+  .print-sheet .sheet.a4 { padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #fff; height: 297mm; }
+  .print-sheet .sheet.a4 svg { width: 210mm; min-width: 0; height: 297mm; outline: 0; }
+}
 </style>
 </head>
 <body>
@@ -637,30 +697,106 @@ svg.hero .digits { font-size: 64px; }
   <p>@@charging_text_04@@</p>
 </section>
 
+<section id="templates">
+  <h2>@@templates_heading_01@@</h2>
+  <p>@@templates_text_01@@</p>
+  <p>@@templates_text_02@@</p>
+  <p class="save" id="templates-save" hidden>
+    <button type="button" data-file="@@templates_file_01@@" data-saved="@@templates_saved_01@@" data-failed="@@templates_failed_01@@">@@templates_button_01@@</button>
+    <span role="status"></span>
+  </p>
+  <figure class="fig print-sheet">
+    <div class="sheet a4">
+      <svg class="tpl" viewBox="0 0 2100 2970" role="img" aria-label="@@templates_figure_alt_01@@">
+@@TEMPLATES@@
+      </svg>
+    </div>
+    <figcaption>@@templates_caption_01@@</figcaption>
+  </figure>
+  <ul class="checks">
+    <li>@@templates_item_01@@</li>
+    <li>@@templates_item_02@@</li>
+    <li>@@templates_item_03@@</li>
+    <li>@@templates_item_04@@</li>
+    <li>@@templates_item_05@@</li>
+  </ul>
+  <p class="caution">@@templates_text_03@@</p>
+</section>
+
 <section id="steps">
   <h2>@@steps_heading_01@@</h2>
-  <ol class="steps">
-    <li><span>@@steps_step_01@@</span></li>
-    <li><span>@@steps_step_02@@</span></li>
-    <li><span>@@steps_step_03@@</span></li>
-    <li><span>@@steps_step_04@@</span></li>
-    <li><span>@@steps_step_05@@</span></li>
-    <li><span>@@steps_step_06@@</span></li>
-    <li><span>@@steps_step_07@@</span></li>
-    <li><span>@@steps_step_08@@</span></li>
-    <li><span>@@steps_step_09@@</span></li>
-    <li><span>@@steps_step_10@@</span></li>
-    <li><span>@@steps_step_11@@</span></li>
-    <li><span>@@steps_step_12@@</span></li>
-    <li><span>@@steps_step_13@@</span></li>
-    <li><span>@@steps_step_14@@</span></li>
-    <li><span>@@steps_step_15@@</span></li>
-    <li><span>@@steps_step_16@@</span></li>
-    <li><span>@@steps_step_17@@</span></li>
-    <li><span>@@steps_step_18@@</span></li>
-    <li><span>@@steps_step_19@@</span></li>
-  </ol>
-  <p class="caution">@@steps_text_01@@</p>
+  <p>@@steps_text_02@@</p>
+  <div class="phases">
+    <h3>@@steps_phase_01@@</h3>
+    <p class="need">@@steps_need_01@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_01@@</span></li>
+      <li><span>@@steps_step_02@@</span></li>
+      <li><span>@@steps_step_03@@</span></li>
+      <li><span>@@steps_step_04@@</span></li>
+    </ol>
+    <h3>@@steps_phase_02@@</h3>
+    <p class="need">@@steps_need_02@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_05@@</span></li>
+      <li><span>@@steps_step_06@@</span></li>
+      <li><span>@@steps_step_07@@</span></li>
+    </ol>
+    <h3>@@steps_phase_03@@</h3>
+    <p class="need">@@steps_need_03@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_08@@</span></li>
+      <li><span>@@steps_step_09@@</span></li>
+      <li><span>@@steps_step_10@@</span></li>
+      <li><span>@@steps_step_11@@</span></li>
+      <li><span>@@steps_step_12@@</span></li>
+      <li><span>@@steps_step_13@@</span></li>
+      <li><span>@@steps_step_14@@</span></li>
+      <li><span>@@steps_step_15@@</span></li>
+      <li><span>@@steps_step_16@@</span></li>
+      <li><span>@@steps_step_17@@</span></li>
+      <li><span>@@steps_step_18@@</span></li>
+    </ol>
+    <h3>@@steps_phase_04@@</h3>
+    <p class="need">@@steps_need_04@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_19@@</span></li>
+      <li><span>@@steps_step_20@@</span></li>
+      <li><span>@@steps_step_21@@</span></li>
+      <li><span>@@steps_step_22@@</span></li>
+      <li><span>@@steps_step_23@@</span></li>
+    </ol>
+    <h3>@@steps_phase_05@@</h3>
+    <p class="need">@@steps_need_05@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_24@@</span></li>
+      <li><span>@@steps_step_25@@</span></li>
+      <li><span>@@steps_step_26@@</span></li>
+      <li><span>@@steps_step_27@@</span></li>
+      <li><span>@@steps_step_28@@</span></li>
+      <li><span>@@steps_step_29@@</span></li>
+      <li><span>@@steps_step_30@@</span></li>
+    </ol>
+    <h3>@@steps_phase_06@@</h3>
+    <p class="need">@@steps_need_06@@</p>
+    <p class="caution">@@steps_text_01@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_31@@</span></li>
+      <li><span>@@steps_step_32@@</span></li>
+      <li><span>@@steps_step_33@@</span></li>
+      <li><span>@@steps_step_34@@</span></li>
+    </ol>
+    <h3>@@steps_phase_07@@</h3>
+    <p class="need">@@steps_need_07@@</p>
+    <ol class="steps">
+      <li><span>@@steps_step_35@@</span></li>
+      <li><span>@@steps_step_36@@</span></li>
+      <li><span>@@steps_step_37@@</span></li>
+      <li><span>@@steps_step_38@@</span></li>
+      <li><span>@@steps_step_39@@</span></li>
+      <li><span>@@steps_step_40@@</span></li>
+    </ol>
+  </div>
 </section>
 
 <section id="check">
@@ -687,5 +823,33 @@ svg.hero .digits { font-size: 64px; }
 </footer>
 
 </main>
+<script>
+(() => {
+  const offer = document.getElementById('templates-save');
+  const button = offer.querySelector('button');
+  const status = offer.querySelector('[role="status"]');
+  const fileName = button.dataset.file;
+  const prepare = async () => {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    const downloads = await window.claude.use('downloads');
+    if (!downloads) return;
+    const response = await fetch(fileName);
+    if (!response.ok) return;
+    const sheet = await response.blob();
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await downloads.save({filename: fileName, data: sheet});
+        status.textContent = button.dataset.saved;
+      } catch (refusal) {
+        const viewerSaidNo = Boolean(refusal) && refusal.code === 'declined';
+        status.textContent = viewerSaidNo ? '' : button.dataset.failed;
+      }
+    });
+    offer.hidden = false;
+  };
+  prepare().catch(() => {});
+})();
+</script>
 </body>
 </html>
