@@ -4,6 +4,7 @@
 
 #include "../beer_bong_timer/ResultPayload.h"
 #include "../beer_bong_timer/RunDetector.h"
+#include "../beer_bong_timer/SignalPattern.h"
 
 using namespace bong;
 
@@ -117,6 +118,43 @@ void playerNameIsCutBetweenUtf8Characters() {
   assert(playerNameThatFitsPayload(elevenLettersThenTwoByteLetter) == "Abcdefghijk");
 }
 
+void readySignalIsOneShortBeep() {
+  const StartedSignal started{Signal::DeviceIsReady, 1000};
+  assert(buzzerSoundsAt(started, 1000));
+  assert(buzzerSoundsAt(started, 1059));
+  assert(!buzzerSoundsAt(started, 1060));
+  assert(signalIsOverAt(started, 1060));
+}
+
+void startSignalIsOneLongBeep() {
+  const StartedSignal started{Signal::RunStarted, 1000};
+  assert(buzzerSoundsAt(started, 1199));
+  assert(!signalIsOverAt(started, 1199));
+  assert(!buzzerSoundsAt(started, 1200));
+  assert(signalIsOverAt(started, 1200));
+}
+
+void keptRunSignalIsTwoBeepsWithGap() {
+  const StartedSignal started{Signal::RunWasKept, 1000};
+  assert(buzzerSoundsAt(started, 1119));
+  assert(!buzzerSoundsAt(started, 1120));
+  assert(!buzzerSoundsAt(started, 1239));
+  assert(buzzerSoundsAt(started, 1240));
+  assert(buzzerSoundsAt(started, 1359));
+  assert(!buzzerSoundsAt(started, 1360));
+  assert(!signalIsOverAt(started, 1359));
+  assert(signalIsOverAt(started, 1360));
+}
+
+void signalSurvivesWrapOfMillisecondClock() {
+  const uint32_t shortlyBeforeWrap = 0xFFFFFFF0u;
+  const StartedSignal started{Signal::RunStarted, shortlyBeforeWrap};
+  const uint32_t hundredMsLater = shortlyBeforeWrap + 100;
+  const uint32_t threeHundredMsLater = shortlyBeforeWrap + 300;
+  assert(buzzerSoundsAt(started, hundredMsLater));
+  assert(signalIsOverAt(started, threeHundredMsLater));
+}
+
 }
 
 int main() {
@@ -134,6 +172,10 @@ int main() {
   payloadIsLittleEndianHeaderThenPlayer();
   payloadNeverExceedsTwentyBytes();
   playerNameIsCutBetweenUtf8Characters();
-  std::puts("14 host tests passed");
+  readySignalIsOneShortBeep();
+  startSignalIsOneLongBeep();
+  keptRunSignalIsTwoBeepsWithGap();
+  signalSurvivesWrapOfMillisecondClock();
+  std::puts("18 host tests passed");
   return 0;
 }

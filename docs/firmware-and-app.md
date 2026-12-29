@@ -1,6 +1,6 @@
 # Firmware and app
 
-The firmware is written and is in `firmware/beer_bong_timer`. It was compiled and its measurement logic passes tests on a computer, but it never ran on the real board, because no parts were bought yet. The Android app is written and is in `android`. It builds and its tests pass, but it never ran on a phone or against the real device.
+The firmware is written and is in `firmware/beer_bong_timer`. It was compiled and its measurement logic passes tests on a computer, but it never ran on the real board. The Android app is written and is in `android`. It builds and its tests pass, but it never ran on a phone or against the real device.
 
 ## Measurement logic
 
@@ -31,6 +31,20 @@ The volume comes from the pulse count: 360 pulses per litre, so 0.5 l is 180 pul
 Three limits follow from these rules. A flow slower than 1.1 l/min is not counted, so the last slow drops are cut off. Two runs less than 3 seconds apart count as one run with a pause. Somebody who drinks only in gulps smaller than 50 ml never starts the timer.
 
 At 15 l/min the sensor gives 90 pulses per second, so the time resolution is about 11 ms.
+
+## Sounds
+
+An optional buzzer on pin D10 gives three signals. Without a buzzer the pin stays unconnected and nothing else changes.
+
+| When | Sound |
+|---|---|
+| The device is ready after power on | one short beep of 60 ms |
+| The timer started | one long beep of 200 ms |
+| A run ended and its result was kept | two beeps of 120 ms with a gap of 120 ms |
+
+The start beep comes when the first series reaches 18 pulses, so about 0.2 seconds after the real start at full flow. The two beeps come 3 seconds after the last flow, when the result is final. A dropped run gives no sound.
+
+The buzzer has its own generator, so the firmware only switches the pin on and off. The wiring is in [wiring.md](wiring.md).
 
 ## Bluetooth interface
 
@@ -85,10 +99,10 @@ arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware/beer_bong_timer
 arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 firmware/beer_bong_timer
 ```
 
-The measurement rules and the result bytes have tests that run on a computer:
+The measurement rules, the result bytes and the sound patterns have tests that run on a computer:
 
 ```
-g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/beer_bong_timer/RunDetector.cpp firmware/beer_bong_timer/ResultPayload.cpp
+g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/beer_bong_timer/RunDetector.cpp firmware/beer_bong_timer/ResultPayload.cpp firmware/beer_bong_timer/SignalPattern.cpp
 /tmp/host_tests
 ```
 

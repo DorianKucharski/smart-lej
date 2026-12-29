@@ -6,6 +6,7 @@
 #include "ResultLink.h"
 #include "ResultPayload.h"
 #include "RunDetector.h"
+#include "SignalBuzzer.h"
 #include "TimerScreen.h"
 
 namespace {
@@ -29,6 +30,7 @@ void feedDetectorWithCapturedPulses() {
     const bool pulseOpenedRun = !runWasOpen && detector.runIsOpen;
     if (pulseOpenedRun) {
       playerOfOpenRun = bong::playerSetByPhone();
+      bong::soundSignal(bong::Signal::RunStarted, millis());
     }
     Serial.printf("pulse %lu\n", static_cast<unsigned long>(*pulseMs));
   }
@@ -52,6 +54,7 @@ void closeRunAfterQuietTime(uint32_t nowMs) {
   lastMeasuredRun = bong::MeasuredRun{runNumber, outcome.keptRun.durationMs,
                                       static_cast<uint16_t>(outcome.keptRun.volumeMl), playerOfOpenRun};
   keepRunForPhone(lastMeasuredRun);
+  bong::soundSignal(bong::Signal::RunWasKept, nowMs);
   Serial.printf("run %u %lu ms %u ml\n", static_cast<unsigned>(lastMeasuredRun.number),
                 static_cast<unsigned long>(lastMeasuredRun.durationMs), static_cast<unsigned>(lastMeasuredRun.volumeMl));
 }
@@ -90,15 +93,18 @@ void redrawScreenWhenContentChanged(uint32_t nowMs) {
 void setup() {
   Serial.begin(serialSpeed);
   Serial.setTxTimeoutMs(0);
+  bong::startSignalBuzzer();
   bong::startTimerScreen();
   bong::startResultLink();
   bong::startPulseCapture();
+  bong::soundSignal(bong::Signal::DeviceIsReady, millis());
 }
 
 void loop() {
   feedDetectorWithCapturedPulses();
   const uint32_t nowMs = millis();
   closeRunAfterQuietTime(nowMs);
+  bong::driveSignalBuzzer(nowMs);
   sendOldestKeptRunToPhone(nowMs);
   redrawScreenWhenContentChanged(nowMs);
   delay(1);

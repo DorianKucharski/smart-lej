@@ -45,6 +45,10 @@ CONTACT_HEAD_HEIGHT = 2.4
 CONTACT_HEAD_WIDTH = 5.6
 STEP_UP = (9.0, 20.5, 18.5, 27.5)
 LEVEL_CONVERTER = (11.0, 21.0, 28.0, 41.0)
+BUZZER_CENTRE = (16.5, 6.2)
+BUZZER_RADIUS = 6.0
+BUZZER_PIN_OFFSET = 3.25
+BUZZER_PIN_RADIUS = 0.7
 
 SENSOR_MIDDLE_ALONG = INNER_LENGTH / 2
 SENSOR_BODY_LENGTH = 44.0
@@ -384,6 +388,18 @@ def switch_on_plan():
     ]
 
 
+def buzzer_on_plan():
+    along, across = BUZZER_CENTRE
+    pins = [plan_circ(along, across + offset, BUZZER_PIN_RADIUS, 'p-pad') for offset in (-BUZZER_PIN_OFFSET, BUZZER_PIN_OFFSET)]
+    return [plan_circ(along, across, BUZZER_RADIUS, 'p-plastic o')] + pins
+
+
+def buzzer_callout(labels):
+    lead_y = plan_y(BUZZER_CENTRE[0])
+    buzzer_left = plan_x(BUZZER_CENTRE[1] - BUZZER_RADIUS)
+    return callout(labels['plan_buzzer'], 29.5, lead_y + 0.6, 'end', f'M30.1 {lead_y} H{buzzer_left - 0.3}')
+
+
 def cable_entry_on_plan():
     entry_along, entry_across = CABLE_ENTRY
     return [
@@ -456,6 +472,7 @@ def inside(labels):
     out.append(plan_text(86.8, 27.8, labels['plan_battery_tape'], 't-s muted', 'middle'))
     out += posts()
     out += switch_on_plan()
+    out += buzzer_on_plan()
     out += contacts_on_plan()
     out += lower_end_labels(labels)
     out += charging_wires(labels)
@@ -481,6 +498,7 @@ def inside(labels):
     out += callout(labels['plan_resistor'], 29.5, resistor_lead_y + 0.6, 'end', f'M30.1 {resistor_lead_y} H{plan_x(RESISTOR[2]) - 0.3}')
     out += cable_entry_callout(labels)
     out += callout(labels['plan_floor_post'], 29.5, 82.5, 'end', f'M30.1 81.9 H{plan_x(5.6) - 3.3}')
+    out += buzzer_callout(labels)
 
     out += callout(labels['plan_antenna_cable'], 92.6, 56.9, None, f'M92 56.3 H{plan_x(50.15) + 0.5}')
     out += callout(labels['plan_usb_port'], 92.6, 62.6, None, f'M92 62 H{plan_x(USB_PORT[3]) + 0.3}')
@@ -499,6 +517,7 @@ def bay(labels):
     out += display_on_plan(labels)
     out += posts()
     out += switch_on_plan()
+    out += buzzer_on_plan()
     out += contacts_on_plan()
     out += lower_end_labels(labels)
     out += cable_entry_on_plan()
@@ -507,7 +526,9 @@ def bay(labels):
     out.append(plan_rect(LEVEL_CONVERTER, 'p-board o', 0.4))
     out += [plan_text(16.6 - index * 1.8, 34.5, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_level_board'])]
     out += cable_entry_callout(labels)
-    out += callout(labels['bay_step_up'], 29.5, 101.2, 'end', f'M30.1 100.6 H{plan_x(STEP_UP[2]) - 0.3}')
+    out += buzzer_callout(labels)
+    step_up_lead_y = round(plan_y(STEP_UP[0]) - 0.7, 3)
+    out += callout(labels['bay_step_up'], 29.5, step_up_lead_y + 0.6, 'end', f'M30.1 {step_up_lead_y} H{plan_x(STEP_UP[2]) - 0.3}')
     out += callout(labels['bay_level'], 92.6, 101.2, None, f'M92 100.6 H{plan_x(LEVEL_CONVERTER[3]) + 0.3}')
     out += callout(labels['bay_switch'], 92.6, 123.2, None, f'M92 122.6 H78 L{plan_x(SWITCH_KNOB[1]) + 0.3} 120.6')
     return '\n'.join(out)
@@ -794,6 +815,8 @@ def plan_template(labels):
     window_y = plan_y(39.6)
     ribs_y = plan_y(29.6)
     switch_y = outer_bottom + 3.8
+    buzzer_y = plan_y(BUZZER_CENTRE[0])
+    buzzer_left = plan_x(BUZZER_CENTRE[1] - BUZZER_RADIUS)
     parts = (
         base_frame()
         + [rect(plan_x(INNER_WIDTH - 0.8), plan_y(ANTENNA[1]), 0.6, ANTENNA[1] - ANTENNA[0], 'antfill')]
@@ -801,6 +824,7 @@ def plan_template(labels):
         + [plan_rect(BATTERY, 'p-batt o', 1.5), plan_rect(BATTERY_TAB, 'batt-tab')]
         + posts()
         + switch_on_plan()
+        + buzzer_on_plan()
         + contacts_on_plan()
         + cable_entry_on_plan()
         + xiao_board()
@@ -827,6 +851,7 @@ def plan_template(labels):
         + sheet_callout(labels['sheet_plan_floor_post'], left_text, 'end', [(left_lead, floor_post_y), (plan_x(FLOOR_POSTS[2][1]) - 3.2, floor_post_y)])
         + sheet_callout(labels['sheet_plan_cable'], left_text, 'end', [(left_lead, cable_y), (plan_x(CABLE_ENTRY[1]) - CABLE_ENTRY_RADIUS - 0.1, cable_y)])
         + sheet_callout(labels['sheet_plan_contacts'], left_text, 'end', [(left_lead, nut_y), (plan_x(CONTACT_MINUS_ACROSS) - CONTACT_NUT_WIDTH / 2 - 0.1, nut_y)])
+        + sheet_callout(labels['sheet_plan_buzzer'], left_text, 'end', [(left_lead, buzzer_y), (buzzer_left - 0.3, buzzer_y)])
         + sheet_callout(labels['sheet_plan_usb'], right_text, None, [(right_lead, usb_y), (plan_x(USB_PORT[3]) + 0.3, usb_y)])
         + sheet_callout(labels['sheet_plan_antenna'], right_text, None, [(right_lead, antenna_y), (right_wall, antenna_y)])
         + sheet_callout(labels['sheet_plan_window'], right_text, None, [(right_lead, window_y), (plan_x(WINDOW[3]) + 0.3, window_y)])

@@ -3,7 +3,7 @@
     "page_language": "en",
     "page_title": "Beer bong timer build",
     "page_search_description": "Build drawings and a step by step guide for a hobby beer bong timer: a flow sensor, an ESP32 board, a display and a battery in a sealed box screwed onto the sensor. The page shows a wiring diagram, scale drawings and an A4 sheet of 1:1 templates for drilling the box. It also covers the seals, charging through two contacts and the build in seven stages. It looks like a technical drawing sheet, also known as an assembly guide or drilling templates.",
-    "top_text_01": "Electronic beer bong · build drawings · 2026-12-26",
+    "top_text_01": "Electronic beer bong · build drawings · 2026-12-29",
     "top_heading_01": "How the timer goes together",
     "top_text_02": "Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.",
     "device_heading_01": "The finished device",
@@ -34,7 +34,7 @@
     "wiring_label_11": "pull-up",
     "wiring_label_12": "3.3 V",
     "wiring_label_13": "pulses",
-    "wiring_caption_01": "<b>Figure 2.</b> Simple version, without the charging contacts. Figure 7 shows them. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.",
+    "wiring_caption_01": "<b>Figure 2.</b> Simple version, without the charging contacts and the buzzer. Figure 7 shows the contacts, and the table below lists the buzzer. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.",
     "wiring_column_01": "Wire",
     "wiring_column_02": "From",
     "wiring_column_03": "To",
@@ -149,7 +149,7 @@
     "templates_caption_01": "<b>Figure 8.</b> Preview of the template sheet. The screen does not keep the scale, only the printed PDF does. The solid black line is where you cut the paper, and the dashed grey line is an edge of the box. The red areas and crosses are places to drill and cut.",
     "templates_item_01": "Template 1, the floor from outside. It has the window of 24 x 13 mm and fourteen crosses for a 3 mm drill. The lower edge of the window is 29.2 mm from the edge of the floor.",
     "templates_item_02": "Template 2, the lid from inside. First you rub the sensor cover onto it with a pencil, then you put it into the lid. Such a rubbing fits the inner side of the lid, and on the outer side it would be mirrored.",
-    "templates_item_03": "Template 3, the inside of the base seen from the back. Do not cut it out. It shows the place of the display, the battery, the XIAO, the switch, the contacts, the cable and the antenna.",
+    "templates_item_03": "Template 3, the inside of the base seen from the back. Do not cut it out. It shows the place of the display, the battery, the XIAO, the switch, the contacts, the cable, the antenna and the optional buzzer.",
     "templates_item_04": "Template 4, the lower end wall from outside. The centres of the contact holes are 5.15 mm below the open rim of the base. The slot of the slider starts 9.4 mm below the rim.",
     "templates_item_05": "Template 5, the clear plate of 30 x 20 mm. Lay the acrylic on it and trace the shape.",
     "templates_text_03": "The sizes of the templates come from the Kradex drawing, and the box has a tolerance of 0.6 mm. Before you drill, hold the parts to the template on the box and check that they fit. The places of the sensor screws and of the cable hole come from your own sensor, not from the drawing.",
@@ -200,9 +200,9 @@
     "steps_step_29": "Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the lower end. Plug in your USB cable once to check that it fits.",
     "steps_step_30": "Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.",
     "steps_step_31": "Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily. Solder the 10 kΩ resistor between the yellow and the red wire.",
-    "steps_step_32": "Join the wires next to the XIAO. Sensor: red to <span class=\"mono\">3V3</span>, black to <span class=\"mono\">GND</span>, yellow to <span class=\"mono\">D1</span>. Display: <span class=\"mono\">VCC</span> to <span class=\"mono\">3V3</span>, <span class=\"mono\">GND</span> to <span class=\"mono\">GND</span>, <span class=\"mono\">SDA</span> to <span class=\"mono\">D4</span>, <span class=\"mono\">SCL</span> to <span class=\"mono\">D5</span>. Charging: the plus wire with the diode to <span class=\"mono\">5V</span>, the other contact to <span class=\"mono\">GND</span>.",
+    "steps_step_32": "Join the wires next to the XIAO. Sensor: red to <span class=\"mono\">3V3</span>, black to <span class=\"mono\">GND</span>, yellow to <span class=\"mono\">D1</span>. Display: <span class=\"mono\">VCC</span> to <span class=\"mono\">3V3</span>, <span class=\"mono\">GND</span> to <span class=\"mono\">GND</span>, <span class=\"mono\">SDA</span> to <span class=\"mono\">D4</span>, <span class=\"mono\">SCL</span> to <span class=\"mono\">D5</span>. Charging: the plus wire with the diode to <span class=\"mono\">5V</span>, the other contact to <span class=\"mono\">GND</span>. Buzzer, if fitted: plus to <span class=\"mono\">D10</span>, minus to <span class=\"mono\">GND</span>.",
     "steps_step_33": "Battery wires last. Black goes to the <span class=\"mono\">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class=\"mono\">BAT+</span>.",
-    "steps_step_34": "Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts.",
+    "steps_step_34": "Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts. With a buzzer you hear one short beep right after power on.",
     "steps_step_35": "Fold the spare cable onto the free part of the battery. Put the base on the lid and tighten the four screws evenly from the sensor side.",
     "steps_step_36": "Cut the hose above the valve, as low as the connectors allow. A piece of about 4 cm at the valve is enough.",
     "steps_step_37": "Push both hose ends onto the connectors. The arrow on the sensor must point down, towards the valve. If the hose goes on hard, hold its end in hot water for a minute.",
@@ -224,7 +224,13 @@
     "check_item_11": "Lid screws: their heads are about 22 mm from the centre line of the lid. A hose of 26 mm reaches 13 mm from it. Before you glue the lid, check that a screwdriver gets to all four past the connectors and the clamps.",
     "check_item_12": "Glue: the shop page says only that the sensor is plastic, and epoxy holds badly on some plastics. The screws are there for that reason. Without longer screws, use epoxy and one strap around the box and the sensor, beside the window.",
     "check_item_13": "Sensor and connectors: the sensor is drawn 44 mm long between its threads, and each nut 14 mm. Measure yours. The sensor must sit in the middle of the lid, so that both connectors stay free.",
-    "footer_text_01": "Sources: Kradex drawing of the Z76 box and Akyga data sheet of the battery. Seeed wiki, schematic of the XIAO ESP32-C3 and data sheet of its antenna. Pololu pages of the two converters and Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class=\"mono\">docs/wiring.md</span> and <span class=\"mono\">docs/parts.md</span> of the repository."
+    "footer_text_01": "Sources: Kradex drawing of the Z76 box and Akyga data sheet of the battery. Seeed wiki, schematic of the XIAO ESP32-C3 and data sheet of its antenna. Pololu pages of the two converters and Botland pages of the display, the switch and the sensor. The wiring rules, the bench tests and the parts list are in <span class=\"mono\">docs/wiring.md</span> and <span class=\"mono\">docs/parts.md</span> of the repository.",
+    "wiring_cell_25": "<span class=\"sw part\"></span>buzzer (optional)",
+    "wiring_cell_26": "buzzer plus, the longer leg",
+    "wiring_cell_27": "<span class=\"sw part\"></span>buzzer (optional)",
+    "wiring_cell_28": "buzzer minus",
+    "wiring_text_02": "The buzzer is optional. It must be a buzzer with its own generator, for 5 V. It hangs straight on pin <span class=\"mono\">D10</span>, without a transistor, so it gets 3.3 V and is quieter than at 5 V. It gives one short beep after power on, one long beep when the timer starts and two short beeps when the result is saved. Before soldering, hold it on the <span class=\"mono\">3V3</span> and <span class=\"mono\">GND</span> pads for a moment. If it stays silent, it will not work at 3.3 V.",
+    "steps_step_41": "Buzzer, if you fit one: take the sticker off its sound hole, if it has one. Solder one wire to each leg and mark the plus. Glue the buzzer with the sound hole against the floor, in the left corner of the free bay, with hot glue on the rim only. Template 3 shows the place. Do not drill a hole in the box for it."
   },
   "figures": {
     "hero_funnel": "Funnel",
@@ -451,6 +457,15 @@
       "Sizes from the Kradex",
       "drawing. The box has",
       "a tolerance of 0.6 mm."
+    ],
+    "plan_buzzer": [
+      "Buzzer (optional),",
+      "sound hole down"
+    ],
+    "sheet_plan_buzzer": [
+      "buzzer",
+      "(optional),",
+      "hole down"
     ]
   }
 }

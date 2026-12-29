@@ -183,6 +183,25 @@ Pin D2 then sees half of the battery voltage, at most 2.1 V. The two resistors t
 
 One case gives a wrong reading. With the switch off and a USB cable plugged in, the pads carry the voltage of the charger and not of the battery, so the display shows a full battery.
 
+## Optional: buzzer
+
+A small buzzer gives a sound when the device is ready, when the timer starts and when a result is saved. The signals are listed in [firmware-and-app.md](firmware-and-app.md). It must be a buzzer with its own generator, also called an active buzzer, made for 5 V.
+
+| From | To |
+|---|---|
+| Buzzer plus, the longer leg | XIAO D10 |
+| Buzzer minus | ground |
+
+The buzzer hangs straight on the pin, with no other part. The firmware sets the pin to its strongest drive for this. A buzzer of this size takes up to 30 mA at 5 V, by the data sheet of the common TMB12A05. On the pin it gets 3.3 V at most, so it takes less and is quieter. We did not measure the current of the buzzer in this build.
+
+Test the buzzer before soldering. Hold its longer leg on the 3V3 pin and the other leg on GND. If it stays silent, it does not work at 3.3 V and needs the transistor described below.
+
+The buzzer sits on the floor of the base, in the left corner of the lower bay. Its middle is 16.5 mm from the lower end wall and 6 mm from the left wall. Take the sticker off the sound hole, if there is one. Glue the buzzer with the sound hole against the floor, with hot glue on the rim only. The floor is the front of the device, so the sound leaves to the front. Do not drill a hole for it, because every hole is one more seal. The closed box damps the sound, and we did not test how loud it is.
+
+A louder way needs one small NPN transistor, for example a BC547, and a 1 kOhm resistor. The buzzer plus goes to the BAT+ pad and the buzzer minus to the collector. The emitter goes to ground, and the base goes through the resistor to D10. The buzzer then gets the battery voltage, 3.0 to 4.2 V, and the pin carries about 3 mA. The legs of transistors differ, so check the data sheet of yours.
+
+A voltage regulator like the 7805 cannot replace the transistor. It is not a switch, and it needs about 7 V at its input to make 5 V.
+
 ## Things to watch
 
 - The battery pads on the back of the XIAO are small. Use thin wire and fix it with a drop of glue, so a pull on the wire does not tear the pad off.

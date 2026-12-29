@@ -367,7 +367,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-26</p>
+  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-29</p>
   <h1>Jak złożyć stoper</h1>
   <p class="lead">Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko jest przyklejone i przykręcone do czujnika przepływu, a przechodzi przez nie tylko kabel czujnika. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w dolnej ściance czołowej. Rysunki pokazują wersję prostą, z czujnikiem przepływu zasilanym napięciem 3,3 V. Wszystkie wymiary są w milimetrach.</p>
 </header>
@@ -545,7 +545,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="572" y="470">impulsy</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 2.</b> Wersja prosta, bez styków ładowania. Styki pokazuje rysunek 7. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
+    <figcaption><b>Rysunek 2.</b> Wersja prosta, bez styków ładowania i bez brzęczyka. Styki pokazuje rysunek 7, a brzęczyk tabela poniżej. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -565,9 +565,12 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <tr><td><span class="sw black"></span>czarny</td><td>drugi styk ładowania</td><td><span class="mono">GND</span></td></tr>
         <tr><td><span class="sw part"></span>10 kΩ</td><td>żółty przewód czujnika</td><td>czerwony przewód czujnika, czyli to samo co <span class="mono">D1</span> do <span class="mono">3V3</span></td></tr>
         <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>opcjonalny pomiar akumulatora: pole <span class="mono">BAT+</span> do <span class="mono">D2</span></td><td><span class="mono">D2</span> do <span class="mono">GND</span></td></tr>
+        <tr><td><span class="sw part"></span>brzęczyk (opcja)</td><td>plus brzęczyka, dłuższa nóżka</td><td><span class="mono">D10</span></td></tr>
+        <tr><td><span class="sw part"></span>brzęczyk (opcja)</td><td>minus brzęczyka</td><td><span class="mono">GND</span></td></tr>
       </tbody>
     </table>
   </div>
+  <p>Brzęczyk jest opcją. Musi to być brzęczyk z generatorem, na 5 V. Wisi wprost na pinie <span class="mono">D10</span>, bez tranzystora, więc dostaje 3,3 V i gra ciszej niż przy 5 V. Daje krótki sygnał po włączeniu, długi przy starcie pomiaru i dwa krótkie, gdy wynik jest zapisany. Przed lutowaniem przyłóż go na chwilę do pól <span class="mono">3V3</span> i <span class="mono">GND</span>. Jeśli milczy, na 3,3 V nie zadziała.</p>
 
   <figure class="fig">
     <div class="sheet mid narrow">
@@ -682,6 +685,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <circle class="p-floor o" cx="831" cy="171" r="17"/>
 <rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
 <rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<circle class="p-plastic o" cx="393.5" cy="1001" r="60"/>
+<circle class="p-pad" cx="361" cy="1001" r="7"/>
+<circle class="p-pad" cx="426" cy="1001" r="7"/>
 <rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
 <rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
 <rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
@@ -756,6 +762,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <path class="lead" d="M301 819 H354.5"/>
 <text x="295" y="825" text-anchor="end">Słupek w dnie, zostaje</text>
 <text x="295" y="848" text-anchor="end">(cztery)</text>
+<path class="lead" d="M301 1001 H330.5"/>
+<text x="295" y="1007" text-anchor="end">Brzęczyk (opcja),</text>
+<text x="295" y="1030" text-anchor="end">otworem do dna</text>
 <path class="lead" d="M920 563 H838"/>
 <text x="926" y="569">Kabel anteny</text>
 <path class="lead" d="M920 620 H657"/>
@@ -934,6 +943,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <circle class="p-floor o" cx="831" cy="171" r="17"/>
 <rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
 <rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<circle class="p-plastic o" cx="393.5" cy="1001" r="60"/>
+<circle class="p-pad" cx="361" cy="1001" r="7"/>
+<circle class="p-pad" cx="426" cy="1001" r="7"/>
 <rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
 <rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
 <rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
@@ -957,10 +969,13 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="295" y="718" text-anchor="end">tu przez wieko. Około</text>
 <text x="295" y="741" text-anchor="end">8 cm leży zwinięte</text>
 <text x="295" y="764" text-anchor="end">na akumulatorze</text>
-<path class="lead" d="M301 1006 H513.5"/>
-<text x="295" y="1012" text-anchor="end">Przetwornica step-up,</text>
-<text x="295" y="1035" text-anchor="end">9 x 11,5, płasko</text>
-<text x="295" y="1058" text-anchor="end">na dnie</text>
+<path class="lead" d="M301 1001 H330.5"/>
+<text x="295" y="1007" text-anchor="end">Brzęczyk (opcja),</text>
+<text x="295" y="1030" text-anchor="end">otworem do dna</text>
+<path class="lead" d="M301 1069 H513.5"/>
+<text x="295" y="1075" text-anchor="end">Przetwornica step-up,</text>
+<text x="295" y="1098" text-anchor="end">9 x 11,5, płasko</text>
+<text x="295" y="1121" text-anchor="end">na dnie</text>
 <path class="lead" d="M920 1006 H744.5"/>
 <text x="926" y="1012">Konwerter poziomów,</text>
 <text x="926" y="1035">13 x 10, płasko na dnie</text>
@@ -1169,6 +1184,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <circle class="p-floor o" cx="831" cy="171" r="17"/>
 <rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
 <rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<circle class="p-plastic o" cx="393.5" cy="1001" r="60"/>
+<circle class="p-pad" cx="361" cy="1001" r="7"/>
+<circle class="p-pad" cx="426" cy="1001" r="7"/>
 <rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
 <rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
 <rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
@@ -1217,6 +1235,10 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="293" y="736" text-anchor="end">przez wieko</text>
 <path class="lead" d="M300 1238 L453 1238"/>
 <text x="293" y="1249" text-anchor="end">styki ładowania</text>
+<path class="lead" d="M300 1001 L330.5 1001"/>
+<text x="293" y="1012" text-anchor="end">brzęczyk</text>
+<text x="293" y="1056" text-anchor="end">(opcja),</text>
+<text x="293" y="1100" text-anchor="end">otworem do dna</text>
 <path class="lead" d="M920 616 L657 616"/>
 <text x="926" y="627">port USB</text>
 <path class="lead" d="M920 700 L889 700"/>
@@ -1279,7 +1301,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
   <ul class="checks">
     <li>Szablon 1, dno od zewnątrz. Ma okienko 24 x 13 mm i czternaście krzyżyków pod wiertło 3 mm. Dolna krawędź okienka jest 29,2 mm od krawędzi dna.</li>
     <li>Szablon 2, wieko od środka. Najpierw odbijasz na nim ołówkiem pokrywkę czujnika, potem wkładasz go w wieko. Taka odbitka pasuje do wewnętrznej strony wieka, a na zewnętrznej byłaby lustrzana.</li>
-    <li>Szablon 3, wnętrze korpusu w widoku od tyłu. Nie wycinaj go. Pokazuje miejsce wyświetlacza, akumulatora, płytki XIAO, przełącznika, styków, kabla i anteny.</li>
+    <li>Szablon 3, wnętrze korpusu w widoku od tyłu. Nie wycinaj go. Pokazuje miejsce wyświetlacza, akumulatora, płytki XIAO, przełącznika, styków, kabla, anteny i opcjonalnego brzęczyka.</li>
     <li>Szablon 4, dolna ścianka czołowa od zewnątrz. Środki otworów na styki są 5,15 mm pod otwartą krawędzią korpusu, a szczelina suwaka zaczyna się 9,4 mm pod nią.</li>
     <li>Szablon 5, przezroczysta płytka 30 x 20 mm. Połóż na nim pleksi i odrysuj kształt.</li>
   </ul>
@@ -1336,6 +1358,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <li><span>Przełącznik: przylutuj dwa przewody, do środkowego pinu i do jednego skrajnego. Posmaruj suwak odrobiną wazeliny, przełóż go przez szczelinę i osadź przełącznik w kleju epoksydowym.</span></li>
       <li><span>Styki ładowania: przełóż każdą śrubę przez jej otwór od środka, z odizolowanym końcem przewodu zaciśniętym pod łbem. Uszczelnij otwór silikonem i dokręć na zewnątrz podkładkę i nakrętkę. Nakrętka kołpakowa na wierzchu zakrywa ostry koniec. Oznacz styk plusowy czerwoną farbą. Wlutuj diodę w przewód plusowy, paskiem w stronę płytki XIAO.</span></li>
       <li><span>XIAO: przylutuj po jednym przewodzie do pól <span class="mono">BAT+</span> i <span class="mono">BAT-</span> na spodzie i unieruchom oba kroplą kleju.</span></li>
+      <li><span>Brzęczyk, jeśli go montujesz: zdejmij naklejkę z otworu, jeśli ją ma. Przylutuj po jednym przewodzie do każdej nóżki i zaznacz plus. Przyklej brzęczyk otworem do dna, w lewym rogu wolnej komory, klejem na gorąco tylko na obrzeżu. Miejsce pokazuje szablon 3. Nie wierć dla niego otworu w obudowie.</span></li>
       <li><span>Akumulator: przyklej go do dna taśmą dwustronną, między górnymi słupkami na wkręty, przewodami w stronę wyświetlacza.</span></li>
       <li><span>Przyklej płytkę XIAO do akumulatora dwoma paskami taśmy piankowej, z przewodami akumulatora między paskami. Port USB jest skierowany do dolnego końca. Włóż raz swój kabel USB i sprawdź, czy pasuje.</span></li>
       <li><span>Antena: wepnij jej kabel w gniazdo na płytce XIAO i przyklej antenę do prawej ścianki bocznej.</span></li>
@@ -1345,9 +1368,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <p class="caution">Przewody akumulatora tnij i lutuj pojedynczo. Akumulator jest zawsze pod napięciem, a dwa gołe końce, które się zetkną, to zwarcie.</p>
     <ol class="steps">
       <li><span>Kabel czujnika: połóż korpus obok wieka, bo kabel jest krótki. Utnij wtyczkę i zostaw w obudowie około 8 cm kabla. Zdejmij zewnętrzną izolację, jeśli kabel ją ma, żeby trzy przewody łatwo się układały. Przylutuj rezystor 10 kΩ między przewód żółty a czerwony.</span></li>
-      <li><span>Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class="mono">3V3</span>, czarny do <span class="mono">GND</span>, żółty do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">VCC</span> do <span class="mono">3V3</span>, <span class="mono">GND</span> do <span class="mono">GND</span>, <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>.</span></li>
+      <li><span>Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class="mono">3V3</span>, czarny do <span class="mono">GND</span>, żółty do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">VCC</span> do <span class="mono">3V3</span>, <span class="mono">GND</span> do <span class="mono">GND</span>, <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>. Brzęczyk, jeśli jest: plus do <span class="mono">D10</span>, minus do <span class="mono">GND</span>.</span></li>
       <li><span>Przewody akumulatora na końcu. Czarny idzie do przewodu <span class="mono">BAT-</span>. Czerwony idzie do przełącznika, a drugi przewód przełącznika wraca wzdłuż prawej ścianki do <span class="mono">BAT+</span>.</span></li>
-      <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza.</span></li>
+      <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza. Z brzęczykiem usłyszysz krótki sygnał zaraz po włączeniu.</span></li>
     </ol>
     <h3>Etap 7. Zamknięcie obudowy i składanie leja</h3>
     <p class="need">Potrzebne: śrubokręt, dwie opaski ślimakowe i ostry nóż do węża.</p>

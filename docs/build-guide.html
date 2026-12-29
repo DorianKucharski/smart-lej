@@ -367,7 +367,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-26</p>
+  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-29</p>
   <h1>How the timer goes together</h1>
   <p class="lead">Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
 </header>
@@ -545,7 +545,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="572" y="470">pulses</text>
       </svg>
     </div>
-    <figcaption><b>Figure 2.</b> Simple version, without the charging contacts. Figure 7 shows them. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.</figcaption>
+    <figcaption><b>Figure 2.</b> Simple version, without the charging contacts and the buzzer. Figure 7 shows the contacts, and the table below lists the buzzer. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -565,9 +565,12 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <tr><td><span class="sw black"></span>black</td><td>other charging contact</td><td><span class="mono">GND</span></td></tr>
         <tr><td><span class="sw part"></span>10 kΩ</td><td>yellow sensor wire</td><td>red sensor wire, which is the same as <span class="mono">D1</span> to <span class="mono">3V3</span></td></tr>
         <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>optional battery level: <span class="mono">BAT+</span> pad to <span class="mono">D2</span></td><td><span class="mono">D2</span> to <span class="mono">GND</span></td></tr>
+        <tr><td><span class="sw part"></span>buzzer (optional)</td><td>buzzer plus, the longer leg</td><td><span class="mono">D10</span></td></tr>
+        <tr><td><span class="sw part"></span>buzzer (optional)</td><td>buzzer minus</td><td><span class="mono">GND</span></td></tr>
       </tbody>
     </table>
   </div>
+  <p>The buzzer is optional. It must be a buzzer with its own generator, for 5 V. It hangs straight on pin <span class="mono">D10</span>, without a transistor, so it gets 3.3 V and is quieter than at 5 V. It gives one short beep after power on, one long beep when the timer starts and two short beeps when the result is saved. Before soldering, hold it on the <span class="mono">3V3</span> and <span class="mono">GND</span> pads for a moment. If it stays silent, it will not work at 3.3 V.</p>
 
   <figure class="fig">
     <div class="sheet mid narrow">
@@ -682,6 +685,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <circle class="p-floor o" cx="831" cy="171" r="17"/>
 <rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
 <rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<circle class="p-plastic o" cx="393.5" cy="1001" r="60"/>
+<circle class="p-pad" cx="361" cy="1001" r="7"/>
+<circle class="p-pad" cx="426" cy="1001" r="7"/>
 <rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
 <rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
 <rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
@@ -755,6 +761,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="295" y="764" text-anchor="end">on the battery</text>
 <path class="lead" d="M301 819 H354.5"/>
 <text x="295" y="825" text-anchor="end">Floor post, stays (four)</text>
+<path class="lead" d="M301 1001 H330.5"/>
+<text x="295" y="1007" text-anchor="end">Buzzer (optional),</text>
+<text x="295" y="1030" text-anchor="end">sound hole down</text>
 <path class="lead" d="M920 563 H838"/>
 <text x="926" y="569">Antenna cable</text>
 <path class="lead" d="M920 620 H657"/>
@@ -932,6 +941,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <circle class="p-floor o" cx="831" cy="171" r="17"/>
 <rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
 <rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<circle class="p-plastic o" cx="393.5" cy="1001" r="60"/>
+<circle class="p-pad" cx="361" cy="1001" r="7"/>
+<circle class="p-pad" cx="426" cy="1001" r="7"/>
 <rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
 <rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
 <rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
@@ -955,10 +967,13 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="295" y="718" text-anchor="end">through the lid here.</text>
 <text x="295" y="741" text-anchor="end">About 8 cm lies folded</text>
 <text x="295" y="764" text-anchor="end">on the battery</text>
-<path class="lead" d="M301 1006 H513.5"/>
-<text x="295" y="1012" text-anchor="end">Step-up converter,</text>
-<text x="295" y="1035" text-anchor="end">9 x 11.5, flat on</text>
-<text x="295" y="1058" text-anchor="end">the floor</text>
+<path class="lead" d="M301 1001 H330.5"/>
+<text x="295" y="1007" text-anchor="end">Buzzer (optional),</text>
+<text x="295" y="1030" text-anchor="end">sound hole down</text>
+<path class="lead" d="M301 1069 H513.5"/>
+<text x="295" y="1075" text-anchor="end">Step-up converter,</text>
+<text x="295" y="1098" text-anchor="end">9 x 11.5, flat on</text>
+<text x="295" y="1121" text-anchor="end">the floor</text>
 <path class="lead" d="M920 1006 H744.5"/>
 <text x="926" y="1012">Level converter, 13 x 10,</text>
 <text x="926" y="1035">flat on the floor</text>
@@ -1167,6 +1182,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <circle class="p-floor o" cx="831" cy="171" r="17"/>
 <rect class="p-light o" x="691.5" y="1101" width="100" height="65" rx="3"/>
 <rect class="knob o" x="726.5" y="1166" width="30" height="37" rx="3"/>
+<circle class="p-plastic o" cx="393.5" cy="1001" r="60"/>
+<circle class="p-pad" cx="361" cy="1001" r="7"/>
+<circle class="p-pad" cx="426" cy="1001" r="7"/>
 <rect class="p-metal o" x="454" y="1188" width="55" height="95" rx="16"/>
 <rect class="p-metal" x="466.5" y="1166" width="30" height="22"/>
 <rect class="p-metal o" x="453.5" y="1142" width="56" height="24" rx="6"/>
@@ -1215,6 +1233,10 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="293" y="736" text-anchor="end">through the lid</text>
 <path class="lead" d="M300 1238 L453 1238"/>
 <text x="293" y="1249" text-anchor="end">charging contacts</text>
+<path class="lead" d="M300 1001 L330.5 1001"/>
+<text x="293" y="1012" text-anchor="end">buzzer</text>
+<text x="293" y="1056" text-anchor="end">(optional),</text>
+<text x="293" y="1100" text-anchor="end">hole down</text>
 <path class="lead" d="M920 616 L657 616"/>
 <text x="926" y="627">USB port</text>
 <path class="lead" d="M920 700 L889 700"/>
@@ -1277,7 +1299,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
   <ul class="checks">
     <li>Template 1, the floor from outside. It has the window of 24 x 13 mm and fourteen crosses for a 3 mm drill. The lower edge of the window is 29.2 mm from the edge of the floor.</li>
     <li>Template 2, the lid from inside. First you rub the sensor cover onto it with a pencil, then you put it into the lid. Such a rubbing fits the inner side of the lid, and on the outer side it would be mirrored.</li>
-    <li>Template 3, the inside of the base seen from the back. Do not cut it out. It shows the place of the display, the battery, the XIAO, the switch, the contacts, the cable and the antenna.</li>
+    <li>Template 3, the inside of the base seen from the back. Do not cut it out. It shows the place of the display, the battery, the XIAO, the switch, the contacts, the cable, the antenna and the optional buzzer.</li>
     <li>Template 4, the lower end wall from outside. The centres of the contact holes are 5.15 mm below the open rim of the base. The slot of the slider starts 9.4 mm below the rim.</li>
     <li>Template 5, the clear plate of 30 x 20 mm. Lay the acrylic on it and trace the shape.</li>
   </ul>
@@ -1334,6 +1356,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <li><span>Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.</span></li>
       <li><span>Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.</span></li>
       <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue.</span></li>
+      <li><span>Buzzer, if you fit one: take the sticker off its sound hole, if it has one. Solder one wire to each leg and mark the plus. Glue the buzzer with the sound hole against the floor, in the left corner of the free bay, with hot glue on the rim only. Template 3 shows the place. Do not drill a hole in the box for it.</span></li>
       <li><span>Battery: stick it to the floor with double-sided tape, between the upper screw posts, with its wires towards the display.</span></li>
       <li><span>Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the lower end. Plug in your USB cable once to check that it fits.</span></li>
       <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.</span></li>
@@ -1343,9 +1366,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <p class="caution">Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.</p>
     <ol class="steps">
       <li><span>Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily. Solder the 10 kΩ resistor between the yellow and the red wire.</span></li>
-      <li><span>Join the wires next to the XIAO. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>.</span></li>
+      <li><span>Join the wires next to the XIAO. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>. Buzzer, if fitted: plus to <span class="mono">D10</span>, minus to <span class="mono">GND</span>.</span></li>
       <li><span>Battery wires last. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class="mono">BAT+</span>.</span></li>
-      <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts.</span></li>
+      <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts. With a buzzer you hear one short beep right after power on.</span></li>
     </ol>
     <h3>Stage 7. Closing the box and building the bong</h3>
     <p class="need">You need a screwdriver, the two worm clamps and a sharp knife for the hose.</p>

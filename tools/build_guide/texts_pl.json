@@ -3,7 +3,7 @@
     "page_language": "pl",
     "page_title": "Budowa stopera do beer bonga",
     "page_search_description": "Rysunki montażowe i instrukcja krok po kroku hobbystycznego stopera do beer bonga: czujnik przepływu, płytka ESP32, wyświetlacz i akumulator w szczelnej obudowie przykręconej do czujnika. Strona pokazuje schemat połączeń, rysunki w skali i arkusz A4 z szablonami 1:1 do wiercenia obudowy. Opisuje też uszczelnienie, ładowanie przez dwa styki i budowę w siedmiu etapach. Wygląda jak arkusz rysunku technicznego, inne nazwy to instrukcja montażu i szablony wiercenia.",
-    "top_text_01": "Elektroniczny beer bong · rysunki montażowe · 2026-12-26",
+    "top_text_01": "Elektroniczny beer bong · rysunki montażowe · 2026-12-29",
     "top_heading_01": "Jak złożyć stoper",
     "top_text_02": "Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko jest przyklejone i przykręcone do czujnika przepływu, a przechodzi przez nie tylko kabel czujnika. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w dolnej ściance czołowej. Rysunki pokazują wersję prostą, z czujnikiem przepływu zasilanym napięciem 3,3 V. Wszystkie wymiary są w milimetrach.",
     "device_heading_01": "Gotowe urządzenie",
@@ -34,7 +34,7 @@
     "wiring_label_11": "podciąganie",
     "wiring_label_12": "3,3 V",
     "wiring_label_13": "impulsy",
-    "wiring_caption_01": "<b>Rysunek 2.</b> Wersja prosta, bez styków ładowania. Styki pokazuje rysunek 7. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.",
+    "wiring_caption_01": "<b>Rysunek 2.</b> Wersja prosta, bez styków ładowania i bez brzęczyka. Styki pokazuje rysunek 7, a brzęczyk tabela poniżej. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.",
     "wiring_column_01": "Przewód",
     "wiring_column_02": "Skąd",
     "wiring_column_03": "Dokąd",
@@ -149,7 +149,7 @@
     "templates_caption_01": "<b>Rysunek 8.</b> Podgląd arkusza szablonów. Ekran nie trzyma skali, trzyma ją dopiero wydruk pliku PDF. Czarna linia ciągła to linia cięcia papieru, a szara przerywana to krawędź obudowy. Czerwone pola i krzyżyki to miejsca do wiercenia i wycinania.",
     "templates_item_01": "Szablon 1, dno od zewnątrz. Ma okienko 24 x 13 mm i czternaście krzyżyków pod wiertło 3 mm. Dolna krawędź okienka jest 29,2 mm od krawędzi dna.",
     "templates_item_02": "Szablon 2, wieko od środka. Najpierw odbijasz na nim ołówkiem pokrywkę czujnika, potem wkładasz go w wieko. Taka odbitka pasuje do wewnętrznej strony wieka, a na zewnętrznej byłaby lustrzana.",
-    "templates_item_03": "Szablon 3, wnętrze korpusu w widoku od tyłu. Nie wycinaj go. Pokazuje miejsce wyświetlacza, akumulatora, płytki XIAO, przełącznika, styków, kabla i anteny.",
+    "templates_item_03": "Szablon 3, wnętrze korpusu w widoku od tyłu. Nie wycinaj go. Pokazuje miejsce wyświetlacza, akumulatora, płytki XIAO, przełącznika, styków, kabla, anteny i opcjonalnego brzęczyka.",
     "templates_item_04": "Szablon 4, dolna ścianka czołowa od zewnątrz. Środki otworów na styki są 5,15 mm pod otwartą krawędzią korpusu, a szczelina suwaka zaczyna się 9,4 mm pod nią.",
     "templates_item_05": "Szablon 5, przezroczysta płytka 30 x 20 mm. Połóż na nim pleksi i odrysuj kształt.",
     "templates_text_03": "Wymiary szablonów pochodzą z rysunku Kradex, a obudowa ma tolerancję 0,6 mm. Zanim zaczniesz wiercić, przyłóż części do szablonu na obudowie i sprawdź, czy pasują. Miejsca wkrętów czujnika i otworu na kabel bierzesz z własnego czujnika, nie z rysunku.",
@@ -200,9 +200,9 @@
     "steps_step_29": "Przyklej płytkę XIAO do akumulatora dwoma paskami taśmy piankowej, z przewodami akumulatora między paskami. Port USB jest skierowany do dolnego końca. Włóż raz swój kabel USB i sprawdź, czy pasuje.",
     "steps_step_30": "Antena: wepnij jej kabel w gniazdo na płytce XIAO i przyklej antenę do prawej ścianki bocznej.",
     "steps_step_31": "Kabel czujnika: połóż korpus obok wieka, bo kabel jest krótki. Utnij wtyczkę i zostaw w obudowie około 8 cm kabla. Zdejmij zewnętrzną izolację, jeśli kabel ją ma, żeby trzy przewody łatwo się układały. Przylutuj rezystor 10 kΩ między przewód żółty a czerwony.",
-    "steps_step_32": "Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class=\"mono\">3V3</span>, czarny do <span class=\"mono\">GND</span>, żółty do <span class=\"mono\">D1</span>. Wyświetlacz: <span class=\"mono\">VCC</span> do <span class=\"mono\">3V3</span>, <span class=\"mono\">GND</span> do <span class=\"mono\">GND</span>, <span class=\"mono\">SDA</span> do <span class=\"mono\">D4</span>, <span class=\"mono\">SCL</span> do <span class=\"mono\">D5</span>. Ładowanie: przewód plusowy z diodą do <span class=\"mono\">5V</span>, drugi styk do <span class=\"mono\">GND</span>.",
+    "steps_step_32": "Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class=\"mono\">3V3</span>, czarny do <span class=\"mono\">GND</span>, żółty do <span class=\"mono\">D1</span>. Wyświetlacz: <span class=\"mono\">VCC</span> do <span class=\"mono\">3V3</span>, <span class=\"mono\">GND</span> do <span class=\"mono\">GND</span>, <span class=\"mono\">SDA</span> do <span class=\"mono\">D4</span>, <span class=\"mono\">SCL</span> do <span class=\"mono\">D5</span>. Ładowanie: przewód plusowy z diodą do <span class=\"mono\">5V</span>, drugi styk do <span class=\"mono\">GND</span>. Brzęczyk, jeśli jest: plus do <span class=\"mono\">D10</span>, minus do <span class=\"mono\">GND</span>.",
     "steps_step_33": "Przewody akumulatora na końcu. Czarny idzie do przewodu <span class=\"mono\">BAT-</span>. Czerwony idzie do przełącznika, a drugi przewód przełącznika wraca wzdłuż prawej ścianki do <span class=\"mono\">BAT+</span>.",
-    "steps_step_34": "Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza.",
+    "steps_step_34": "Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza. Z brzęczykiem usłyszysz krótki sygnał zaraz po włączeniu.",
     "steps_step_35": "Ułóż zapas kabla na wolnej części akumulatora. Przyłóż korpus do wieka i dokręć równo cztery wkręty od strony czujnika.",
     "steps_step_36": "Przetnij wąż nad zaworem, tak nisko, jak pozwalają złączki. Przy zaworze wystarcza kawałek około 4 cm.",
     "steps_step_37": "Wciśnij oba końce węża na złączki. Strzałka na czujniku musi pokazywać w dół, w stronę zaworu. Jeśli wąż wchodzi ciężko, zanurz jego koniec na minutę w gorącej wodzie.",
@@ -224,7 +224,13 @@
     "check_item_11": "Wkręty wieka: ich łby są około 22 mm od osi wieka, a wąż o średnicy 26 mm sięga 13 mm od niej. Zanim przykleisz wieko, sprawdź, czy śrubokręt dochodzi do wszystkich czterech obok złączek i opasek.",
     "check_item_12": "Klej: strona sklepu podaje tylko, że czujnik jest z plastiku, a klej epoksydowy słabo trzyma się niektórych plastików. Dlatego są też wkręty. Bez dłuższych wkrętów użyj kleju epoksydowego i jednej opaski wokół obudowy i czujnika, obok okienka.",
     "check_item_13": "Czujnik i złączki: czujnik jest narysowany jako długi na 44 mm między gwintami, a każda nakrętka na 14 mm. Zmierz swoje. Czujnik musi siedzieć na środku wieka, żeby obie złączki zostały wolne.",
-    "footer_text_01": "Źródła: rysunek Kradex obudowy Z76, wiki i schemat Seeed płytki XIAO ESP32-C3, karta katalogowa Seeed anteny XIAO ESP32C3 i karta katalogowa Akyga akumulatora. Dalej strony Pololu przetwornicy i konwertera poziomów oraz strony Botland wyświetlacza, przełącznika i czujnika. Zasady połączeń, testy na biurku i lista części są w plikach <span class=\"mono\">docs/wiring.md</span> i <span class=\"mono\">docs/parts.md</span> w repozytorium."
+    "footer_text_01": "Źródła: rysunek Kradex obudowy Z76, wiki i schemat Seeed płytki XIAO ESP32-C3, karta katalogowa Seeed anteny XIAO ESP32C3 i karta katalogowa Akyga akumulatora. Dalej strony Pololu przetwornicy i konwertera poziomów oraz strony Botland wyświetlacza, przełącznika i czujnika. Zasady połączeń, testy na biurku i lista części są w plikach <span class=\"mono\">docs/wiring.md</span> i <span class=\"mono\">docs/parts.md</span> w repozytorium.",
+    "wiring_cell_25": "<span class=\"sw part\"></span>brzęczyk (opcja)",
+    "wiring_cell_26": "plus brzęczyka, dłuższa nóżka",
+    "wiring_cell_27": "<span class=\"sw part\"></span>brzęczyk (opcja)",
+    "wiring_cell_28": "minus brzęczyka",
+    "wiring_text_02": "Brzęczyk jest opcją. Musi to być brzęczyk z generatorem, na 5 V. Wisi wprost na pinie <span class=\"mono\">D10</span>, bez tranzystora, więc dostaje 3,3 V i gra ciszej niż przy 5 V. Daje krótki sygnał po włączeniu, długi przy starcie pomiaru i dwa krótkie, gdy wynik jest zapisany. Przed lutowaniem przyłóż go na chwilę do pól <span class=\"mono\">3V3</span> i <span class=\"mono\">GND</span>. Jeśli milczy, na 3,3 V nie zadziała.",
+    "steps_step_41": "Brzęczyk, jeśli go montujesz: zdejmij naklejkę z otworu, jeśli ją ma. Przylutuj po jednym przewodzie do każdej nóżki i zaznacz plus. Przyklej brzęczyk otworem do dna, w lewym rogu wolnej komory, klejem na gorąco tylko na obrzeżu. Miejsce pokazuje szablon 3. Nie wierć dla niego otworu w obudowie."
   },
   "figures": {
     "hero_funnel": "Lejek",
@@ -453,6 +459,15 @@
       "Wymiary z rysunku",
       "Kradex. Obudowa ma",
       "tolerancję 0,6 mm."
+    ],
+    "plan_buzzer": [
+      "Brzęczyk (opcja),",
+      "otworem do dna"
+    ],
+    "sheet_plan_buzzer": [
+      "brzęczyk",
+      "(opcja),",
+      "otworem do dna"
     ]
   }
 }
