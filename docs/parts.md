@@ -62,7 +62,7 @@ These were not checked in any shop and are not in the totals. Any DIY store has 
 - two crocodile clips and any old USB cable: the charging cable
 - a Schottky diode, for example 1N5819: needed only if the battery does not get full with the 1N4007. The Botland search shows no single Schottky diode.
 
-## Optional part at hand
+## Part at hand
 
 - an active buzzer for 5 V, through-hole, about 12 mm wide: gives the sounds described in [wiring.md](wiring.md). The owner had one, so it was not bought and is not in the totals.
 

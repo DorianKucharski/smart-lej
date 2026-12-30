@@ -34,7 +34,7 @@ At 15 l/min the sensor gives about 80 pulses per second, so the time resolution 
 
 ## Sounds
 
-An optional buzzer on pin D10 gives three signals. Without a buzzer the pin stays unconnected and nothing else changes.
+The buzzer on pin D10 gives three signals.
 
 | When | Sound |
 |---|---|
