@@ -26,6 +26,8 @@ The sensor is made for 3.5 V or more. The XIAO gives 3.3 V. If the sensor works 
 
 If the test is passed, build the simple version below, without the diode. If one run fails, build the 5 V version.
 
+Result on 2026-12-30: the sensor worked at 3.3 V and gave no pulses with the diode, at about 2.6 V. So the device is built in the 5 V version. The numbers are in [decisions.md](decisions.md).
+
 ## Mechanical part
 
 1. Cut the hose as close above the valve as the connectors allow. A piece of about 4 cm is enough for the two hose ends. When the funnel is filled, the beer that fills the space between the sensor and the valve flows through the sensor. Each centimetre of hose holds 2.8 ml, which is one pulse. The lower half of the sensor, the connector and the valve hold some more, and we do not know how much. The firmware starts the timer only on a series of at least 18 pulses. After the build, fill the funnel a few times and read the pulse count. If it comes close to 18, raise the start limit in the firmware to at least one and a half times the highest count.

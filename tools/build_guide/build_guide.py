@@ -33,7 +33,6 @@ SWITCH_KNOB = (39.5, 42.5)
 CABLE_ENTRY = (48.5, 5.5)
 CABLE_ENTRY_RADIUS = 2.0
 CABLE_FAN_OUT = (50.5, 8.2)
-RESISTOR = (56.6, 59.2, 10.15, 11.95)
 ANTENNA = (9.5, 49.5)
 CONTACT_MINUS_ACROSS = 15.0
 CONTACT_PLUS_ACROSS = 26.0
@@ -376,7 +375,7 @@ def charging_wires(labels):
         plan_line([(diode_along, diode_from), (diode_along, 16.5), (10, 13.3), (five_volt_along, 13.3), (five_volt_along, left_pad_across - 0.7)], 'wire w-red'),
         rect(plan_x(diode_from), plan_y(diode_along) - 0.9, diode_to - diode_from, 1.8, 'p-plastic o', 0.3),
         rect(plan_x(diode_from) + 0.5, plan_y(diode_along) - 0.9, 0.7, 1.8, 'p-light'),
-        plan_text(8.4, 25.5, labels['plan_diode'], 't-xs muted', 'middle'),
+        plan_text(8.9, 28, labels['plan_diode'], 't-xs muted'),
         plan_line([(CONTACT_HEAD_HEIGHT, CONTACT_MINUS_ACROSS), (7, 12.4), (ground_along, 12.4), (ground_along, left_pad_across - 0.7)], 'wire w-black'),
     ]
 
@@ -450,14 +449,20 @@ def xiao_on_plan(labelled):
     return xiao_board() + pin_pads(labelled) + underside
 
 
+def converter_boards_on_plan(labels):
+    step_up_lines = [plan_text(15.4 - index * 1.8, 23, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_step_up_board'])]
+    level_lines = [plan_text(16.6 - index * 1.8, 34.5, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_level_board'])]
+    return [
+        plan_rect(STEP_UP, 'p-board o', 0.4),
+        *step_up_lines,
+        plan_rect(LEVEL_CONVERTER, 'p-board o', 0.4),
+        *level_lines,
+    ]
+
+
 def inside(labels):
     out = []
-    left_pad_across = XIAO[2] + PAD_INSET
-    right_pad_across = XIAO[3] - PAD_INSET
-    supply_along = XIAO[0] + PAD_OFFSETS[2]
-    pulse_along = XIAO[0] + PAD_OFFSETS[1]
     box_middle = PLAN_LEFT + OUTER_WIDTH / 2
-    resistor_lead_y = plan_y((RESISTOR[0] + RESISTOR[1]) / 2)
 
     out.append(text(box_middle, 4.6, labels['plan_title'], 'hd', 'middle'))
     out.append(text(box_middle, 8, labels['plan_upper_end'], 't-s muted', 'middle'))
@@ -475,6 +480,7 @@ def inside(labels):
     out += buzzer_on_plan()
     out += contacts_on_plan()
     out += lower_end_labels(labels)
+    out += converter_boards_on_plan(labels)
     out += charging_wires(labels)
     out += cable_entry_on_plan()
 
@@ -482,8 +488,7 @@ def inside(labels):
     out.append(plan_line([(8, 43.54), (11, 44.2), (69.7, 44.2), (69.7, XIAO[3])], 'wire w-red'))
     out.append(plan_line([CABLE_FAN_OUT, (51.3, 12.4)], 'wire w-black'))
     out.append(plan_circ(51.3, 12.4, 0.6, 'dot-black'))
-    out.append(plan_line([CABLE_FAN_OUT, (52.5, 10.6), (supply_along, 10.6), (supply_along, left_pad_across - 0.7)], 'wire w-red'))
-    out.append(plan_rect(RESISTOR, 'resistor o', 0.3))
+    out.append(plan_line([CABLE_FAN_OUT, (48.5, 9.8), (24, 9.8), (21.2, 12.6), (21.2, 21), (STEP_UP[1], 21)], 'wire w-red'))
     out.append(plan_line([(48.7, 25.2), (53, 17.6), (57, 17.6)], 'ribbon'))
     out.append(plan_line([(48.7, 30.3), (53, 38.2), (67.2, 38.2), (67.2, 36.4)], 'ribbon'))
     out.append(plan_line([ANTENNA_SOCKET, (75, 36.5), (75, 46.2), (64.5, 46.2), (56, 54.2), (ANTENNA[1], 54.9)], 'coax'))
@@ -491,11 +496,10 @@ def inside(labels):
     out += xiao_on_plan({'5V', 'GND', '3V3', 'D1', 'D4', 'D5'})
     out.append(plan_line([(69.7, XIAO[3]), (69.7, BAT_PLUS_PAD[1] + 0.7)], 'wire w-red hid'))
     out.append(plan_line([(51.9, 28), (BAT_MINUS_PAD[0] - 0.7, BAT_MINUS_PAD[1] + 0.1)], 'wire w-black hid'))
-    out.append(plan_line([CABLE_FAN_OUT, (51.9, 11.5), (59.6, 11.5), (59.6, 37.4), (pulse_along, 37.4), (pulse_along, right_pad_across + 0.7)], 'wire w-yellow'))
+    out.append(plan_line([CABLE_FAN_OUT, (48.5, 11), (24, 11), (22.1, 13), (22.1, 34.5), (LEVEL_CONVERTER[1], 34.5)], 'wire w-yellow'))
 
     out += callout(labels['plan_screw_post'], 29.5, 17.7, 'end', f'M30.1 17.1 H{plan_x(5.4) - 3.4}')
     out += callout(labels['plan_xiao'], 29.5, 52.1, 'end', f'M30.1 51.5 H{plan_x(XIAO[2]) - 0.3}')
-    out += callout(labels['plan_resistor'], 29.5, resistor_lead_y + 0.6, 'end', f'M30.1 {resistor_lead_y} H{plan_x(RESISTOR[2]) - 0.3}')
     out += cable_entry_callout(labels)
     out += callout(labels['plan_floor_post'], 29.5, 82.5, 'end', f'M30.1 81.9 H{plan_x(5.6) - 3.3}')
     out += buzzer_callout(labels)
@@ -521,10 +525,7 @@ def bay(labels):
     out += contacts_on_plan()
     out += lower_end_labels(labels)
     out += cable_entry_on_plan()
-    out.append(plan_rect(STEP_UP, 'p-board o', 0.4))
-    out += [plan_text(15.4 - index * 1.8, 23, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_step_up_board'])]
-    out.append(plan_rect(LEVEL_CONVERTER, 'p-board o', 0.4))
-    out += [plan_text(16.6 - index * 1.8, 34.5, line, 't-xs on-dark', 'middle') for index, line in enumerate(labels['bay_level_board'])]
+    out += converter_boards_on_plan(labels)
     out += cable_entry_callout(labels)
     out += buzzer_callout(labels)
     step_up_lead_y = round(plan_y(STEP_UP[0]) - 0.7, 3)
