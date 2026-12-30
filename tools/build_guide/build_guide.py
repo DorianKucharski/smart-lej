@@ -393,6 +393,18 @@ def buzzer_on_plan():
     return [plan_circ(along, across, BUZZER_RADIUS, 'p-plastic o')] + pins
 
 
+def buzzer_wires():
+    along, across = BUZZER_CENTRE
+    buzzer_pin_along = XIAO[0] + PAD_OFFSETS[3]
+    left_pad_across = XIAO[2] + PAD_INSET
+    ground_wire_across = 12.4
+    return [
+        plan_line([(along, across - BUZZER_PIN_OFFSET), (23.4, across - BUZZER_PIN_OFFSET), (25.4, 9.1), (buzzer_pin_along, 9.1), (buzzer_pin_along, left_pad_across - 0.7)], 'wire w-purple'),
+        plan_line([(along, across + BUZZER_PIN_OFFSET), (along, ground_wire_across)], 'wire w-black'),
+        plan_circ(along, ground_wire_across, 0.6, 'dot-black'),
+    ]
+
+
 def buzzer_callout(labels):
     lead_y = plan_y(BUZZER_CENTRE[0])
     buzzer_left = plan_x(BUZZER_CENTRE[1] - BUZZER_RADIUS)
@@ -493,7 +505,8 @@ def inside(labels):
     out.append(plan_line([(48.7, 30.3), (53, 38.2), (67.2, 38.2), (67.2, 36.4)], 'ribbon'))
     out.append(plan_line([ANTENNA_SOCKET, (75, 36.5), (75, 46.2), (64.5, 46.2), (56, 54.2), (ANTENNA[1], 54.9)], 'coax'))
 
-    out += xiao_on_plan({'5V', 'GND', '3V3', 'D1', 'D4', 'D5'})
+    out += buzzer_wires()
+    out += xiao_on_plan({'5V', 'GND', '3V3', 'D1', 'D4', 'D5', 'D10'})
     out.append(plan_line([(69.7, XIAO[3]), (69.7, BAT_PLUS_PAD[1] + 0.7)], 'wire w-red hid'))
     out.append(plan_line([(51.9, 28), (BAT_MINUS_PAD[0] - 0.7, BAT_MINUS_PAD[1] + 0.1)], 'wire w-black hid'))
     out.append(plan_line([CABLE_FAN_OUT, (48.5, 11), (24, 11), (22.1, 13), (22.1, 34.5), (LEVEL_CONVERTER[1], 34.5)], 'wire w-yellow'))

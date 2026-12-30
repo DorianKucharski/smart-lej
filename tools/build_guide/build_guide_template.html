@@ -24,6 +24,7 @@
   --w-blue: #2a72d8;
   --w-green: #1f9158;
   --w-orange: #e0781a;
+  --w-purple: #7b46c2;
   --pcb: #223340;
   --on-dark: #edf2f6;
   --batt: #cbd5df;
@@ -156,6 +157,7 @@ th {
 .sw.black { background: var(--w-black); }
 .sw.yellow { background: var(--w-yellow); }
 .sw.orange { background: var(--w-orange); }
+.sw.purple { background: var(--w-purple); }
 .sw.blue { background: var(--w-blue); }
 .sw.green { background: var(--w-green); }
 .sw.part { background: #e8d5a8; outline: 1px solid var(--ink); }
@@ -239,6 +241,7 @@ svg .w-yellow { stroke: var(--w-yellow); }
 svg .w-blue { stroke: var(--w-blue); }
 svg .w-green { stroke: var(--w-green); }
 svg .w-orange { stroke: var(--w-orange); }
+svg .w-purple { stroke: var(--w-purple); }
 svg .hid { stroke-dasharray: var(--dash); }
 svg .w-black.hid { stroke: #b9c2cb; }
 svg .dot-red { fill: var(--w-red); }
@@ -403,13 +406,12 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
   <p>@@wiring_text_01@@</p>
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="px" viewBox="246 26 642 594" role="img" aria-label="@@wiring_figure_alt_01@@">
+      <svg class="px" viewBox="100 26 788 594" role="img" aria-label="@@wiring_figure_alt_01@@">
         <text x="450" y="42" text-anchor="middle">@@wiring_label_01@@</text>
         <rect class="p-oled o" x="385" y="50" width="130" height="130" rx="6"/>
-        <rect class="p-glass" x="399" y="68" width="102" height="56" rx="3"/>
-        <text class="digits" x="450" y="104" text-anchor="middle">@@wiring_label_02@@</text>
-        <text class="mono t-xs on-dark" x="411" y="150" text-anchor="middle">VCC</text>
-        <text class="mono t-xs on-dark" x="437" y="150" text-anchor="middle">GND</text>
+        <text class="t-s on-dark" x="450" y="100" text-anchor="middle">@@wiring_label_02@@</text>
+        <text class="mono t-xs on-dark" x="411" y="150" text-anchor="middle">GND</text>
+        <text class="mono t-xs on-dark" x="437" y="150" text-anchor="middle">VCC</text>
         <text class="mono t-xs on-dark" x="463" y="150" text-anchor="middle">SCL</text>
         <text class="mono t-xs on-dark" x="489" y="150" text-anchor="middle">SDA</text>
         <circle class="p-pad" cx="411" cy="165" r="5.5"/>
@@ -438,7 +440,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="mono t-s dim-pin" x="396" y="264">D7</text>
         <text class="mono t-s dim-pin" x="396" y="294">D8</text>
         <text class="mono t-s dim-pin" x="396" y="324">D9</text>
-        <text class="mono t-s dim-pin" x="396" y="354">D10</text>
+        <text class="mono t-s on-dark" x="396" y="354">D10</text>
         <text class="mono t-s on-dark" x="396" y="384">3V3</text>
         <text class="mono t-s on-dark" x="396" y="414">GND</text>
         <text class="mono t-s dim-pin" x="396" y="444">5V</text>
@@ -471,9 +473,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">D1</text>
         <text class="on-dark" x="340" y="596" text-anchor="middle">@@wiring_label_10@@</text>
 
-        <path class="wire w-black" d="M437 171 V214 H340 V556"/>
+        <path class="wire w-black" d="M411 171 V214 H340 V556"/>
         <path class="wire w-black" d="M378 410 H340"/>
-        <path class="wire w-orange" d="M300 556 V200 H411 V171"/>
+        <path class="wire w-orange" d="M437 171 V200 H418 A7 7 0 0 0 404 200 H300 V556"/>
         <path class="wire w-orange" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
         <path class="wire w-green" d="M463 171 V214 H575 V290 H522"/>
         <path class="wire w-blue" d="M489 171 V200 H610 V320 H522"/>
@@ -486,8 +488,18 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <circle class="dot-black" cx="340" cy="410" r="5"/>
         <circle class="dot-orange" cx="300" cy="380" r="5"/>
 
-        <text class="t-s" x="292" y="300" text-anchor="end">@@wiring_label_12@@</text>
-        <text class="t-s" x="320" y="300" text-anchor="middle">GND</text>
+        <circle class="p-plastic o" cx="166" cy="367" r="44"/>
+        <circle class="p-pad" cx="194" cy="350" r="6"/>
+        <circle class="p-pad" cx="194" cy="384" r="6"/>
+        <text class="mono on-dark" x="176" y="355" text-anchor="middle">+</text>
+        <text class="mono on-dark" x="176" y="389" text-anchor="middle">-</text>
+        <text x="166" y="294" text-anchor="middle">@@wiring_label_23@@</text>
+        <text class="t-s muted" x="166" y="311" text-anchor="middle">@@wiring_label_24@@</text>
+        <path class="wire w-purple" d="M378 350 H347 A7 7 0 0 0 333 350 H307 A7 7 0 0 0 293 350 H200"/>
+        <path class="wire w-black" d="M200 384 H236 V440 H293 A7 7 0 0 1 307 440 H340"/>
+        <circle class="dot-black" cx="340" cy="440" r="5"/>
+        <text class="t-s" x="292" y="262" text-anchor="end">@@wiring_label_12@@</text>
+        <text class="t-s" x="320" y="262" text-anchor="middle">GND</text>
         <text class="t-s" x="581" y="252">SCL</text>
         <text class="t-s" x="616" y="252">SDA</text>
         <text class="t-s" x="572" y="470">@@wiring_label_13@@</text>
@@ -534,13 +546,13 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="mono t-s on-dark" x="106" y="209" text-anchor="end">D1</text>
 
         <rect class="p-board o" x="345" y="50" width="130" height="90" rx="6"/>
-        <circle class="p-pad" cx="410" cy="58" r="6"/>
-        <circle class="p-pad" cx="353" cy="118" r="6"/>
-        <circle class="p-pad" cx="467" cy="118" r="6"/>
-        <text class="mono t-xs on-dark" x="410" y="79" text-anchor="middle">GND</text>
-        <text class="mono t-xs on-dark" x="364" y="122">VIN</text>
-        <text class="mono t-xs on-dark" x="456" y="122" text-anchor="end">VOUT</text>
-        <text class="t-s on-dark" x="410" y="100" text-anchor="middle">@@wiring_label_14@@</text>
+        <circle class="p-pad" cx="367" cy="130" r="6"/>
+        <circle class="p-pad" cx="410" cy="130" r="6"/>
+        <circle class="p-pad" cx="453" cy="130" r="6"/>
+        <text class="mono t-xs on-dark" x="367" y="116" text-anchor="middle">VIN</text>
+        <text class="mono t-xs on-dark" x="410" y="116" text-anchor="middle">GND</text>
+        <text class="mono t-xs on-dark" x="453" y="116" text-anchor="middle">VOUT</text>
+        <text class="t-s on-dark" x="410" y="82" text-anchor="middle">@@wiring_label_14@@</text>
 
         <rect class="p-board o" x="220" y="165" width="120" height="85" rx="6"/>
         <circle class="p-pad" cx="228" cy="200" r="6"/>
@@ -561,16 +573,16 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="on-dark" x="690" y="156" text-anchor="middle">FS300A</text>
 
         <path class="wire w-black" d="M124 78 H152 V22 H545 V105 H570"/>
-        <path class="wire w-black" d="M410 52 V22"/>
-        <path class="wire w-orange" d="M124 118 H347"/>
+        <path class="wire w-black" d="M410 136 V170 H486 V22"/>
+        <path class="wire w-orange" d="M124 118 H325 V153 H367 V136"/>
         <path class="wire w-orange" d="M185 118 V200 H222"/>
         <path class="wire w-yellow" d="M222 230 H158 V205 H124"/>
-        <path class="wire w-red" d="M473 118 H520 V142 H570"/>
-        <path class="wire w-red" d="M495 118 V200 H338"/>
+        <path class="wire w-red" d="M453 136 V153 H479 A7 7 0 0 1 493 153 H525 V142 H570"/>
+        <path class="wire w-red" d="M508 153 V200 H338"/>
         <path class="wire w-yellow" d="M570 180 H535 V230 H338"/>
-        <circle class="dot-black" cx="410" cy="22" r="5"/>
+        <circle class="dot-black" cx="486" cy="22" r="5"/>
         <circle class="dot-orange" cx="185" cy="118" r="5"/>
-        <circle class="dot-red" cx="495" cy="118" r="5"/>
+        <circle class="dot-red" cx="508" cy="153" r="5"/>
 
         <text class="t-s" x="290" y="15" text-anchor="middle">GND</text>
         <text class="t-s" x="262" y="111" text-anchor="middle">@@wiring_label_20@@</text>
@@ -580,6 +592,69 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       </svg>
     </div>
     <figcaption>@@wiring_caption_02@@</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="sheet mid narrow">
+      <svg class="px" viewBox="0 0 765 382" role="img" aria-label="@@pinout_figure_alt_01@@">
+        <rect class="p-pcb o" x="300" y="44" width="165" height="316" rx="10"/>
+        <rect class="p-metal o" x="345" y="22" width="75" height="44" rx="5"/>
+        <text class="t-s" x="382.5" y="48" text-anchor="middle">USB-C</text>
+        <text class="on-dark" x="382.5" y="252" text-anchor="middle">XIAO</text>
+        <text class="on-dark" x="382.5" y="270" text-anchor="middle">ESP32-C3</text>
+        <text class="t-xs dim-pin" x="382.5" y="348" text-anchor="middle">@@pinout_label_side@@</text>
+        <circle class="p-pad" cx="314" cy="104" r="6"/>
+        <text class="mono dim-pin" x="328" y="109">D0</text>
+        <text class="muted" x="258" y="109" text-anchor="end">@@pinout_label_free@@</text>
+        <circle class="p-pad" cx="314" cy="140" r="6"/>
+        <text class="mono on-dark" x="328" y="145">D1</text>
+        <path class="wire w-yellow" d="M308 140 H268"/>
+        <text x="258" y="145" text-anchor="end">@@pinout_label_d1@@</text>
+        <circle class="p-pad" cx="314" cy="176" r="6"/>
+        <text class="mono dim-pin" x="328" y="181">D2</text>
+        <text class="muted" x="258" y="181" text-anchor="end">@@pinout_label_free@@</text>
+        <circle class="p-pad" cx="314" cy="212" r="6"/>
+        <text class="mono dim-pin" x="328" y="217">D3</text>
+        <text class="muted" x="258" y="217" text-anchor="end">@@pinout_label_free@@</text>
+        <circle class="p-pad" cx="314" cy="248" r="6"/>
+        <text class="mono on-dark" x="328" y="253">D4</text>
+        <path class="wire w-blue" d="M308 248 H268"/>
+        <text x="258" y="253" text-anchor="end">@@pinout_label_d4@@</text>
+        <circle class="p-pad" cx="314" cy="284" r="6"/>
+        <text class="mono on-dark" x="328" y="289">D5</text>
+        <path class="wire w-green" d="M308 284 H268"/>
+        <text x="258" y="289" text-anchor="end">@@pinout_label_d5@@</text>
+        <circle class="p-pad" cx="314" cy="320" r="6"/>
+        <text class="mono dim-pin" x="328" y="325">D6</text>
+        <text class="muted" x="258" y="325" text-anchor="end">@@pinout_label_free@@</text>
+        <circle class="p-pad" cx="451" cy="104" r="6"/>
+        <text class="mono on-dark" x="437" y="109" text-anchor="end">5V</text>
+        <path class="wire w-red" d="M457 104 H497"/>
+        <text x="507" y="109">@@pinout_label_5v@@</text>
+        <circle class="p-pad" cx="451" cy="140" r="6"/>
+        <text class="mono on-dark" x="437" y="145" text-anchor="end">GND</text>
+        <path class="wire w-black" d="M457 140 H497"/>
+        <text x="507" y="145">@@pinout_label_gnd@@</text>
+        <circle class="p-pad" cx="451" cy="176" r="6"/>
+        <text class="mono on-dark" x="437" y="181" text-anchor="end">3V3</text>
+        <path class="wire w-orange" d="M457 176 H497"/>
+        <text x="507" y="181">@@pinout_label_3v3@@</text>
+        <circle class="p-pad" cx="451" cy="212" r="6"/>
+        <text class="mono on-dark" x="437" y="217" text-anchor="end">D10</text>
+        <path class="wire w-purple" d="M457 212 H497"/>
+        <text x="507" y="217">@@pinout_label_d10@@</text>
+        <circle class="p-pad" cx="451" cy="248" r="6"/>
+        <text class="mono dim-pin" x="437" y="253" text-anchor="end">D9</text>
+        <text class="muted" x="507" y="253">@@pinout_label_free@@</text>
+        <circle class="p-pad" cx="451" cy="284" r="6"/>
+        <text class="mono dim-pin" x="437" y="289" text-anchor="end">D8</text>
+        <text class="muted" x="507" y="289">@@pinout_label_free@@</text>
+        <circle class="p-pad" cx="451" cy="320" r="6"/>
+        <text class="mono dim-pin" x="437" y="325" text-anchor="end">D7</text>
+        <text class="muted" x="507" y="325">@@pinout_label_free@@</text>
+      </svg>
+    </div>
+    <figcaption>@@pinout_caption_01@@</figcaption>
   </figure>
 </section>
 

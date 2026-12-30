@@ -53,6 +53,13 @@ Both versions share these connections:
 | Plus charging contact | diode, then the 5V pad of the XIAO. The stripe of the diode points to the XIAO. |
 | Other charging contact | ground |
 
+The order of the pads, read from the product photos of Botland and Pololu on 2026-12-30:
+
+- display, with the glass towards you and the pads at the top, from the left: GND, VCC, SCL, SDA. The table on the shop page lists VCC first, but that is not the order on the board.
+- step-up converter, with the parts towards you and the pads at the bottom, from the left: VIN, GND, VOUT.
+
+Swapped GND and VCC can destroy the display, so read the print on the board before soldering.
+
 ### Simple version, sensor at 3.3 V
 
 | From | To |
@@ -185,14 +192,14 @@ Pin D2 then sees half of the battery voltage, at most 2.1 V. The two resistors t
 
 One case gives a wrong reading. With the switch off and a USB cable plugged in, the pads carry the voltage of the charger and not of the battery, so the display shows a full battery.
 
-## Optional: buzzer
+## Buzzer
 
 A small buzzer gives a sound when the device is ready, when the timer starts and when a result is saved. The signals are listed in [firmware-and-app.md](firmware-and-app.md). It must be a buzzer with its own generator, also called an active buzzer, made for 5 V.
 
 | From | To |
 |---|---|
-| Buzzer plus, the longer leg | XIAO D10 |
-| Buzzer minus | ground |
+| Buzzer plus, the longer leg, purple wire | XIAO D10 |
+| Buzzer minus, the shorter leg, black wire | ground |
 
 The buzzer hangs straight on the pin, with no other part. The firmware sets the pin to its strongest drive for this. A buzzer of this size takes up to 30 mA at 5 V, by the data sheet of the common TMB12A05. On the pin it gets 3.3 V at most, so it takes less and is quieter. We did not measure the current of the buzzer in this build.
 
