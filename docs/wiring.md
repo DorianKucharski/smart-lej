@@ -53,6 +53,13 @@ Both versions share these connections:
 | Plus charging contact | diode, then the 5V pad of the XIAO. The stripe of the diode points to the XIAO. |
 | Other charging contact | ground |
 
+The order of the pads, read from the product photos of Botland and Pololu on 2026-12-30:
+
+- display, with the glass towards you and the pads at the top, from the left: GND, VCC, SCL, SDA. The table on the shop page lists VCC first, but that is not the order on the board.
+- step-up converter, with the parts towards you and the pads at the bottom, from the left: VIN, GND, VOUT.
+
+Swapped GND and VCC can destroy the display, so read the print on the board before soldering.
+
 ### Simple version, sensor at 3.3 V
 
 | From | To |

@@ -22,7 +22,7 @@
     "wiring_text_01": "Wszystko jest lutowane. Płytka XIAO jest narysowana tak, jak leży w obudowie, gdy patrzysz od tyłu, z portem USB w dół. Dzięki temu lewe i prawe pola lutownicze zgadzają się z dalszymi rysunkami.",
     "wiring_figure_alt_01": "Schemat połączeń akumulatora, wyświetlacza i brzęczyka. Akumulator jest podłączony przez przełącznik suwakowy do pól akumulatora na płytce XIAO. Wyświetlacz używa 3V3, GND, D4 i D5. Plus brzęczyka idzie do D10, a minus do GND. Pola 3V3, GND i D1 idą też do strony czujnika, którą pokazuje rysunek 3.",
     "wiring_label_01": "Wyświetlacz OLED, 0,96 cala",
-    "wiring_label_02": "4.82 s",
+    "wiring_label_02": "widok od tyłu",
     "wiring_label_03": "od spodu",
     "wiring_label_04": "Przełącznik",
     "wiring_label_05": "Akumulator Li-Pol",
@@ -30,7 +30,7 @@
     "wiring_label_10": "Czujnik: rysunek 3",
     "wiring_label_12": "3,3 V",
     "wiring_label_13": "impulsy 3,3 V",
-    "wiring_caption_01": "<b>Rysunek 2.</b> Akumulator, przełącznik, wyświetlacz i brzęczyk. Stronę czujnika pokazuje rysunek 3, a styki ładowania rysunek 8. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.",
+    "wiring_caption_01": "<b>Rysunek 2.</b> Akumulator, przełącznik, wyświetlacz i brzęczyk. Stronę czujnika pokazuje rysunek 3, a styki ładowania rysunek 8. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Wyświetlacz jest narysowany od tyłu, szkłem w dół. Gdy patrzysz na szkło, a pola są u góry, kolejność od lewej to <span class=\"mono\">GND</span>, <span class=\"mono\">VCC</span>, <span class=\"mono\">SCL</span>, <span class=\"mono\">SDA</span>. Zamiana <span class=\"mono\">GND</span> i <span class=\"mono\">VCC</span> może spalić wyświetlacz, więc przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.",
     "wiring_column_01": "Przewód",
     "wiring_column_02": "Skąd",
     "wiring_column_03": "Dokąd",
@@ -68,7 +68,7 @@
     "wiring_label_20": "3,3 V",
     "wiring_label_21": "impulsy 5 V",
     "wiring_label_22": "impulsy 3,3 V",
-    "wiring_caption_02": "<b>Rysunek 3.</b> Strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Żółty przewód czujnika nie może iść prosto do <span class=\"mono\">D1</span>, bo 5 V może uszkodzić płytkę XIAO. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc osobny rezystor nie jest potrzebny. Napisy pinów są na spodzie obu płytek.",
+    "wiring_caption_02": "<b>Rysunek 3.</b> Strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Żółty przewód czujnika nie może iść prosto do <span class=\"mono\">D1</span>, bo 5 V może uszkodzić płytkę XIAO. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc osobny rezystor nie jest potrzebny. Obie płytki są narysowane od strony elementów. Napisy pól są na drugiej stronie, a tam lewa i prawa zamieniają się miejscami. Lutuj według napisów na płytce.",
     "box_heading_01": "Gdzie leży każda część",
     "box_text_01": "Wszystkie części są zamocowane w korpusie. Od dolnego końca jest najpierw wolna komora o długości 22 mm. Tam siedzą przełącznik, styki ładowania, przetwornica step-up i konwerter poziomów. Dalej leży wyświetlacz, ekranem w dół nad swoim okienkiem. Resztę dna zajmuje akumulator, a płytka XIAO leży na akumulatorze, portem USB w stronę wolnej komory. Kabel czujnika wchodzi przez wieko przy lewej ściance, między wyświetlaczem a akumulatorem.",
     "box_figure_alt_01": "Rysunek w skali wnętrza korpusu, widok od tyłu, bez wieka. Od dolnego końca jest wolna komora z dwoma stykami ładowania, przełącznikiem suwakowym, przetwornicą step-up i konwerterem poziomów. Dalej leży wyświetlacz ekranem w dół nad okienkiem, a potem akumulator z płytką XIAO na wierzchu. Przerywany pierścień przy lewej ściance pokazuje, gdzie kabel czujnika wchodzi przez wieko. Antena stoi na prawej ściance bocznej.",
@@ -284,8 +284,8 @@
       "Kabel anteny"
     ],
     "plan_display_pads": [
-      "Pola wyświetlacza,",
-      "przy tej krawędzi"
+      "Pola wyświetlacza, od lewej",
+      "SDA, SCL, VCC, GND"
     ],
     "plan_window_cut": [
       "Okienko, około 24 x 13.",

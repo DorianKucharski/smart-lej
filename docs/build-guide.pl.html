@@ -456,10 +456,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <svg class="px" viewBox="100 26 788 594" role="img" aria-label="Schemat połączeń akumulatora, wyświetlacza i brzęczyka. Akumulator jest podłączony przez przełącznik suwakowy do pól akumulatora na płytce XIAO. Wyświetlacz używa 3V3, GND, D4 i D5. Plus brzęczyka idzie do D10, a minus do GND. Pola 3V3, GND i D1 idą też do strony czujnika, którą pokazuje rysunek 3.">
         <text x="450" y="42" text-anchor="middle">Wyświetlacz OLED, 0,96 cala</text>
         <rect class="p-oled o" x="385" y="50" width="130" height="130" rx="6"/>
-        <rect class="p-glass" x="399" y="68" width="102" height="56" rx="3"/>
-        <text class="digits" x="450" y="104" text-anchor="middle">4.82 s</text>
-        <text class="mono t-xs on-dark" x="411" y="150" text-anchor="middle">VCC</text>
-        <text class="mono t-xs on-dark" x="437" y="150" text-anchor="middle">GND</text>
+        <text class="t-s on-dark" x="450" y="100" text-anchor="middle">widok od tyłu</text>
+        <text class="mono t-xs on-dark" x="411" y="150" text-anchor="middle">GND</text>
+        <text class="mono t-xs on-dark" x="437" y="150" text-anchor="middle">VCC</text>
         <text class="mono t-xs on-dark" x="463" y="150" text-anchor="middle">SCL</text>
         <text class="mono t-xs on-dark" x="489" y="150" text-anchor="middle">SDA</text>
         <circle class="p-pad" cx="411" cy="165" r="5.5"/>
@@ -521,9 +520,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">D1</text>
         <text class="on-dark" x="340" y="596" text-anchor="middle">Czujnik: rysunek 3</text>
 
-        <path class="wire w-black" d="M437 171 V214 H340 V556"/>
+        <path class="wire w-black" d="M411 171 V214 H340 V556"/>
         <path class="wire w-black" d="M378 410 H340"/>
-        <path class="wire w-orange" d="M300 556 V200 H411 V171"/>
+        <path class="wire w-orange" d="M437 171 V200 H418 A7 7 0 0 0 404 200 H300 V556"/>
         <path class="wire w-orange" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
         <path class="wire w-green" d="M463 171 V214 H575 V290 H522"/>
         <path class="wire w-blue" d="M489 171 V200 H610 V320 H522"/>
@@ -553,7 +552,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="572" y="470">impulsy 3,3 V</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 2.</b> Akumulator, przełącznik, wyświetlacz i brzęczyk. Stronę czujnika pokazuje rysunek 3, a styki ładowania rysunek 8. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
+    <figcaption><b>Rysunek 2.</b> Akumulator, przełącznik, wyświetlacz i brzęczyk. Stronę czujnika pokazuje rysunek 3, a styki ładowania rysunek 8. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Wyświetlacz jest narysowany od tyłu, szkłem w dół. Gdy patrzysz na szkło, a pola są u góry, kolejność od lewej to <span class="mono">GND</span>, <span class="mono">VCC</span>, <span class="mono">SCL</span>, <span class="mono">SDA</span>. Zamiana <span class="mono">GND</span> i <span class="mono">VCC</span> może spalić wyświetlacz, więc przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -594,13 +593,13 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="mono t-s on-dark" x="106" y="209" text-anchor="end">D1</text>
 
         <rect class="p-board o" x="345" y="50" width="130" height="90" rx="6"/>
-        <circle class="p-pad" cx="410" cy="58" r="6"/>
-        <circle class="p-pad" cx="353" cy="118" r="6"/>
-        <circle class="p-pad" cx="467" cy="118" r="6"/>
-        <text class="mono t-xs on-dark" x="410" y="79" text-anchor="middle">GND</text>
-        <text class="mono t-xs on-dark" x="364" y="122">VIN</text>
-        <text class="mono t-xs on-dark" x="456" y="122" text-anchor="end">VOUT</text>
-        <text class="t-s on-dark" x="410" y="100" text-anchor="middle">Step-up na 5 V</text>
+        <circle class="p-pad" cx="367" cy="130" r="6"/>
+        <circle class="p-pad" cx="410" cy="130" r="6"/>
+        <circle class="p-pad" cx="453" cy="130" r="6"/>
+        <text class="mono t-xs on-dark" x="367" y="116" text-anchor="middle">VIN</text>
+        <text class="mono t-xs on-dark" x="410" y="116" text-anchor="middle">GND</text>
+        <text class="mono t-xs on-dark" x="453" y="116" text-anchor="middle">VOUT</text>
+        <text class="t-s on-dark" x="410" y="82" text-anchor="middle">Step-up na 5 V</text>
 
         <rect class="p-board o" x="220" y="165" width="120" height="85" rx="6"/>
         <circle class="p-pad" cx="228" cy="200" r="6"/>
@@ -621,16 +620,16 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="on-dark" x="690" y="156" text-anchor="middle">FS300A</text>
 
         <path class="wire w-black" d="M124 78 H152 V22 H545 V105 H570"/>
-        <path class="wire w-black" d="M410 52 V22"/>
-        <path class="wire w-orange" d="M124 118 H347"/>
+        <path class="wire w-black" d="M410 136 V170 H486 V22"/>
+        <path class="wire w-orange" d="M124 118 H325 V153 H367 V136"/>
         <path class="wire w-orange" d="M185 118 V200 H222"/>
         <path class="wire w-yellow" d="M222 230 H158 V205 H124"/>
-        <path class="wire w-red" d="M473 118 H520 V142 H570"/>
-        <path class="wire w-red" d="M495 118 V200 H338"/>
+        <path class="wire w-red" d="M453 136 V153 H479 A7 7 0 0 1 493 153 H525 V142 H570"/>
+        <path class="wire w-red" d="M508 153 V200 H338"/>
         <path class="wire w-yellow" d="M570 180 H535 V230 H338"/>
-        <circle class="dot-black" cx="410" cy="22" r="5"/>
+        <circle class="dot-black" cx="486" cy="22" r="5"/>
         <circle class="dot-orange" cx="185" cy="118" r="5"/>
-        <circle class="dot-red" cx="495" cy="118" r="5"/>
+        <circle class="dot-red" cx="508" cy="153" r="5"/>
 
         <text class="t-s" x="290" y="15" text-anchor="middle">GND</text>
         <text class="t-s" x="262" y="111" text-anchor="middle">3,3 V</text>
@@ -639,7 +638,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="146" y="248">impulsy 3,3 V</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 3.</b> Strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Żółty przewód czujnika nie może iść prosto do <span class="mono">D1</span>, bo 5 V może uszkodzić płytkę XIAO. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc osobny rezystor nie jest potrzebny. Napisy pinów są na spodzie obu płytek.</figcaption>
+    <figcaption><b>Rysunek 3.</b> Strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Żółty przewód czujnika nie może iść prosto do <span class="mono">D1</span>, bo 5 V może uszkodzić płytkę XIAO. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc osobny rezystor nie jest potrzebny. Obie płytki są narysowane od strony elementów. Napisy pól są na drugiej stronie, a tam lewa i prawa zamieniają się miejscami. Lutuj według napisów na płytce.</figcaption>
   </figure>
 
   <figure class="fig">
@@ -849,8 +848,8 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="926" y="626">Port USB. Wtyczkę wkłada</text>
 <text x="926" y="649">się nad wyświetlaczem</text>
 <path class="lead" d="M920 679 H656.1"/>
-<text x="926" y="685">Pola wyświetlacza,</text>
-<text x="926" y="708">przy tej krawędzi</text>
+<text x="926" y="685">Pola wyświetlacza, od lewej</text>
+<text x="926" y="708">SDA, SCL, VCC, GND</text>
 <path class="lead" d="M920 780 H732"/>
 <text x="926" y="786">Okienko, około 24 x 13.</text>
 <text x="926" y="809">Wytnij je z tej strony</text>

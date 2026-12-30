@@ -22,7 +22,7 @@
     "wiring_text_01": "Everything is soldered. The XIAO is drawn as it lies in the box when you look in from the back, with the USB port down. So the left and right pads match the drawings further below.",
     "wiring_figure_alt_01": "Wiring diagram of the battery, the display and the buzzer. The battery goes through the slide switch to the battery pads of the XIAO. The display uses 3V3, GND, D4 and D5. The buzzer plus goes to D10 and its minus to GND. The pads 3V3, GND and D1 also go to the sensor side, which Figure 3 shows.",
     "wiring_label_01": "OLED display, 0.96 inch",
-    "wiring_label_02": "4.82 s",
+    "wiring_label_02": "back side",
     "wiring_label_03": "underside",
     "wiring_label_04": "Slide switch",
     "wiring_label_05": "Li-Pol battery",
@@ -30,7 +30,7 @@
     "wiring_label_10": "Sensor: Figure 3",
     "wiring_label_12": "3.3 V",
     "wiring_label_13": "3.3 V pulses",
-    "wiring_caption_01": "<b>Figure 2.</b> Battery, switch, display and buzzer. Figure 3 shows the sensor side, and Figure 8 shows the charging contacts. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.",
+    "wiring_caption_01": "<b>Figure 2.</b> Battery, switch, display and buzzer. Figure 3 shows the sensor side, and Figure 8 shows the charging contacts. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The display is drawn from the back, with the glass down. When you look at the glass and the pads are at the top, the order from the left is <span class=\"mono\">GND</span>, <span class=\"mono\">VCC</span>, <span class=\"mono\">SCL</span>, <span class=\"mono\">SDA</span>. Swapped <span class=\"mono\">GND</span> and <span class=\"mono\">VCC</span> can destroy the display. Read the print on your display before soldering.",
     "wiring_column_01": "Wire",
     "wiring_column_02": "From",
     "wiring_column_03": "To",
@@ -68,7 +68,7 @@
     "wiring_label_20": "3.3 V",
     "wiring_label_21": "5 V pulses",
     "wiring_label_22": "3.3 V pulses",
-    "wiring_caption_02": "<b>Figure 3.</b> The sensor side. The step-up converter makes 5 V for the sensor, and the level converter brings the 5 V pulses down to 3.3 V. The yellow sensor wire must not go straight to <span class=\"mono\">D1</span>, because 5 V can damage the XIAO. The level converter has no ground pin, and it has its own pull-up resistors, so no other resistor is needed. The pin names are printed on the underside of both boards.",
+    "wiring_caption_02": "<b>Figure 3.</b> The sensor side. The step-up converter makes 5 V for the sensor, and the level converter brings the 5 V pulses down to 3.3 V. The yellow sensor wire must not go straight to <span class=\"mono\">D1</span>, because 5 V can damage the XIAO. The level converter has no ground pin, and it has its own pull-up resistors, so no other resistor is needed. Both boards are drawn from the side with the parts. The pin names are printed on the other side, and there left and right swap places. Solder by the names on the board.",
     "box_heading_01": "Where each part sits",
     "box_text_01": "All parts are fixed in the base. From the lower end there is first a free bay of 22 mm. The switch, the charging contacts, the step-up converter and the level converter sit there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay. The sensor cable comes in through the lid near the left wall, between the display and the battery.",
     "box_figure_alt_01": "Scale drawing of the inside of the base, seen from the back with the lid off. From the lower end there is a free bay with two charging contacts, the slide switch, the step-up converter and the level converter. Then come the display, face down over the window, and the battery with the XIAO on top of it. A dashed ring near the left wall marks where the sensor cable comes in through the lid. The antenna stands on the right side wall.",
@@ -283,7 +283,8 @@
       "Antenna cable"
     ],
     "plan_display_pads": [
-      "Display pads, on this edge"
+      "Display pads, from the left",
+      "SDA, SCL, VCC, GND"
     ],
     "plan_window_cut": [
       "Window, about 24 x 13.",
