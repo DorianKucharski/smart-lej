@@ -52,7 +52,7 @@ The buzzer has its own generator, so the firmware only switches the pin on and o
 
 There is no button and no pairing mode. The device is a Bluetooth Low Energy peripheral.
 
-1. After power on, the device advertises all the time, under the name `BeerBong` and with the identifier of its service. Advertising costs little next to the board and the display, so it never stops.
+1. After power on, the device advertises all the time, under the name `SmartLej` and with the identifier of its service. Advertising costs little next to the board and the display, so it never stops.
 2. The app scans for the service identifier, finds the device and connects by itself. There is no pairing in the phone settings and no PIN. Android asks once if the app may use Bluetooth.
 3. After connecting, the app turns on notifications of the result. From then on the device sends each finished run at once.
 4. When the connection is lost, the device advertises again and the app connects again by itself.

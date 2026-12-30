@@ -9,7 +9,7 @@ namespace bong {
 
 namespace {
 
-constexpr char advertisedDeviceName[] = "BeerBong";
+constexpr char advertisedDeviceName[] = "SmartLej";
 constexpr char timerServiceUuid[] = "7b1d0001-5c3a-4e2b-9f6a-2d8c41e0b7a5";
 constexpr char resultCharacteristicUuid[] = "7b1d0002-5c3a-4e2b-9f6a-2d8c41e0b7a5";
 constexpr char playerCharacteristicUuid[] = "7b1d0003-5c3a-4e2b-9f6a-2d8c41e0b7a5";
