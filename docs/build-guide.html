@@ -155,6 +155,7 @@ th {
 .sw.red { background: var(--w-red); }
 .sw.black { background: var(--w-black); }
 .sw.yellow { background: var(--w-yellow); }
+.sw.orange { background: var(--w-orange); }
 .sw.blue { background: var(--w-blue); }
 .sw.green { background: var(--w-green); }
 .sw.part { background: #e8d5a8; outline: 1px solid var(--ink); }
@@ -367,9 +368,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-29</p>
+  <p class="eyebrow">Electronic beer bong · build drawings · 2026-12-30</p>
   <h1>How the timer goes together</h1>
-  <p class="lead">Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the simple version, with the flow sensor at 3.3 V. All dimensions are in millimetres.</p>
+  <p class="lead">Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the 5 V version, because in the test the flow sensor did not work at about 2.6 V. The step-up converter makes 5 V for it, and the level converter brings its pulses down to 3.3 V. All dimensions are in millimetres.</p>
 </header>
 
 <section id="device">
@@ -449,7 +450,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
   <p>Everything is soldered. The XIAO is drawn as it lies in the box when you look in from the back, with the USB port down. So the left and right pads match the drawings further below.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Wiring diagram of the simple version. The battery goes through the slide switch to the battery pads of the XIAO. The display uses 3V3, GND, D4 and D5. The flow sensor uses 3V3, GND and D1, with a 10 kilo-ohm resistor between its yellow and red wire.">
+      <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Wiring diagram of the battery and the display. The battery goes through the slide switch to the battery pads of the XIAO. The display uses 3V3, GND, D4 and D5. The pads 3V3, GND and D1 also go to the sensor side, which Figure 3 shows.">
         <text x="450" y="42" text-anchor="middle">OLED display, 0.96 inch</text>
         <rect class="p-oled o" x="385" y="50" width="130" height="130" rx="6"/>
         <rect class="p-glass" x="399" y="68" width="102" height="56" rx="3"/>
@@ -511,16 +512,16 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="mono" x="744" y="340">+</text>
         <text class="mono" x="744" y="370">-</text>
 
-        <rect class="p-plastic o" x="262" y="556" width="156" height="52" rx="6"/>
-        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">red</text>
-        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">black</text>
-        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">yellow</text>
-        <text class="on-dark" x="340" y="596" text-anchor="middle">Flow sensor FS300A</text>
+        <rect class="p-board o" x="262" y="556" width="156" height="52" rx="6"/>
+        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">3V3</text>
+        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">GND</text>
+        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">D1</text>
+        <text class="on-dark" x="340" y="596" text-anchor="middle">Sensor: Figure 3</text>
 
         <path class="wire w-black" d="M437 171 V214 H340 V556"/>
         <path class="wire w-black" d="M378 410 H340"/>
-        <path class="wire w-red" d="M300 556 V200 H411 V171"/>
-        <path class="wire w-red" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
+        <path class="wire w-orange" d="M300 556 V200 H411 V171"/>
+        <path class="wire w-orange" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
         <path class="wire w-green" d="M463 171 V214 H575 V290 H522"/>
         <path class="wire w-blue" d="M489 171 V200 H610 V320 H522"/>
         <path class="wire w-yellow" d="M380 556 V512 H565 V410 H522"/>
@@ -529,23 +530,17 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <path class="wire w-red hid" d="M530 335 H457"/>
         <path class="wire w-black" d="M735 365 H530"/>
         <path class="wire w-black hid" d="M530 365 H457"/>
-        <path class="rlead" d="M300 534 H333 A7 7 0 0 1 347 534 H352 M372 534 H380"/>
-        <rect class="resistor o" x="352" y="528" width="20" height="12" rx="3"/>
         <circle class="dot-black" cx="340" cy="410" r="5"/>
-        <circle class="dot-red" cx="300" cy="380" r="5"/>
-        <circle class="dot-red" cx="300" cy="534" r="4.5"/>
-        <circle class="dot-yellow" cx="380" cy="534" r="4.5"/>
-        <text class="t-s" x="390" y="532">10 kΩ</text>
-        <text class="t-s muted" x="390" y="546">pull-up</text>
+        <circle class="dot-orange" cx="300" cy="380" r="5"/>
 
         <text class="t-s" x="292" y="300" text-anchor="end">3.3 V</text>
         <text class="t-s" x="320" y="300" text-anchor="middle">GND</text>
         <text class="t-s" x="581" y="252">SCL</text>
         <text class="t-s" x="616" y="252">SDA</text>
-        <text class="t-s" x="572" y="470">pulses</text>
+        <text class="t-s" x="572" y="470">3.3 V pulses</text>
       </svg>
     </div>
-    <figcaption><b>Figure 2.</b> Simple version, without the charging contacts and the buzzer. Figure 7 shows the contacts, and the table below lists the buzzer. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.</figcaption>
+    <figcaption><b>Figure 2.</b> Battery, switch and display. Figure 3 shows the sensor side, Figure 7 shows the charging contacts, and the table below lists the buzzer. A dot is a splice: wires that share a pad are joined next to the board and covered with heat shrink, and one short wire goes to the pad. The dashed ends run to the two battery pads on the underside of the XIAO. The pad order of the display is from the shop page. Read the print on your display before soldering.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -556,14 +551,15 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <tbody>
         <tr><td><span class="sw red"></span>red</td><td>battery plus</td><td>slide switch, then the <span class="mono">BAT+</span> pad</td></tr>
         <tr><td><span class="sw black"></span>black</td><td>battery minus</td><td><span class="mono">BAT-</span> pad</td></tr>
-        <tr><td><span class="sw red"></span>red</td><td>display <span class="mono">VCC</span> and the red sensor wire</td><td><span class="mono">3V3</span></td></tr>
-        <tr><td><span class="sw black"></span>black</td><td>display <span class="mono">GND</span> and the black sensor wire</td><td><span class="mono">GND</span></td></tr>
+        <tr><td><span class="sw orange"></span>orange</td><td>display <span class="mono">VCC</span>, <span class="mono">VIN</span> of the step-up converter and <span class="mono">LV</span> of the level converter</td><td><span class="mono">3V3</span></td></tr>
+        <tr><td><span class="sw black"></span>black</td><td>display <span class="mono">GND</span>, <span class="mono">GND</span> of the step-up converter and the black sensor wire</td><td><span class="mono">GND</span></td></tr>
         <tr><td><span class="sw blue"></span>blue</td><td>display <span class="mono">SDA</span></td><td><span class="mono">D4</span></td></tr>
         <tr><td><span class="sw green"></span>green</td><td>display <span class="mono">SCL</span></td><td><span class="mono">D5</span></td></tr>
-        <tr><td><span class="sw yellow"></span>yellow</td><td>yellow sensor wire</td><td><span class="mono">D1</span></td></tr>
+        <tr><td><span class="sw yellow"></span>yellow</td><td><span class="mono">L1</span> of the level converter</td><td><span class="mono">D1</span></td></tr>
         <tr><td><span class="sw red"></span>red</td><td>plus charging contact, through the diode</td><td><span class="mono">5V</span></td></tr>
         <tr><td><span class="sw black"></span>black</td><td>other charging contact</td><td><span class="mono">GND</span></td></tr>
-        <tr><td><span class="sw part"></span>10 kΩ</td><td>yellow sensor wire</td><td>red sensor wire, which is the same as <span class="mono">D1</span> to <span class="mono">3V3</span></td></tr>
+        <tr><td><span class="sw red"></span>red</td><td><span class="mono">VOUT</span> of the step-up converter, which is 5 V</td><td>red sensor wire and <span class="mono">HV</span> of the level converter</td></tr>
+        <tr><td><span class="sw yellow"></span>yellow</td><td>yellow sensor wire</td><td><span class="mono">H1</span> of the level converter</td></tr>
         <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>optional battery level: <span class="mono">BAT+</span> pad to <span class="mono">D2</span></td><td><span class="mono">D2</span> to <span class="mono">GND</span></td></tr>
         <tr><td><span class="sw part"></span>buzzer (optional)</td><td>buzzer plus, the longer leg</td><td><span class="mono">D10</span></td></tr>
         <tr><td><span class="sw part"></span>buzzer (optional)</td><td>buzzer minus</td><td><span class="mono">GND</span></td></tr>
@@ -574,7 +570,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="px" viewBox="0 0 765 262" role="img" aria-label="Wiring of the 5 volt version. The step-up converter takes 3.3 volts from the XIAO and gives 5 volts to the sensor and to the high side of the level converter. The sensor pulses pass through the level converter to pin D1.">
+      <svg class="px" viewBox="0 0 765 262" role="img" aria-label="Wiring of the sensor side. The step-up converter takes 3.3 volts from the XIAO and gives 5 volts to the sensor and to the high side of the level converter. The sensor pulses pass through the level converter to pin D1.">
         <rect class="p-pcb o" x="20" y="38" width="110" height="206" rx="8"/>
         <text class="on-dark" x="70" y="62" text-anchor="middle">XIAO</text>
         <circle class="p-pad" cx="118" cy="78" r="6"/>
@@ -627,19 +623,19 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="262" y="111" text-anchor="middle">3.3 V</text>
         <text class="t-s" x="508" y="110" text-anchor="middle">5 V</text>
         <text class="t-s" x="436" y="247" text-anchor="middle">5 V pulses</text>
-        <text class="t-s" x="212" y="224" text-anchor="end">3.3 V pulses</text>
+        <text class="t-s" x="146" y="248">3.3 V pulses</text>
       </svg>
     </div>
-    <figcaption><b>Figure 3.</b> The 5 V version, built only if the sensor fails the test at 3.3 V. Only the sensor side changes. The step-up converter makes 5 V for the sensor, and the level converter brings the 5 V pulses down to 3.3 V. The level converter has no ground pin, and it has its own pull-up resistors, so the 10 kΩ resistor is left out.</figcaption>
+    <figcaption><b>Figure 3.</b> The sensor side. The step-up converter makes 5 V for the sensor, and the level converter brings the 5 V pulses down to 3.3 V. The yellow sensor wire must not go straight to <span class="mono">D1</span>, because 5 V can damage the XIAO. The level converter has no ground pin, and it has its own pull-up resistors, so no other resistor is needed. The pin names are printed on the underside of both boards.</figcaption>
   </figure>
 </section>
 
 <section id="box">
   <h2>Where each part sits</h2>
-  <p>All parts are fixed in the base. From the lower end there is first a free bay of 22 mm. The switch and the charging contacts sit there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay. The sensor cable comes in through the lid near the left wall, between the display and the battery.</p>
+  <p>All parts are fixed in the base. From the lower end there is first a free bay of 22 mm. The switch, the charging contacts, the step-up converter and the level converter sit there. Then comes the display, face down over its window. The battery fills the rest of the floor, and the XIAO lies on top of the battery with its USB port towards the free bay. The sensor cable comes in through the lid near the left wall, between the display and the battery.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="60 20 1130 1340" role="img" aria-label="Scale drawing of the inside of the base, seen from the back with the lid off. From the lower end there is a free bay with two charging contacts and the slide switch. Then come the display, face down over the window, and the battery with the XIAO on top of it. A dashed ring near the left wall marks where the sensor cable comes in through the lid. The antenna stands on the right side wall.">
+      <svg class="mm" viewBox="60 20 1130 1340" role="img" aria-label="Scale drawing of the inside of the base, seen from the back with the lid off. From the lower end there is a free bay with two charging contacts, the slide switch, the step-up converter and the level converter. Then come the display, face down over the window, and the battery with the XIAO on top of it. A dashed ring near the left wall marks where the sensor cable comes in through the lid. The antenna stands on the right side wall.">
 <text class="hd" x="609.2" y="46" text-anchor="middle">Inside the base, seen from the back</text>
 <text class="t-s muted" x="609.2" y="80" text-anchor="middle">upper end, towards the funnel</text>
 <rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
@@ -698,11 +694,17 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text class="t-s muted" x="609.2" y="1346" text-anchor="middle">lower end, towards the valve</text>
 <text class="mono t-s" x="515.5" y="1160">-</text>
 <text class="mono t-s" x="625.5" y="1160">+</text>
+<rect class="p-board o" x="516.5" y="961" width="90" height="115" rx="4"/>
+<text class="t-xs on-dark" x="561.5" y="1012" text-anchor="middle">step-</text>
+<text class="t-xs on-dark" x="561.5" y="1030" text-anchor="middle">up</text>
+<rect class="p-board o" x="611.5" y="956" width="130" height="100" rx="4"/>
+<text class="t-xs on-dark" x="676.5" y="1000" text-anchor="middle">level</text>
+<text class="t-xs on-dark" x="676.5" y="1018" text-anchor="middle">converter</text>
 <path class="wire w-red" d="M591.5 1142 L576.5 1101 L561.5 1101"/>
 <path class="wire w-red" d="M521.5 1101 L496.5 1101 L464.5 1066 L464.5 608.2 L525.8 608.2"/>
 <rect class="p-plastic o" x="521.5" y="1092" width="40" height="18" rx="3"/>
 <rect class="p-light" x="526.5" y="1092" width="7" height="18"/>
-<text class="t-xs muted" x="586.5" y="1082" text-anchor="middle">diode, stripe to the XIAO</text>
+<text class="t-xs muted" x="611.5" y="1077">diode, stripe to XIAO</text>
 <path class="wire w-black" d="M481.5 1142 L455.5 1096 L455.5 582.8 L525.8 582.8"/>
 <path class="cable" d="M386.5 681 L413.5 661"/>
 <circle class="cut" cx="386.5" cy="681" r="20"/>
@@ -710,8 +712,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <path class="wire w-red" d="M766.9 1086 L773.5 1056 L773.5 469 L698 469"/>
 <path class="wire w-black" d="M413.5 661 L455.5 653"/>
 <circle class="dot-black" cx="455.5" cy="653" r="6"/>
-<path class="wire w-red" d="M413.5 661 L437.5 641 L437.5 557.4 L525.8 557.4"/>
-<rect class="resistor o" x="433" y="574" width="18" height="26" rx="3"/>
+<path class="wire w-red" d="M413.5 661 L429.5 681 L429.5 926 L457.5 954 L541.5 954 L541.5 961"/>
 <path class="ribbon" d="M583.5 679 L507.5 636 L507.5 596"/>
 <path class="ribbon" d="M634.5 679 L713.5 636 L713.5 494 L695.5 494"/>
 <path class="coax" d="M654.5 450 L696.5 416 L793.5 416 L793.5 521 L873.5 606 L880.5 671"/>
@@ -745,15 +746,12 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text class="on-dark t-s" x="641.5" y="544" text-anchor="middle">XIAO</text>
 <path class="wire w-red hid" d="M698 469 L585.5 469"/>
 <path class="wire w-black hid" d="M611.5 647 L600.5 506"/>
-<path class="wire w-yellow" d="M413.5 661 L446.5 647 L446.5 570 L705.5 570 L705.5 582.8 L692.2 582.8"/>
+<path class="wire w-yellow" d="M413.5 661 L441.5 681 L441.5 926 L461.5 945 L676.5 945 L676.5 956"/>
 <path class="lead" d="M301 171 H351.5"/>
 <text x="295" y="177" text-anchor="end">Screw post (four)</text>
 <path class="lead" d="M301 515 H517"/>
 <text x="295" y="521" text-anchor="end">XIAO on the battery,</text>
 <text x="295" y="544" text-anchor="end">on foam tape</text>
-<path class="lead" d="M301 587 H430"/>
-<text x="295" y="593" text-anchor="end">10 kΩ between yellow</text>
-<text x="295" y="616" text-anchor="end">and red</text>
 <path class="lead" d="M301 689 H367.5"/>
 <text x="295" y="695" text-anchor="end">Sensor cable comes in</text>
 <text x="295" y="718" text-anchor="end">through the lid here.</text>
@@ -789,7 +787,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="926" y="1278">the end wall</text>
       </svg>
     </div>
-    <figcaption><b>Figure 4.</b> Scale drawing of the base with the lid off. This is the view from the back, so left and right are swapped against Figure 1. The display wires are dashed. Figure 2 shows where they go. The four floor posts stay, and the wires pass between them and the display. The dashed ring is the cable hole in the lid above the base. Its place follows the cable of your sensor.</figcaption>
+    <figcaption><b>Figure 4.</b> Scale drawing of the base with the lid off. This is the view from the back, so left and right are swapped against Figure 1. The display wires are dashed. Figure 2 shows where they go. The wires between the XIAO and the two converter boards are not drawn, Figure 3 shows them. The four floor posts stay, and the wires pass between them and the display. The dashed ring is the cable hole in the lid above the base. Its place follows the cable of your sensor.</figcaption>
   </figure>
 
   <figure class="fig">
@@ -903,7 +901,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="60 640 1130 720" role="img" aria-label="Lower end of the base in the 5 volt version. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.">
+      <svg class="mm" viewBox="60 640 1130 720" role="img" aria-label="Lower end of the base, close up. The step-up converter and the level converter lie flat on the floor of the free bay, between the end wall and the display.">
 <rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
 <rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
 <rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
@@ -981,7 +979,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="926" y="1232">Slide switch</text>
       </svg>
     </div>
-    <figcaption><b>Figure 6.</b> Lower end in the 5 V version. The two converter boards lie flat on the floor of the free bay, each on a piece of double-sided tape. The wires are not drawn. Figure 3 shows where they go. The sensor wires reach the bay along the left wall.</figcaption>
+    <figcaption><b>Figure 6.</b> Lower end, close up. The two converter boards lie flat on the floor of the free bay, each on a piece of double-sided tape. The wires are not drawn. Figure 3 shows where they go. The sensor wires reach the bay along the left wall.</figcaption>
   </figure>
 </section>
 
@@ -1314,7 +1312,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <p class="need">You need a printer, a ruler and all the parts on the bench.</p>
     <ol class="steps">
       <li><span>Print the template sheet at 100 %, with no fit to page. Measure both check rulers. Each must be 100 mm long, otherwise print the sheet again.</span></li>
-      <li><span>Run the two bench tests from <span class="mono">docs/wiring.md</span>: the flow test and the test at 3.3 V. They decide if you build this version or the 5 V version.</span></li>
+      <li><span>The supply tests of the sensor are done. The sensor worked at 3.3 V and stayed silent at about 2.6 V, so you build the 5 V version. The results are in <span class="mono">docs/decisions.md</span>.</span></li>
       <li><span>Lay the parts on template 3 and check that they fit their outlines. Lay the display with its pads towards the upper end. Its lit area must sit inside the outline of the window. If it does not, move the window on template 1 by the same amount.</span></li>
       <li><span>Take one screw out of the sensor cover, measure it and count them all. To screw the lid on, you need the same kind of screw, about 3 mm longer.</span></li>
     </ol>
@@ -1323,7 +1321,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <ol class="steps">
       <li><span>Wrap PTFE tape on both threads of the sensor, about 10 turns on each. Wind it tight and in the direction in which the connector is screwed on. Then the tape does not slip off when the connector goes on.</span></li>
       <li><span>Screw one brass connector on each thread. Tighten by hand only, with no wrench, because the thread of the sensor is plastic. Stop where the flat sides of the two nuts line up.</span></li>
-      <li><span>Run water through the module and check that it stays dry outside. If a thread leaks, add tape or put a flat 3/4 inch rubber washer into the connector. Then wipe the module dry.</span></li>
+      <li><span>Run water through the module and check that it stays dry outside. If a thread leaks, add tape or put a flat 3/4 inch rubber washer into the connector. Then wipe the module dry. Also measure how long 1 l of water takes from a full funnel, once with the sensor and once without it. If the sensor makes this time longer by more than a quarter, it slows the flow too much, so do not glue it.</span></li>
     </ol>
     <h3>Stage 3. Box: cutting and drilling</h3>
     <p class="need">You need scissors, sticky tape, a pin and a soft pencil. You also need drill bits of 2.5 mm, 3 mm and 4 mm, a needle file and a sharp knife.</p>
@@ -1345,7 +1343,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <ol class="steps">
       <li><span>Gasket: lay a bead of silicone on the rim of the base and a ring on each screw post. Rub vaseline on the underside of the lid and screw it lightly on the empty base. The section about the seals has the details.</span></li>
       <li><span>Window: cut the clear plate to template 5. Glue it over the window from outside, with glue all around the edge. Leave the box for a day.</span></li>
-      <li><span>Lid on the sensor: unscrew the lid from the base. Sand the outer side of the lid and the cover of the sensor, then wipe both with alcohol.</span></li>
+      <li><span>Lid on the sensor: the glue joins them for good. If you do not know yet if the sensor slows the flow, only push the cable through the lid now. Then do this step and the next two after the water test of stage 7. When you glue, first unscrew the lid from the base. Sand the outer side of the lid and the cover of the sensor, then wipe both with alcohol.</span></li>
       <li><span>Take out the cover screws and keep the cover pressed down the whole time. Spread epoxy on the cover, push the cable through its hole and lay the lid on. Put in the longer screws from the inner side of the lid.</span></li>
       <li><span>Put a small cable tie on the cable on the inner side of the lid. Fill the gap around the cable with silicone from both sides and leave everything for a day.</span></li>
     </ol>
@@ -1355,20 +1353,22 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <li><span>Display: take off the pin header, solder four wires of about 8 cm to the pads and cover the solder points with tape. Lay the display face down over the window, pads towards the upper end, and fix it at its edges with hot glue. Keep the glue off the glass.</span></li>
       <li><span>Switch: solder two wires to the middle pin and one outer pin. Put a little vaseline on the slider, push it through the slot and set the body in epoxy.</span></li>
       <li><span>Charging contacts: put each screw through its hole from the inside, with the bare end of a wire clamped under its head. Seal the hole with silicone and tighten a washer and a nut on the outside. A dome nut on top covers the sharp end. Mark the plus contact with red paint. Solder the diode into the plus wire, with its stripe towards the XIAO.</span></li>
-      <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue.</span></li>
+      <li><span>XIAO: solder one wire to <span class="mono">BAT+</span> and one to <span class="mono">BAT-</span> on the underside and fix both with a drop of glue. Do not solder pin headers. The board lies on the battery, and sharp pins could go through it.</span></li>
+      <li><span>Step-up converter and level converter: solder the wires straight to the pads, without pin headers, because both boards lie flat. Fix them to the floor of the free bay with double-sided tape, as in Figure 6.</span></li>
       <li><span>Buzzer, if you fit one: take the sticker off its sound hole, if it has one. Solder one wire to each leg and mark the plus. Glue the buzzer with the sound hole against the floor, in the left corner of the free bay, with hot glue on the rim only. Template 3 shows the place. Do not drill a hole in the box for it.</span></li>
       <li><span>Battery: stick it to the floor with double-sided tape, between the upper screw posts, with its wires towards the display.</span></li>
       <li><span>Stick the XIAO on the battery with two strips of foam tape, with the battery wires between the strips. The USB port points to the lower end. Plug in your USB cable once to check that it fits.</span></li>
       <li><span>Antenna: plug its cable into the socket on the XIAO and stick the antenna to the right side wall.</span></li>
     </ol>
     <h3>Stage 6. Connections and tests</h3>
-    <p class="need">You need a soldering iron and insulating tape or heat-shrink tube.</p>
+    <p class="need">You need a soldering iron, a multimeter and insulating tape or heat-shrink tube.</p>
     <p class="caution">Cut and solder the battery wires one at a time. The battery is always live, and two bare ends that touch are a short circuit.</p>
     <ol class="steps">
-      <li><span>Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily. Solder the 10 kΩ resistor between the yellow and the red wire.</span></li>
-      <li><span>Join the wires next to the XIAO. Sensor: red to <span class="mono">3V3</span>, black to <span class="mono">GND</span>, yellow to <span class="mono">D1</span>. Display: <span class="mono">VCC</span> to <span class="mono">3V3</span>, <span class="mono">GND</span> to <span class="mono">GND</span>, <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>. Buzzer, if fitted: plus to <span class="mono">D10</span>, minus to <span class="mono">GND</span>.</span></li>
+      <li><span>Sensor cable: lay the base next to the lid, because the cable is short. Cut off the plug and leave about 8 cm of cable inside the box. Strip the outer sheath, if the cable has one, so the three wires fold easily.</span></li>
+      <li><span>First only the step-up converter: join <span class="mono">3V3</span> of the XIAO with <span class="mono">VIN</span>, and <span class="mono">GND</span> with <span class="mono">GND</span>. Plug in USB and measure the voltage between <span class="mono">VOUT</span> and <span class="mono">GND</span>. It should be about 5 V. Load the newest firmware too, because the USB port is inside once the box is closed. Unplug USB before you solder on.</span></li>
+      <li><span>Join the rest as in Figures 2 and 3. 3.3 V supply: <span class="mono">3V3</span> to <span class="mono">VIN</span> of the step-up converter, <span class="mono">LV</span> of the level converter and <span class="mono">VCC</span> of the display. 5 V supply: <span class="mono">VOUT</span> to <span class="mono">HV</span> of the level converter and the red sensor wire. Ground: <span class="mono">GND</span> of the XIAO to <span class="mono">GND</span> of the step-up converter, <span class="mono">GND</span> of the display and the black sensor wire. Pulses: yellow sensor wire to <span class="mono">H1</span>, and <span class="mono">L1</span> to <span class="mono">D1</span>. Display: <span class="mono">SDA</span> to <span class="mono">D4</span>, <span class="mono">SCL</span> to <span class="mono">D5</span>. Charging: the plus wire with the diode to <span class="mono">5V</span>, the other contact to <span class="mono">GND</span>. Buzzer, if fitted: plus to <span class="mono">D10</span>, minus to <span class="mono">GND</span>.</span></li>
       <li><span>Battery wires last. Black goes to the <span class="mono">BAT-</span> wire. Red goes to the switch, and the second switch wire runs back along the right wall to <span class="mono">BAT+</span>.</span></li>
-      <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts. With a buzzer you hear one short beep right after power on.</span></li>
+      <li><span>Before closing: switch on and check the display. Put the clips on the contacts and check that the charge light comes on. Blow through the sensor and check that the timer starts. With a buzzer you hear one short beep right after power on. Check that the phone sees the device <span class="mono">SmartLej</span>. If the XIAO restarts when you switch it on, solder a 100 uF capacitor between <span class="mono">3V3</span> and <span class="mono">GND</span>.</span></li>
     </ol>
     <h3>Stage 7. Closing the box and building the bong</h3>
     <p class="need">You need a screwdriver, the two worm clamps and a sharp knife for the hose.</p>

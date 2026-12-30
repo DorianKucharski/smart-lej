@@ -155,6 +155,7 @@ th {
 .sw.red { background: var(--w-red); }
 .sw.black { background: var(--w-black); }
 .sw.yellow { background: var(--w-yellow); }
+.sw.orange { background: var(--w-orange); }
 .sw.blue { background: var(--w-blue); }
 .sw.green { background: var(--w-green); }
 .sw.part { background: #e8d5a8; outline: 1px solid var(--ink); }
@@ -367,9 +368,9 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <main class="page">
 
 <header class="top">
-  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-29</p>
+  <p class="eyebrow">Elektroniczny beer bong · rysunki montażowe · 2026-12-30</p>
   <h1>Jak złożyć stoper</h1>
-  <p class="lead">Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko jest przyklejone i przykręcone do czujnika przepływu, a przechodzi przez nie tylko kabel czujnika. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w dolnej ściance czołowej. Rysunki pokazują wersję prostą, z czujnikiem przepływu zasilanym napięciem 3,3 V. Wszystkie wymiary są w milimetrach.</p>
+  <p class="lead">Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko jest przyklejone i przykręcone do czujnika przepływu, a przechodzi przez nie tylko kabel czujnika. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w dolnej ściance czołowej. Rysunki pokazują wersję 5 V, bo w teście czujnik przepływu nie działał przy około 2,6 V. Przetwornica step-up robi dla niego 5 V, a konwerter poziomów obniża jego impulsy do 3,3 V. Wszystkie wymiary są w milimetrach.</p>
 </header>
 
 <section id="device">
@@ -449,7 +450,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
   <p>Wszystko jest lutowane. Płytka XIAO jest narysowana tak, jak leży w obudowie, gdy patrzysz od tyłu, z portem USB w dół. Dzięki temu lewe i prawe pola lutownicze zgadzają się z dalszymi rysunkami.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Schemat połączeń wersji prostej. Akumulator jest podłączony przez przełącznik suwakowy do pól akumulatora na płytce XIAO. Wyświetlacz używa 3V3, GND, D4 i D5. Czujnik przepływu używa 3V3, GND i D1, z rezystorem 10 kiloomów między przewodem żółtym a czerwonym.">
+      <svg class="px" viewBox="246 26 642 594" role="img" aria-label="Schemat połączeń akumulatora i wyświetlacza. Akumulator jest podłączony przez przełącznik suwakowy do pól akumulatora na płytce XIAO. Wyświetlacz używa 3V3, GND, D4 i D5. Pola 3V3, GND i D1 idą też do strony czujnika, którą pokazuje rysunek 3.">
         <text x="450" y="42" text-anchor="middle">Wyświetlacz OLED, 0,96 cala</text>
         <rect class="p-oled o" x="385" y="50" width="130" height="130" rx="6"/>
         <rect class="p-glass" x="399" y="68" width="102" height="56" rx="3"/>
@@ -511,16 +512,16 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="mono" x="744" y="340">+</text>
         <text class="mono" x="744" y="370">-</text>
 
-        <rect class="p-plastic o" x="262" y="556" width="156" height="52" rx="6"/>
-        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">czerwony</text>
-        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">czarny</text>
-        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">żółty</text>
-        <text class="on-dark" x="340" y="596" text-anchor="middle">Czujnik FS300A</text>
+        <rect class="p-board o" x="262" y="556" width="156" height="52" rx="6"/>
+        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">3V3</text>
+        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">GND</text>
+        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">D1</text>
+        <text class="on-dark" x="340" y="596" text-anchor="middle">Czujnik: rysunek 3</text>
 
         <path class="wire w-black" d="M437 171 V214 H340 V556"/>
         <path class="wire w-black" d="M378 410 H340"/>
-        <path class="wire w-red" d="M300 556 V200 H411 V171"/>
-        <path class="wire w-red" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
+        <path class="wire w-orange" d="M300 556 V200 H411 V171"/>
+        <path class="wire w-orange" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
         <path class="wire w-green" d="M463 171 V214 H575 V290 H522"/>
         <path class="wire w-blue" d="M489 171 V200 H610 V320 H522"/>
         <path class="wire w-yellow" d="M380 556 V512 H565 V410 H522"/>
@@ -529,23 +530,17 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <path class="wire w-red hid" d="M530 335 H457"/>
         <path class="wire w-black" d="M735 365 H530"/>
         <path class="wire w-black hid" d="M530 365 H457"/>
-        <path class="rlead" d="M300 534 H333 A7 7 0 0 1 347 534 H352 M372 534 H380"/>
-        <rect class="resistor o" x="352" y="528" width="20" height="12" rx="3"/>
         <circle class="dot-black" cx="340" cy="410" r="5"/>
-        <circle class="dot-red" cx="300" cy="380" r="5"/>
-        <circle class="dot-red" cx="300" cy="534" r="4.5"/>
-        <circle class="dot-yellow" cx="380" cy="534" r="4.5"/>
-        <text class="t-s" x="390" y="532">10 kΩ</text>
-        <text class="t-s muted" x="390" y="546">podciąganie</text>
+        <circle class="dot-orange" cx="300" cy="380" r="5"/>
 
         <text class="t-s" x="292" y="300" text-anchor="end">3,3 V</text>
         <text class="t-s" x="320" y="300" text-anchor="middle">GND</text>
         <text class="t-s" x="581" y="252">SCL</text>
         <text class="t-s" x="616" y="252">SDA</text>
-        <text class="t-s" x="572" y="470">impulsy</text>
+        <text class="t-s" x="572" y="470">impulsy 3,3 V</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 2.</b> Wersja prosta, bez styków ładowania i bez brzęczyka. Styki pokazuje rysunek 7, a brzęczyk tabela poniżej. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
+    <figcaption><b>Rysunek 2.</b> Akumulator, przełącznik i wyświetlacz. Stronę czujnika pokazuje rysunek 3, styki ładowania rysunek 7, a brzęczyk tabela poniżej. Kropka oznacza łączenie przewodów. Przewody, które idą do tego samego pola, są połączone obok płytki i przykryte koszulką termokurczliwą, a do pola idzie jeden krótki przewód. Przerywane końce biegną do dwóch pól akumulatora na spodzie płytki XIAO. Kolejność pól wyświetlacza pochodzi ze strony sklepu. Przed lutowaniem przeczytaj nadruk na swoim wyświetlaczu.</figcaption>
   </figure>
 
   <div class="tablewrap">
@@ -556,14 +551,15 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <tbody>
         <tr><td><span class="sw red"></span>czerwony</td><td>plus akumulatora</td><td>przełącznik suwakowy, potem pole <span class="mono">BAT+</span></td></tr>
         <tr><td><span class="sw black"></span>czarny</td><td>minus akumulatora</td><td>pole <span class="mono">BAT-</span></td></tr>
-        <tr><td><span class="sw red"></span>czerwony</td><td><span class="mono">VCC</span> wyświetlacza i czerwony przewód czujnika</td><td><span class="mono">3V3</span></td></tr>
-        <tr><td><span class="sw black"></span>czarny</td><td><span class="mono">GND</span> wyświetlacza i czarny przewód czujnika</td><td><span class="mono">GND</span></td></tr>
+        <tr><td><span class="sw orange"></span>pomarańczowy</td><td><span class="mono">VCC</span> wyświetlacza, <span class="mono">VIN</span> przetwornicy i <span class="mono">LV</span> konwertera</td><td><span class="mono">3V3</span></td></tr>
+        <tr><td><span class="sw black"></span>czarny</td><td><span class="mono">GND</span> wyświetlacza, <span class="mono">GND</span> przetwornicy i czarny przewód czujnika</td><td><span class="mono">GND</span></td></tr>
         <tr><td><span class="sw blue"></span>niebieski</td><td><span class="mono">SDA</span> wyświetlacza</td><td><span class="mono">D4</span></td></tr>
         <tr><td><span class="sw green"></span>zielony</td><td><span class="mono">SCL</span> wyświetlacza</td><td><span class="mono">D5</span></td></tr>
-        <tr><td><span class="sw yellow"></span>żółty</td><td>żółty przewód czujnika</td><td><span class="mono">D1</span></td></tr>
+        <tr><td><span class="sw yellow"></span>żółty</td><td><span class="mono">L1</span> konwertera</td><td><span class="mono">D1</span></td></tr>
         <tr><td><span class="sw red"></span>czerwony</td><td>plusowy styk ładowania, przez diodę</td><td><span class="mono">5V</span></td></tr>
         <tr><td><span class="sw black"></span>czarny</td><td>drugi styk ładowania</td><td><span class="mono">GND</span></td></tr>
-        <tr><td><span class="sw part"></span>10 kΩ</td><td>żółty przewód czujnika</td><td>czerwony przewód czujnika, czyli to samo co <span class="mono">D1</span> do <span class="mono">3V3</span></td></tr>
+        <tr><td><span class="sw red"></span>czerwony</td><td><span class="mono">VOUT</span> przetwornicy, czyli 5 V</td><td>czerwony przewód czujnika i <span class="mono">HV</span> konwertera</td></tr>
+        <tr><td><span class="sw yellow"></span>żółty</td><td>żółty przewód czujnika</td><td><span class="mono">H1</span> konwertera</td></tr>
         <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>opcjonalny pomiar akumulatora: pole <span class="mono">BAT+</span> do <span class="mono">D2</span></td><td><span class="mono">D2</span> do <span class="mono">GND</span></td></tr>
         <tr><td><span class="sw part"></span>brzęczyk (opcja)</td><td>plus brzęczyka, dłuższa nóżka</td><td><span class="mono">D10</span></td></tr>
         <tr><td><span class="sw part"></span>brzęczyk (opcja)</td><td>minus brzęczyka</td><td><span class="mono">GND</span></td></tr>
@@ -574,7 +570,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="px" viewBox="0 0 765 262" role="img" aria-label="Połączenia wersji 5 V. Przetwornica step-up bierze 3,3 V z płytki XIAO i daje 5 V czujnikowi oraz stronie wysokiej konwertera poziomów. Impulsy czujnika przechodzą przez konwerter poziomów do pinu D1.">
+      <svg class="px" viewBox="0 0 765 262" role="img" aria-label="Połączenia strony czujnika. Przetwornica step-up bierze 3,3 V z płytki XIAO i daje 5 V czujnikowi oraz stronie wysokiej konwertera poziomów. Impulsy czujnika przechodzą przez konwerter poziomów do pinu D1.">
         <rect class="p-pcb o" x="20" y="38" width="110" height="206" rx="8"/>
         <text class="on-dark" x="70" y="62" text-anchor="middle">XIAO</text>
         <circle class="p-pad" cx="118" cy="78" r="6"/>
@@ -627,19 +623,19 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="262" y="111" text-anchor="middle">3,3 V</text>
         <text class="t-s" x="508" y="110" text-anchor="middle">5 V</text>
         <text class="t-s" x="436" y="247" text-anchor="middle">impulsy 5 V</text>
-        <text class="t-s" x="212" y="224" text-anchor="end">impulsy 3,3 V</text>
+        <text class="t-s" x="146" y="248">impulsy 3,3 V</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 3.</b> Wersja 5 V, budowana tylko wtedy, gdy czujnik nie przejdzie testu przy 3,3 V. Zmienia się tylko strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc rezystor 10 kΩ odpada.</figcaption>
+    <figcaption><b>Rysunek 3.</b> Strona czujnika. Przetwornica step-up robi 5 V dla czujnika, a konwerter poziomów obniża impulsy 5 V do 3,3 V. Żółty przewód czujnika nie może iść prosto do <span class="mono">D1</span>, bo 5 V może uszkodzić płytkę XIAO. Konwerter poziomów nie ma pinu masy i ma własne rezystory podciągające, więc osobny rezystor nie jest potrzebny. Napisy pinów są na spodzie obu płytek.</figcaption>
   </figure>
 </section>
 
 <section id="box">
   <h2>Gdzie leży każda część</h2>
-  <p>Wszystkie części są zamocowane w korpusie. Od dolnego końca jest najpierw wolna komora o długości 22 mm. Tam siedzą przełącznik i styki ładowania. Dalej leży wyświetlacz, ekranem w dół nad swoim okienkiem. Resztę dna zajmuje akumulator, a płytka XIAO leży na akumulatorze, portem USB w stronę wolnej komory. Kabel czujnika wchodzi przez wieko przy lewej ściance, między wyświetlaczem a akumulatorem.</p>
+  <p>Wszystkie części są zamocowane w korpusie. Od dolnego końca jest najpierw wolna komora o długości 22 mm. Tam siedzą przełącznik, styki ładowania, przetwornica step-up i konwerter poziomów. Dalej leży wyświetlacz, ekranem w dół nad swoim okienkiem. Resztę dna zajmuje akumulator, a płytka XIAO leży na akumulatorze, portem USB w stronę wolnej komory. Kabel czujnika wchodzi przez wieko przy lewej ściance, między wyświetlaczem a akumulatorem.</p>
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="60 20 1130 1340" role="img" aria-label="Rysunek w skali wnętrza korpusu, widok od tyłu, bez wieka. Od dolnego końca jest wolna komora z dwoma stykami ładowania i przełącznikiem suwakowym. Dalej leży wyświetlacz ekranem w dół nad okienkiem, a potem akumulator z płytką XIAO na wierzchu. Przerywany pierścień przy lewej ściance pokazuje, gdzie kabel czujnika wchodzi przez wieko. Antena stoi na prawej ściance bocznej.">
+      <svg class="mm" viewBox="60 20 1130 1340" role="img" aria-label="Rysunek w skali wnętrza korpusu, widok od tyłu, bez wieka. Od dolnego końca jest wolna komora z dwoma stykami ładowania, przełącznikiem suwakowym, przetwornicą step-up i konwerterem poziomów. Dalej leży wyświetlacz ekranem w dół nad okienkiem, a potem akumulator z płytką XIAO na wierzchu. Przerywany pierścień przy lewej ściance pokazuje, gdzie kabel czujnika wchodzi przez wieko. Antena stoi na prawej ściance bocznej.">
 <text class="hd" x="609.2" y="46" text-anchor="middle">Wnętrze korpusu, widok od tyłu</text>
 <text class="t-s muted" x="609.2" y="80" text-anchor="middle">górny koniec, w stronę lejka</text>
 <rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
@@ -698,11 +694,17 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text class="t-s muted" x="609.2" y="1346" text-anchor="middle">dolny koniec, w stronę zaworu</text>
 <text class="mono t-s" x="515.5" y="1160">-</text>
 <text class="mono t-s" x="625.5" y="1160">+</text>
+<rect class="p-board o" x="516.5" y="961" width="90" height="115" rx="4"/>
+<text class="t-xs on-dark" x="561.5" y="1012" text-anchor="middle">step-</text>
+<text class="t-xs on-dark" x="561.5" y="1030" text-anchor="middle">up</text>
+<rect class="p-board o" x="611.5" y="956" width="130" height="100" rx="4"/>
+<text class="t-xs on-dark" x="676.5" y="1000" text-anchor="middle">konwerter</text>
+<text class="t-xs on-dark" x="676.5" y="1018" text-anchor="middle">poziomów</text>
 <path class="wire w-red" d="M591.5 1142 L576.5 1101 L561.5 1101"/>
 <path class="wire w-red" d="M521.5 1101 L496.5 1101 L464.5 1066 L464.5 608.2 L525.8 608.2"/>
 <rect class="p-plastic o" x="521.5" y="1092" width="40" height="18" rx="3"/>
 <rect class="p-light" x="526.5" y="1092" width="7" height="18"/>
-<text class="t-xs muted" x="586.5" y="1082" text-anchor="middle">dioda, paskiem do XIAO</text>
+<text class="t-xs muted" x="611.5" y="1077">dioda, pasek do XIAO</text>
 <path class="wire w-black" d="M481.5 1142 L455.5 1096 L455.5 582.8 L525.8 582.8"/>
 <path class="cable" d="M386.5 681 L413.5 661"/>
 <circle class="cut" cx="386.5" cy="681" r="20"/>
@@ -710,8 +712,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <path class="wire w-red" d="M766.9 1086 L773.5 1056 L773.5 469 L698 469"/>
 <path class="wire w-black" d="M413.5 661 L455.5 653"/>
 <circle class="dot-black" cx="455.5" cy="653" r="6"/>
-<path class="wire w-red" d="M413.5 661 L437.5 641 L437.5 557.4 L525.8 557.4"/>
-<rect class="resistor o" x="433" y="574" width="18" height="26" rx="3"/>
+<path class="wire w-red" d="M413.5 661 L429.5 681 L429.5 926 L457.5 954 L541.5 954 L541.5 961"/>
 <path class="ribbon" d="M583.5 679 L507.5 636 L507.5 596"/>
 <path class="ribbon" d="M634.5 679 L713.5 636 L713.5 494 L695.5 494"/>
 <path class="coax" d="M654.5 450 L696.5 416 L793.5 416 L793.5 521 L873.5 606 L880.5 671"/>
@@ -745,15 +746,12 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text class="on-dark t-s" x="641.5" y="544" text-anchor="middle">XIAO</text>
 <path class="wire w-red hid" d="M698 469 L585.5 469"/>
 <path class="wire w-black hid" d="M611.5 647 L600.5 506"/>
-<path class="wire w-yellow" d="M413.5 661 L446.5 647 L446.5 570 L705.5 570 L705.5 582.8 L692.2 582.8"/>
+<path class="wire w-yellow" d="M413.5 661 L441.5 681 L441.5 926 L461.5 945 L676.5 945 L676.5 956"/>
 <path class="lead" d="M301 171 H351.5"/>
 <text x="295" y="177" text-anchor="end">Słupek na wkręt (cztery)</text>
 <path class="lead" d="M301 515 H517"/>
 <text x="295" y="521" text-anchor="end">XIAO na akumulatorze,</text>
 <text x="295" y="544" text-anchor="end">na taśmie piankowej</text>
-<path class="lead" d="M301 587 H430"/>
-<text x="295" y="593" text-anchor="end">10 kΩ między żółtym</text>
-<text x="295" y="616" text-anchor="end">a czerwonym</text>
 <path class="lead" d="M301 689 H367.5"/>
 <text x="295" y="695" text-anchor="end">Kabel czujnika wchodzi</text>
 <text x="295" y="718" text-anchor="end">tu przez wieko. Około</text>
@@ -791,7 +789,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="926" y="1278">przechodzi przez ściankę</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 4.</b> Rysunek korpusu w skali, bez wieka. To widok od tyłu, więc lewa i prawa strona są zamienione względem rysunku 1. Przewody wyświetlacza są przerywane. Dokąd idą, pokazuje rysunek 2. Cztery słupki w dnie zostają, a przewody przechodzą między nimi a wyświetlaczem. Przerywany pierścień to otwór na kabel w wieku nad korpusem. Jego miejsce zależy od kabla twojego czujnika.</figcaption>
+    <figcaption><b>Rysunek 4.</b> Rysunek korpusu w skali, bez wieka. To widok od tyłu, więc lewa i prawa strona są zamienione względem rysunku 1. Przewody wyświetlacza są przerywane. Dokąd idą, pokazuje rysunek 2. Przewody między płytką XIAO a przetwornicą i konwerterem nie są narysowane, pokazuje je rysunek 3. Cztery słupki w dnie zostają, a przewody przechodzą między nimi a wyświetlaczem. Przerywany pierścień to otwór na kabel w wieku nad korpusem. Jego miejsce zależy od kabla twojego czujnika.</figcaption>
   </figure>
 
   <figure class="fig">
@@ -905,7 +903,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 
   <figure class="fig">
     <div class="sheet mid narrow">
-      <svg class="mm" viewBox="60 640 1130 720" role="img" aria-label="Dolny koniec korpusu w wersji 5 V. Przetwornica step-up i konwerter poziomów leżą płasko na dnie wolnej komory, między ścianką czołową a wyświetlaczem.">
+      <svg class="mm" viewBox="60 640 1130 720" role="img" aria-label="Dolny koniec korpusu z bliska. Przetwornica step-up i konwerter poziomów leżą płasko na dnie wolnej komory, między ścianką czołową a wyświetlaczem.">
 <rect class="p-wall o" x="310" y="90" width="598.5" height="1098" rx="30"/>
 <rect class="p-floor" x="331.5" y="112" width="555.5" height="1054" rx="10"/>
 <rect class="p-floor" x="711.5" y="1165" width="60" height="26"/>
@@ -983,7 +981,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 <text x="926" y="1232">Przełącznik</text>
       </svg>
     </div>
-    <figcaption><b>Rysunek 6.</b> Dolny koniec w wersji 5 V. Obie płytki leżą płasko na dnie wolnej komory, każda na kawałku taśmy dwustronnej. Przewody nie są narysowane. Dokąd idą, pokazuje rysunek 3. Przewody czujnika dochodzą do komory wzdłuż lewej ścianki.</figcaption>
+    <figcaption><b>Rysunek 6.</b> Dolny koniec z bliska. Obie płytki leżą płasko na dnie wolnej komory, każda na kawałku taśmy dwustronnej. Przewody nie są narysowane. Dokąd idą, pokazuje rysunek 3. Przewody czujnika dochodzą do komory wzdłuż lewej ścianki.</figcaption>
   </figure>
 </section>
 
@@ -1316,7 +1314,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <p class="need">Potrzebne: drukarka, linijka i wszystkie części na biurku.</p>
     <ol class="steps">
       <li><span>Wydrukuj arkusz szablonów w skali 100 %, bez dopasowania do strony. Zmierz obie linijki kontrolne. Każda musi mieć 100 mm, inaczej wydrukuj arkusz jeszcze raz.</span></li>
-      <li><span>Zrób dwa testy na biurku z pliku <span class="mono">docs/wiring.md</span>: test przepływu i test przy 3,3 V. Od nich zależy, czy budujesz tę wersję, czy wersję 5 V.</span></li>
+      <li><span>Testy zasilania czujnika są już zrobione. Przy 3,3 V czujnik działał, a przy około 2,6 V milczał, dlatego budujesz wersję 5 V. Wyniki są w pliku <span class="mono">docs/decisions.md</span>.</span></li>
       <li><span>Połóż części na szablonie 3 i sprawdź, czy mieszczą się w swoich obrysach. Wyświetlacz połóż polami lutowniczymi w stronę górnego końca. Jego świecące pole musi leżeć w obrysie okienka. Jeśli wychodzi poza obrys, przesuń okienko na szablonie 1 o tyle samo.</span></li>
       <li><span>Wykręć jeden wkręt z pokrywki czujnika, zmierz go i policz wszystkie. Do przykręcenia wieka potrzebne są takie same wkręty, dłuższe o około 3 mm.</span></li>
     </ol>
@@ -1325,7 +1323,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <ol class="steps">
       <li><span>Owiń oba gwinty czujnika taśmą PTFE, około 10 zwojów na gwint. Nawijaj ciasno i w tę stronę, w którą nakręca się złączkę. Wtedy taśma nie zsuwa się przy nakręcaniu.</span></li>
       <li><span>Nakręć na każdy gwint złączkę mosiężną. Dokręcaj tylko ręką, bez klucza, bo gwint czujnika jest plastikowy. Zatrzymaj się tam, gdzie płaskie boki obu nakrętek są ustawione równo.</span></li>
-      <li><span>Przepuść przez moduł wodę i sprawdź, czy z zewnątrz zostaje suchy. Jeśli cieknie na gwincie, dołóż taśmy albo włóż do złączki płaską gumową uszczelkę 3/4 cala. Potem wytrzyj moduł do sucha.</span></li>
+      <li><span>Przepuść przez moduł wodę i sprawdź, czy z zewnątrz zostaje suchy. Jeśli cieknie na gwincie, dołóż taśmy albo włóż do złączki płaską gumową uszczelkę 3/4 cala. Potem wytrzyj moduł do sucha. Zmierz też czas, w jakim z pełnego leja wypływa 1 l wody, raz z czujnikiem i raz bez niego. Jeśli czujnik wydłuża ten czas o więcej niż jedną czwartą, za mocno hamuje przepływ, więc go nie przyklejaj.</span></li>
     </ol>
     <h3>Etap 3. Obudowa: cięcie i wiercenie</h3>
     <p class="need">Potrzebne: nożyczki, taśma klejąca, szpilka, miękki ołówek, wiertła 2,5 mm, 3 mm i 4 mm, pilnik iglak i ostry nożyk.</p>
@@ -1347,7 +1345,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <ol class="steps">
       <li><span>Uszczelka: połóż wałek silikonu na krawędzi korpusu i pierścień na każdym słupku na wkręt. Posmaruj spód wieka wazeliną i przykręć je lekko do pustego korpusu. Dokładny opis jest w części o uszczelnieniach.</span></li>
       <li><span>Okienko: wytnij przezroczystą płytkę według szablonu 5. Przyklej ją od zewnątrz na okienko, z klejem dookoła całej krawędzi. Zostaw obudowę na dobę.</span></li>
-      <li><span>Wieko na czujniku: odkręć wieko od korpusu. Przeszlifuj papierem ściernym zewnętrzną stronę wieka i pokrywkę czujnika, a potem przetrzyj obie alkoholem.</span></li>
+      <li><span>Wieko na czujniku: klej łączy je na stałe. Jeśli nie wiesz jeszcze, czy czujnik hamuje przepływ, przełóż teraz tylko kabel przez wieko, a ten krok i dwa następne zrób po próbie z wodą z etapu 7. Gdy kleisz, najpierw odkręć wieko od korpusu. Przeszlifuj papierem ściernym zewnętrzną stronę wieka i pokrywkę czujnika, a potem przetrzyj obie alkoholem.</span></li>
       <li><span>Wykręć wkręty pokrywki i cały czas dociskaj pokrywkę. Rozprowadź klej epoksydowy na pokrywce, przełóż kabel przez jego otwór i połóż wieko. Wkręć dłuższe wkręty od wewnętrznej strony wieka.</span></li>
       <li><span>Załóż na kabel małą opaskę zaciskową po wewnętrznej stronie wieka. Wypełnij szczelinę wokół kabla silikonem z obu stron i zostaw wszystko na dobę.</span></li>
     </ol>
@@ -1357,20 +1355,22 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <li><span>Wyświetlacz: wylutuj listwę pinów, przylutuj do pól cztery przewody po około 8 cm i zaklej punkty lutowania taśmą. Połóż wyświetlacz ekranem w dół nad okienkiem, polami w stronę górnego końca, i przymocuj go przy krawędziach klejem na gorąco. Nie dopuść kleju do szkła.</span></li>
       <li><span>Przełącznik: przylutuj dwa przewody, do środkowego pinu i do jednego skrajnego. Posmaruj suwak odrobiną wazeliny, przełóż go przez szczelinę i osadź przełącznik w kleju epoksydowym.</span></li>
       <li><span>Styki ładowania: przełóż każdą śrubę przez jej otwór od środka, z odizolowanym końcem przewodu zaciśniętym pod łbem. Uszczelnij otwór silikonem i dokręć na zewnątrz podkładkę i nakrętkę. Nakrętka kołpakowa na wierzchu zakrywa ostry koniec. Oznacz styk plusowy czerwoną farbą. Wlutuj diodę w przewód plusowy, paskiem w stronę płytki XIAO.</span></li>
-      <li><span>XIAO: przylutuj po jednym przewodzie do pól <span class="mono">BAT+</span> i <span class="mono">BAT-</span> na spodzie i unieruchom oba kroplą kleju.</span></li>
+      <li><span>XIAO: przylutuj po jednym przewodzie do pól <span class="mono">BAT+</span> i <span class="mono">BAT-</span> na spodzie i unieruchom oba kroplą kleju. Nie lutuj listew pinów. Płytka leży na akumulatorze, a ostre piny mogłyby go przebić.</span></li>
+      <li><span>Przetwornica i konwerter: przylutuj przewody prosto do pól, bez listew pinów, bo obie płytki leżą płasko. Przyklej je do dna wolnej komory taśmą dwustronną, tak jak na rysunku 6.</span></li>
       <li><span>Brzęczyk, jeśli go montujesz: zdejmij naklejkę z otworu, jeśli ją ma. Przylutuj po jednym przewodzie do każdej nóżki i zaznacz plus. Przyklej brzęczyk otworem do dna, w lewym rogu wolnej komory, klejem na gorąco tylko na obrzeżu. Miejsce pokazuje szablon 3. Nie wierć dla niego otworu w obudowie.</span></li>
       <li><span>Akumulator: przyklej go do dna taśmą dwustronną, między górnymi słupkami na wkręty, przewodami w stronę wyświetlacza.</span></li>
       <li><span>Przyklej płytkę XIAO do akumulatora dwoma paskami taśmy piankowej, z przewodami akumulatora między paskami. Port USB jest skierowany do dolnego końca. Włóż raz swój kabel USB i sprawdź, czy pasuje.</span></li>
       <li><span>Antena: wepnij jej kabel w gniazdo na płytce XIAO i przyklej antenę do prawej ścianki bocznej.</span></li>
     </ol>
     <h3>Etap 6. Połączenia i testy</h3>
-    <p class="need">Potrzebne: lutownica i taśma izolacyjna albo koszulki termokurczliwe.</p>
+    <p class="need">Potrzebne: lutownica, miernik i taśma izolacyjna albo koszulki termokurczliwe.</p>
     <p class="caution">Przewody akumulatora tnij i lutuj pojedynczo. Akumulator jest zawsze pod napięciem, a dwa gołe końce, które się zetkną, to zwarcie.</p>
     <ol class="steps">
-      <li><span>Kabel czujnika: połóż korpus obok wieka, bo kabel jest krótki. Utnij wtyczkę i zostaw w obudowie około 8 cm kabla. Zdejmij zewnętrzną izolację, jeśli kabel ją ma, żeby trzy przewody łatwo się układały. Przylutuj rezystor 10 kΩ między przewód żółty a czerwony.</span></li>
-      <li><span>Połącz przewody obok płytki XIAO. Czujnik: czerwony do <span class="mono">3V3</span>, czarny do <span class="mono">GND</span>, żółty do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">VCC</span> do <span class="mono">3V3</span>, <span class="mono">GND</span> do <span class="mono">GND</span>, <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>. Brzęczyk, jeśli jest: plus do <span class="mono">D10</span>, minus do <span class="mono">GND</span>.</span></li>
+      <li><span>Kabel czujnika: połóż korpus obok wieka, bo kabel jest krótki. Utnij wtyczkę i zostaw w obudowie około 8 cm kabla. Zdejmij zewnętrzną izolację, jeśli kabel ją ma, żeby trzy przewody łatwo się układały.</span></li>
+      <li><span>Najpierw sama przetwornica: połącz <span class="mono">3V3</span> płytki XIAO z <span class="mono">VIN</span>, a <span class="mono">GND</span> z <span class="mono">GND</span>. Podłącz USB i zmierz napięcie między <span class="mono">VOUT</span> a <span class="mono">GND</span>. Ma być około 5 V. Wgraj też najnowsze oprogramowanie, bo po zamknięciu obudowy port USB jest w środku. Odłącz USB, zanim lutujesz dalej.</span></li>
+      <li><span>Połącz resztę według rysunków 2 i 3. Zasilanie 3,3 V: <span class="mono">3V3</span> do <span class="mono">VIN</span> przetwornicy, <span class="mono">LV</span> konwertera i <span class="mono">VCC</span> wyświetlacza. Zasilanie 5 V: <span class="mono">VOUT</span> do <span class="mono">HV</span> konwertera i czerwonego przewodu czujnika. Masa: <span class="mono">GND</span> płytki XIAO do <span class="mono">GND</span> przetwornicy, <span class="mono">GND</span> wyświetlacza i czarnego przewodu czujnika. Impulsy: żółty przewód czujnika do <span class="mono">H1</span>, a <span class="mono">L1</span> do <span class="mono">D1</span>. Wyświetlacz: <span class="mono">SDA</span> do <span class="mono">D4</span>, <span class="mono">SCL</span> do <span class="mono">D5</span>. Ładowanie: przewód plusowy z diodą do <span class="mono">5V</span>, drugi styk do <span class="mono">GND</span>. Brzęczyk, jeśli jest: plus do <span class="mono">D10</span>, minus do <span class="mono">GND</span>.</span></li>
       <li><span>Przewody akumulatora na końcu. Czarny idzie do przewodu <span class="mono">BAT-</span>. Czerwony idzie do przełącznika, a drugi przewód przełącznika wraca wzdłuż prawej ścianki do <span class="mono">BAT+</span>.</span></li>
-      <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza. Z brzęczykiem usłyszysz krótki sygnał zaraz po włączeniu.</span></li>
+      <li><span>Przed zamknięciem: włącz urządzenie i sprawdź wyświetlacz. Załóż krokodylki na styki i sprawdź, czy zaświeci się lampka ładowania. Dmuchnij przez czujnik i sprawdź, czy stoper rusza. Z brzęczykiem usłyszysz krótki sygnał zaraz po włączeniu. Sprawdź, czy telefon widzi urządzenie <span class="mono">SmartLej</span>. Jeśli płytka XIAO restartuje się przy włączaniu, dolutuj kondensator 100 uF między <span class="mono">3V3</span> a <span class="mono">GND</span>.</span></li>
     </ol>
     <h3>Etap 7. Zamknięcie obudowy i składanie leja</h3>
     <p class="need">Potrzebne: śrubokręt, dwie opaski ślimakowe i ostry nóż do węża.</p>

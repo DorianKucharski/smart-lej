@@ -155,6 +155,7 @@ th {
 .sw.red { background: var(--w-red); }
 .sw.black { background: var(--w-black); }
 .sw.yellow { background: var(--w-yellow); }
+.sw.orange { background: var(--w-orange); }
 .sw.blue { background: var(--w-blue); }
 .sw.green { background: var(--w-green); }
 .sw.part { background: #e8d5a8; outline: 1px solid var(--ink); }
@@ -464,16 +465,16 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="mono" x="744" y="340">+</text>
         <text class="mono" x="744" y="370">-</text>
 
-        <rect class="p-plastic o" x="262" y="556" width="156" height="52" rx="6"/>
-        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">@@wiring_label_07@@</text>
-        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">@@wiring_label_08@@</text>
-        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">@@wiring_label_09@@</text>
+        <rect class="p-board o" x="262" y="556" width="156" height="52" rx="6"/>
+        <text class="t-xs on-dark" x="300" y="572" text-anchor="middle">3V3</text>
+        <text class="t-xs on-dark" x="340" y="572" text-anchor="middle">GND</text>
+        <text class="t-xs on-dark" x="380" y="572" text-anchor="middle">D1</text>
         <text class="on-dark" x="340" y="596" text-anchor="middle">@@wiring_label_10@@</text>
 
         <path class="wire w-black" d="M437 171 V214 H340 V556"/>
         <path class="wire w-black" d="M378 410 H340"/>
-        <path class="wire w-red" d="M300 556 V200 H411 V171"/>
-        <path class="wire w-red" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
+        <path class="wire w-orange" d="M300 556 V200 H411 V171"/>
+        <path class="wire w-orange" d="M378 380 H347 A7 7 0 0 0 333 380 H300"/>
         <path class="wire w-green" d="M463 171 V214 H575 V290 H522"/>
         <path class="wire w-blue" d="M489 171 V200 H610 V320 H522"/>
         <path class="wire w-yellow" d="M380 556 V512 H565 V410 H522"/>
@@ -482,14 +483,8 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <path class="wire w-red hid" d="M530 335 H457"/>
         <path class="wire w-black" d="M735 365 H530"/>
         <path class="wire w-black hid" d="M530 365 H457"/>
-        <path class="rlead" d="M300 534 H333 A7 7 0 0 1 347 534 H352 M372 534 H380"/>
-        <rect class="resistor o" x="352" y="528" width="20" height="12" rx="3"/>
         <circle class="dot-black" cx="340" cy="410" r="5"/>
-        <circle class="dot-red" cx="300" cy="380" r="5"/>
-        <circle class="dot-red" cx="300" cy="534" r="4.5"/>
-        <circle class="dot-yellow" cx="380" cy="534" r="4.5"/>
-        <text class="t-s" x="390" y="532">10 kΩ</text>
-        <text class="t-s muted" x="390" y="546">@@wiring_label_11@@</text>
+        <circle class="dot-orange" cx="300" cy="380" r="5"/>
 
         <text class="t-s" x="292" y="300" text-anchor="end">@@wiring_label_12@@</text>
         <text class="t-s" x="320" y="300" text-anchor="middle">GND</text>
@@ -516,7 +511,8 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <tr><td>@@wiring_cell_15@@</td><td>@@wiring_cell_16@@</td><td><span class="mono">D1</span></td></tr>
         <tr><td>@@wiring_cell_17@@</td><td>@@wiring_cell_18@@</td><td><span class="mono">5V</span></td></tr>
         <tr><td>@@wiring_cell_19@@</td><td>@@wiring_cell_20@@</td><td><span class="mono">GND</span></td></tr>
-        <tr><td><span class="sw part"></span>10 kΩ</td><td>@@wiring_cell_21@@</td><td>@@wiring_cell_22@@</td></tr>
+        <tr><td>@@wiring_cell_17@@</td><td>@@wiring_cell_21@@</td><td>@@wiring_cell_22@@</td></tr>
+        <tr><td>@@wiring_cell_15@@</td><td>@@wiring_cell_29@@</td><td>@@wiring_cell_30@@</td></tr>
         <tr><td><span class="sw part"></span>2 x 10 kΩ</td><td>@@wiring_cell_23@@</td><td>@@wiring_cell_24@@</td></tr>
         <tr><td>@@wiring_cell_25@@</td><td>@@wiring_cell_26@@</td><td><span class="mono">D10</span></td></tr>
         <tr><td>@@wiring_cell_27@@</td><td>@@wiring_cell_28@@</td><td><span class="mono">GND</span></td></tr>
@@ -580,7 +576,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
         <text class="t-s" x="262" y="111" text-anchor="middle">@@wiring_label_20@@</text>
         <text class="t-s" x="508" y="110" text-anchor="middle">5 V</text>
         <text class="t-s" x="436" y="247" text-anchor="middle">@@wiring_label_21@@</text>
-        <text class="t-s" x="212" y="224" text-anchor="end">@@wiring_label_22@@</text>
+        <text class="t-s" x="146" y="248">@@wiring_label_22@@</text>
       </svg>
     </div>
     <figcaption>@@wiring_caption_02@@</figcaption>
@@ -777,6 +773,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
       <li><span>@@steps_step_25@@</span></li>
       <li><span>@@steps_step_26@@</span></li>
       <li><span>@@steps_step_27@@</span></li>
+      <li><span>@@steps_step_42@@</span></li>
       <li><span>@@steps_step_41@@</span></li>
       <li><span>@@steps_step_28@@</span></li>
       <li><span>@@steps_step_29@@</span></li>
@@ -787,6 +784,7 @@ svg.tpl .t-rule { fill: none; stroke: var(--ink); stroke-width: 1.5; }
     <p class="caution">@@steps_text_01@@</p>
     <ol class="steps">
       <li><span>@@steps_step_31@@</span></li>
+      <li><span>@@steps_step_43@@</span></li>
       <li><span>@@steps_step_32@@</span></li>
       <li><span>@@steps_step_33@@</span></li>
       <li><span>@@steps_step_34@@</span></li>
