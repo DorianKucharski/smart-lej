@@ -51,7 +51,7 @@ void runEndsThreeSecondsAfterLastCountedPulse() {
   assert(outcome.runWasKept);
   assert(!outcome.state.runIsOpen);
   assert(outcome.keptRun.durationMs == 1790);
-  assert(outcome.keptRun.volumeMl == 500);
+  assert(outcome.keptRun.volumeMl == 566);
 }
 
 void lateSeriesOfEightPulsesDoesNotExtendRun() {
@@ -60,7 +60,7 @@ void lateSeriesOfEightPulsesDoesNotExtendRun() {
   const TickOutcome outcome = afterTick(state, 6000);
   assert(outcome.runWasKept);
   assert(outcome.keptRun.durationMs == 1790);
-  assert(outcome.keptRun.volumeMl == 500);
+  assert(outcome.keptRun.volumeMl == 566);
 }
 
 void lateSeriesOfNinePulsesExtendsRunAndPauseCounts() {
@@ -70,7 +70,7 @@ void lateSeriesOfNinePulsesExtendsRunAndPauseCounts() {
   const TickOutcome outcome = afterTick(state, 7080);
   assert(outcome.runWasKept);
   assert(outcome.keptRun.durationMs == 3080);
-  assert(outcome.keptRun.volumeMl == 525);
+  assert(outcome.keptRun.volumeMl == 594);
 }
 
 void runDoesNotEndWhileNewSeriesIsStillComing() {
@@ -80,7 +80,7 @@ void runDoesNotEndWhileNewSeriesIsStillComing() {
 }
 
 void runBelowHundredMillilitresIsDropped() {
-  const RunDetectorState state = afterSeries(detectorWithoutRun(), 1000, 35);
+  const RunDetectorState state = afterSeries(detectorWithoutRun(), 1000, 31);
   const TickOutcome outcome = afterTick(state, 5000);
   assert(!outcome.runWasKept);
   assert(!outcome.state.runIsOpen);

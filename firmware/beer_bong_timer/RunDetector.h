@@ -8,8 +8,8 @@ constexpr uint32_t longestGapInsideSeriesMs = 150;
 constexpr uint32_t pulsesThatStartRun = 18;
 constexpr uint32_t pulsesThatResumeRun = 9;
 constexpr uint32_t quietTimeThatEndsRunMs = 3000;
-constexpr uint32_t fewestPulsesOfKeptRun = 36;
-constexpr uint32_t pulsesPerLitre = 360;
+constexpr uint32_t fewestPulsesOfKeptRun = 32;
+constexpr uint32_t pulsesPerLitre = 318;
 
 enum class RunPhase : uint8_t { Ready, Flowing, Paused };
 

@@ -35,12 +35,12 @@ Beer runs over the box, so every part sits in the base, behind a silicone gasket
 
 There is no button. The device works like this:
 
-1. A steady flow of at least 50 ml starts the timer. A stray pulse or the filling of the hose does not.
+1. A steady flow of at least 57 ml starts the timer. A stray pulse or the filling of the hose does not.
 2. The measurement ends after 3 seconds without flow.
 3. The time is counted from the first pulse of the flow to the last one, so the 3 seconds of waiting are not in the result.
 4. The result stays on the display. The next flow starts a new measurement.
 
-The sensor gives 360 pulses per litre, so the device also knows the volume. A measurement below 100 ml is dropped as dripping.
+The sensor gives 318 pulses per litre, so the device also knows the volume. A measurement below 100 ml is dropped as dripping.
 
 ## Documents
 
