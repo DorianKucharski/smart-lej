@@ -35,7 +35,12 @@
         <item quantity="other">%1$d runs</item>
     </plurals>
     <string name="google_health">Google Health</string>
-    <string name="health_explanation">Choose which player is you. SmartLej then writes each new run of this player to Health Connect, and Google Health reads the calories from there. Every run counts as a beer with %1$s%% alcohol and %2$s kcal per 100 ml.</string>
+    <string name="health_is_off">Off. No runs are written to Google Health.</string>
+    <string name="health_is_on">New runs of %1$s are written to Health Connect, and Google Health reads the calories from there.</string>
+    <string name="set_up_health">Set up</string>
+    <string name="health_choice_title">Whose Google Health is on this phone?</string>
+    <string name="health_nobody">Nobody, turn it off</string>
+    <string name="health_explanation">This does not change who drinks now. You choose that in the Drink tab. Every run counts as a beer with %1$s%% alcohol and %2$s kcal per 100 ml.</string>
     <string name="health_is_not_allowed">SmartLej is not allowed to write to Health Connect, so the runs do not get there. You can allow it in the app settings, under Permissions.</string>
     <string name="open_app_settings">Open app settings</string>
     <string name="health_privacy_title">SmartLej and your health data</string>

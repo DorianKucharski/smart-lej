@@ -136,7 +136,7 @@ What it does:
 
 - Drink tab: the state of the connection, the choice of who drinks now, the last run in large digits and the 20 most recent runs. During a run the large digits show the running time and the volume. A run can be deleted, for example after a spill. The screen stays on while this tab is open.
 - Players tab: add and delete players. Deleting a player deletes the runs of this player too.
-- Google Health section in the Players tab: choose which player is the owner of the phone. The section shows only on Android 17 and newer. See below.
+- Google Health section in the Players tab: the Set up button opens a list where you choose which player is the owner of the phone. This does not change who drinks now. The section shows only on Android 17 and newer. See below.
 - Ranking tab: the best time of each player, fastest first. Only runs of at least 400 ml count, so a short sip cannot win. The limit is our choice and is one constant in the code.
 - About tab: links to the build guide and to this repository. They open in the browser.
 
