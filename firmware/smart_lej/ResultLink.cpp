@@ -4,6 +4,7 @@
 #include <BLEDevice.h>
 #include <BLEServer.h>
 #include <mutex>
+#include <set>
 
 namespace smartlej {
 
@@ -13,23 +14,38 @@ constexpr char advertisedDeviceName[] = "SmartLej";
 constexpr char timerServiceUuid[] = "7b1d0001-5c3a-4e2b-9f6a-2d8c41e0b7a5";
 constexpr char resultCharacteristicUuid[] = "7b1d0002-5c3a-4e2b-9f6a-2d8c41e0b7a5";
 constexpr char playerCharacteristicUuid[] = "7b1d0003-5c3a-4e2b-9f6a-2d8c41e0b7a5";
+constexpr char liveCharacteristicUuid[] = "7b1d0004-5c3a-4e2b-9f6a-2d8c41e0b7a5";
 
 constexpr uint16_t notificationsBit = 0x0001;
+constexpr uint32_t mostConnectionsAtOnce = CONFIG_BT_NIMBLE_MAX_CONNECTIONS;
 
 BLECharacteristic* resultCharacteristic = nullptr;
-volatile bool phoneHoldsConnection = false;
-volatile bool phoneAskedForNotifications = false;
+BLECharacteristic* liveCharacteristic = nullptr;
+std::mutex resultListenersGuard;
+std::set<uint16_t> connectionsListeningForResults;
 std::mutex playerGuard;
 std::string playerFromPhone;
 
+void forgetResultListener(uint16_t connectionHandle) {
+  const std::lock_guard<std::mutex> lock(resultListenersGuard);
+  connectionsListeningForResults.erase(connectionHandle);
+}
+
+void rememberResultListener(uint16_t connectionHandle) {
+  const std::lock_guard<std::mutex> lock(resultListenersGuard);
+  connectionsListeningForResults.insert(connectionHandle);
+}
+
 class ConnectionWatcher : public BLEServerCallbacks {
-  void onConnect(BLEServer*) override {
-    phoneHoldsConnection = true;
+  void onConnect(BLEServer* server) override {
+    const uint32_t connectionsWithNewOne = server->getConnectedCount() + 1;
+    if (connectionsWithNewOne < mostConnectionsAtOnce) {
+      BLEDevice::startAdvertising();
+    }
   }
 
-  void onDisconnect(BLEServer*) override {
-    phoneHoldsConnection = false;
-    phoneAskedForNotifications = false;
+  void onDisconnect(BLEServer*, ble_gap_conn_desc* connection) override {
+    forgetResultListener(connection->conn_handle);
     BLEDevice::startAdvertising();
   }
 };
@@ -43,14 +59,19 @@ class PlayerReceiver : public BLECharacteristicCallbacks {
   }
 };
 
-class SubscriptionWatcher : public BLECharacteristicCallbacks {
-  void onSubscribe(BLECharacteristic*, ble_gap_conn_desc*, uint16_t subscriptionBits) override {
-    phoneAskedForNotifications = (subscriptionBits & notificationsBit) != 0;
+class ResultSubscriptionWatcher : public BLECharacteristicCallbacks {
+  void onSubscribe(BLECharacteristic*, ble_gap_conn_desc* connection, uint16_t subscriptionBits) override {
+    const bool notificationsAreWanted = (subscriptionBits & notificationsBit) != 0;
+    if (notificationsAreWanted) {
+      rememberResultListener(connection->conn_handle);
+    } else {
+      forgetResultListener(connection->conn_handle);
+    }
   }
 };
 
 ConnectionWatcher connectionWatcher;
-SubscriptionWatcher subscriptionWatcher;
+ResultSubscriptionWatcher resultSubscriptionWatcher;
 PlayerReceiver playerReceiver;
 
 }
@@ -63,7 +84,10 @@ void startResultLink() {
 
   resultCharacteristic = timerService->createCharacteristic(
       resultCharacteristicUuid, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
-  resultCharacteristic->setCallbacks(&subscriptionWatcher);
+  resultCharacteristic->setCallbacks(&resultSubscriptionWatcher);
+
+  liveCharacteristic = timerService->createCharacteristic(
+      liveCharacteristicUuid, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
 
   BLECharacteristic* playerCharacteristic = timerService->createCharacteristic(
       playerCharacteristicUuid, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);
@@ -76,12 +100,9 @@ void startResultLink() {
   BLEDevice::startAdvertising();
 }
 
-bool phoneIsConnected() {
-  return phoneHoldsConnection;
-}
-
 bool phoneListensForResults() {
-  return phoneHoldsConnection && phoneAskedForNotifications;
+  const std::lock_guard<std::mutex> lock(resultListenersGuard);
+  return !connectionsListeningForResults.empty();
 }
 
 std::string playerSetByPhone() {
@@ -93,6 +114,12 @@ void notifyPhoneOfResult(const MeasuredRun& run) {
   const std::string payload = resultPayloadOf(run);
   resultCharacteristic->setValue(reinterpret_cast<const uint8_t*>(payload.data()), payload.size());
   resultCharacteristic->notify();
+}
+
+void notifyListenersOfLiveReading(const LiveReading& reading) {
+  const std::string payload = livePayloadOf(reading);
+  liveCharacteristic->setValue(reinterpret_cast<const uint8_t*>(payload.data()), payload.size());
+  liveCharacteristic->notify();
 }
 
 }

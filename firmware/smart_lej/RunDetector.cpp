@@ -31,10 +31,13 @@ RunDetectorState stateWithUncountedSeries(const RunDetectorState& state, const P
 
 FinishedRun finishedRunOf(const RunDetectorState& state) {
   const uint32_t durationMs = state.lastCountedPulseMs - state.runStartMs;
-  const uint32_t volumeMl = state.countedPulses * 1000 / pulsesPerLitre;
-  return FinishedRun{durationMs, volumeMl};
+  return FinishedRun{durationMs, countedVolumeMl(state)};
 }
 
+}
+
+uint32_t countedVolumeMl(const RunDetectorState& state) {
+  return state.countedPulses * 1000 / pulsesPerLitre;
 }
 
 RunDetectorState detectorWithoutRun() {

@@ -24,7 +24,7 @@ void drawTopLine(const ScreenContent& content) {
   display.setFont(u8g2_font_6x13_te);
   display.drawUTF8(0, topLineBaselineY, content.player.c_str());
   char linkText[12];
-  if (content.phoneIsConnected) {
+  if (content.phoneListensForResults) {
     snprintf(linkText, sizeof(linkText), "BT");
   } else if (content.unsentRunCount > 0) {
     snprintf(linkText, sizeof(linkText), "kept %u", static_cast<unsigned>(content.unsentRunCount));
@@ -46,11 +46,10 @@ void drawTime(uint32_t timeMs) {
 }
 
 void drawBottomLine(const ScreenContent& content) {
-  if (!content.deviceIsReady) {
-    return;
-  }
   display.setFont(u8g2_font_6x13_te);
-  display.drawStr(0, bottomLineBaselineY, "READY");
+  if (content.deviceIsReady) {
+    display.drawStr(0, bottomLineBaselineY, "READY");
+  }
   char volumeText[12];
   snprintf(volumeText, sizeof(volumeText), "%lu ml", static_cast<unsigned long>(content.shownVolumeMl));
   drawTextEndingAtRightEdge(bottomLineBaselineY, volumeText);

@@ -44,5 +44,6 @@ RunDetectorState afterPulse(const RunDetectorState& state, uint32_t pulseMs);
 TickOutcome afterTick(const RunDetectorState& state, uint32_t nowMs);
 RunPhase phaseAt(const RunDetectorState& state, uint32_t nowMs);
 uint32_t shownRunTimeMs(const RunDetectorState& state, uint32_t nowMs);
+uint32_t countedVolumeMl(const RunDetectorState& state);
 
 }
