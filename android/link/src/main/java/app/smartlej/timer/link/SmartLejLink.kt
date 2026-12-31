@@ -16,6 +16,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelUuid
+import android.os.SystemClock
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,29 +27,40 @@ import kotlinx.coroutines.flow.asStateFlow
 
 enum class LinkState { BLUETOOTH_OFF, SEARCHING, CONNECTED }
 
+enum class LinkChannel(internal val characteristic: UUID) {
+    RESULTS(UUID.fromString("7b1d0002-5c3a-4e2b-9f6a-2d8c41e0b7a5")),
+    LIVE(UUID.fromString("7b1d0004-5c3a-4e2b-9f6a-2d8c41e0b7a5")),
+}
+
 private val TIMER_SERVICE: UUID = UUID.fromString("7b1d0001-5c3a-4e2b-9f6a-2d8c41e0b7a5")
-private val RESULT_CHARACTERISTIC: UUID = UUID.fromString("7b1d0002-5c3a-4e2b-9f6a-2d8c41e0b7a5")
 private val PLAYER_CHARACTERISTIC: UUID = UUID.fromString("7b1d0003-5c3a-4e2b-9f6a-2d8c41e0b7a5")
 private val SUBSCRIPTION_DESCRIPTOR: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
 private const val RESULTS_WAITING_FOR_COLLECTOR = 64
 
 @SuppressLint("MissingPermission")
-class SmartLejLink(private val context: Context) {
+class SmartLejLink(
+    private val context: Context,
+    private val requiredChannel: LinkChannel,
+    private val optionalChannel: LinkChannel? = null,
+) {
 
     private val mainThread = Handler(Looper.getMainLooper())
     private val bluetoothAdapter = context.getSystemService(BluetoothManager::class.java).adapter
     private val linkState = MutableStateFlow(LinkState.SEARCHING)
     private val receivedResults = MutableSharedFlow<TimerResult>(extraBufferCapacity = RESULTS_WAITING_FOR_COLLECTOR)
+    private val liveReading = MutableStateFlow<ReceivedReading?>(null)
 
     private var linkIsWanted = false
     private var scanIsRunning = false
     private var openGatt: BluetoothGatt? = null
-    private var wantedPlayerName = ""
+    private var characteristicsToSubscribe = emptyList<BluetoothGattCharacteristic>()
+    private var wantedPlayerName: String? = null
     private var playerNameOnDevice: String? = null
     private var playerWriteIsInFlight = false
 
     val state: StateFlow<LinkState> = linkState.asStateFlow()
     val results: SharedFlow<TimerResult> = receivedResults.asSharedFlow()
+    val live: StateFlow<ReceivedReading?> = liveReading.asStateFlow()
 
     fun start() {
         linkIsWanted = true
@@ -99,6 +111,8 @@ class SmartLejLink(private val context: Context) {
 
     private fun forgetGatt() {
         openGatt = null
+        liveReading.value = null
+        characteristicsToSubscribe = emptyList()
         playerNameOnDevice = null
         playerWriteIsInFlight = false
     }
@@ -109,26 +123,45 @@ class SmartLejLink(private val context: Context) {
         searchUnlessLinked()
     }
 
-    private fun subscribeToResults(gatt: BluetoothGatt) {
-        val resultCharacteristic = gatt.getService(TIMER_SERVICE)?.getCharacteristic(RESULT_CHARACTERISTIC)
-        val subscription = resultCharacteristic?.getDescriptor(SUBSCRIPTION_DESCRIPTOR)
-        if (resultCharacteristic == null || subscription == null) {
+    private fun subscribeToChannels(gatt: BluetoothGatt) {
+        val timerService = gatt.getService(TIMER_SERVICE)
+        val offeredCharacteristics = listOfNotNull(requiredChannel, optionalChannel)
+            .mapNotNull { timerService?.getCharacteristic(it.characteristic) }
+        val requiredChannelIsOffered = offeredCharacteristics.any { it.uuid == requiredChannel.characteristic }
+        if (!requiredChannelIsOffered) {
             gatt.disconnect()
             return
         }
-        gatt.setCharacteristicNotification(resultCharacteristic, true)
+        characteristicsToSubscribe = offeredCharacteristics
+        subscribeToNextCharacteristic(gatt)
+    }
+
+    private fun subscribeToNextCharacteristic(gatt: BluetoothGatt) {
+        val characteristic = characteristicsToSubscribe.firstOrNull()
+        if (characteristic == null) {
+            linkState.value = LinkState.CONNECTED
+            writeWantedPlayerWhenPossible()
+            return
+        }
+        characteristicsToSubscribe = characteristicsToSubscribe.drop(1)
+        val subscription = characteristic.getDescriptor(SUBSCRIPTION_DESCRIPTOR)
+        if (subscription == null) {
+            gatt.disconnect()
+            return
+        }
+        gatt.setCharacteristicNotification(characteristic, true)
         gatt.writeDescriptor(subscription, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
     }
 
     private fun writeWantedPlayerWhenPossible() {
         val gatt = openGatt
+        val nameBeingWritten = wantedPlayerName
         val linkIsReady = linkState.value == LinkState.CONNECTED
-        val deviceShowsWantedPlayer = playerNameOnDevice == wantedPlayerName
-        if (gatt == null || !linkIsReady || playerWriteIsInFlight || deviceShowsWantedPlayer) {
+        val deviceShowsWantedPlayer = playerNameOnDevice == nameBeingWritten
+        if (gatt == null || nameBeingWritten == null || !linkIsReady || playerWriteIsInFlight || deviceShowsWantedPlayer) {
             return
         }
         val playerCharacteristic = gatt.getService(TIMER_SERVICE)?.getCharacteristic(PLAYER_CHARACTERISTIC) ?: return
-        val nameBeingWritten = wantedPlayerName
         val writeStatus = gatt.writeCharacteristic(
             playerCharacteristic,
             nameBeingWritten.toByteArray(Charsets.UTF_8),
@@ -138,6 +171,10 @@ class SmartLejLink(private val context: Context) {
             playerWriteIsInFlight = true
             playerNameOnDevice = nameBeingWritten
         }
+    }
+
+    private fun showReading(reading: LiveReading) {
+        liveReading.value = ReceivedReading(reading, SystemClock.elapsedRealtime())
     }
 
     private val scanCallback = object : ScanCallback() {
@@ -167,7 +204,7 @@ class SmartLejLink(private val context: Context) {
         }
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
-            subscribeToResults(gatt)
+            subscribeToChannels(gatt)
         }
 
         override fun onDescriptorWrite(gatt: BluetoothGatt, descriptor: BluetoothGattDescriptor, status: Int) {
@@ -176,8 +213,7 @@ class SmartLejLink(private val context: Context) {
                 gatt.disconnect()
                 return
             }
-            linkState.value = LinkState.CONNECTED
-            writeWantedPlayerWhenPossible()
+            subscribeToNextCharacteristic(gatt)
         }
 
         override fun onCharacteristicWrite(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
@@ -190,9 +226,9 @@ class SmartLejLink(private val context: Context) {
         }
 
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
-            val valueIsResult = characteristic.uuid == RESULT_CHARACTERISTIC
-            if (valueIsResult) {
-                timerResultOf(value)?.let(receivedResults::tryEmit)
+            when (characteristic.uuid) {
+                LinkChannel.RESULTS.characteristic -> timerResultOf(value)?.let(receivedResults::tryEmit)
+                LinkChannel.LIVE.characteristic -> liveReadingOf(value)?.let(::showReading)
             }
         }
     }

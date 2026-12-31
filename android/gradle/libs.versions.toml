@@ -4,6 +4,7 @@ kotlin = "2.5.0"
 ksp = "2.3.16"
 composeBom = "2026.12.00"
 room = "2.8.5"
+wearCompose = "1.7.2"
 activity = "1.13.1"
 lifecycle = "2.11.1"
 coreKtx = "1.20.0"
@@ -22,6 +23,7 @@ androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+androidx-wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", version.ref = "wearCompose" }
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]

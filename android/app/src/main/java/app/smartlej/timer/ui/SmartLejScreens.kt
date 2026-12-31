@@ -31,6 +31,7 @@ private const val PLAYERS_TAB = 1
 fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel = viewModel()) {
     var shownTab by rememberSaveable { mutableIntStateOf(DRINK_TAB) }
     val linkState by viewModel.linkState.collectAsStateWithLifecycle()
+    val live by viewModel.live.collectAsStateWithLifecycle()
     val players by viewModel.players.collectAsStateWithLifecycle()
     val runs by viewModel.runs.collectAsStateWithLifecycle()
     val ranking by viewModel.ranking.collectAsStateWithLifecycle()
@@ -46,6 +47,7 @@ fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel 
             when (shownTab) {
                 DRINK_TAB -> DrinkScreen(
                     linkState = linkState,
+                    live = live,
                     players = players,
                     selectedPlayerId = selectedPlayerId,
                     runs = runs,

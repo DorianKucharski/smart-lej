@@ -12,6 +12,7 @@ import app.smartlej.timer.domain.cleanedPlayerName
 import app.smartlej.timer.domain.payloadNameOf
 import app.smartlej.timer.domain.rankingOf
 import app.smartlej.timer.link.LinkState
+import app.smartlej.timer.link.ReceivedReading
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +32,7 @@ class SmartLejViewModel(application: Application) : AndroidViewModel(application
     private val whileScreenIsShown = SharingStarted.WhileSubscribed(KEEP_FLOWS_AFTER_LAST_SCREEN_MS)
 
     val linkState: StateFlow<LinkState> = smartLejApp.link.state
+    val live: StateFlow<ReceivedReading?> = smartLejApp.link.live
     val selectedPlayerId: StateFlow<Long?> = smartLejApp.selectedPlayerId.asStateFlow()
 
     val players: StateFlow<List<Player>> =

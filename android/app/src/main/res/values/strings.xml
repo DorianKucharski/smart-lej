@@ -13,6 +13,7 @@
     <string name="who_drinks_now">Who drinks now</string>
     <string name="nobody">Nobody</string>
     <string name="no_players_yet">Add players in the Players tab.</string>
+    <string name="current_run">Now</string>
     <string name="last_run">Last run</string>
     <string name="no_runs_yet">No runs yet.</string>
     <string name="recent_runs">Recent runs</string>

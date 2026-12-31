@@ -1,5 +1,6 @@
 package app.smartlej.timer.ui
 
+import android.os.SystemClock
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -28,13 +32,17 @@ import app.smartlej.timer.R
 import app.smartlej.timer.data.Player
 import app.smartlej.timer.data.Run
 import app.smartlej.timer.link.LinkState
+import app.smartlej.timer.link.ReceivedReading
+import app.smartlej.timer.link.RunPhase
 import app.smartlej.timer.link.secondsTextOf
 
 private const val MOST_RECENT_RUNS_SHOWN = 20
+private const val DIGITS_OF_EQUAL_WIDTH = "tnum"
 
 @Composable
 fun DrinkScreen(
     linkState: LinkState,
+    live: ReceivedReading?,
     players: List<Player>,
     selectedPlayerId: Long?,
     runs: List<ShownRun>,
@@ -49,7 +57,14 @@ fun DrinkScreen(
     ) {
         item { LinkStatus(linkState, onTurnBluetoothOn) }
         item { PlayerChoice(players, selectedPlayerId, onSelectPlayer) }
-        item { LastRun(runs.firstOrNull()) }
+        item {
+            val runIsOpen = live != null && live.reading.runIsOpen
+            if (runIsOpen) {
+                CurrentRun(live, playerName = players.firstOrNull { it.id == selectedPlayerId }?.name)
+            } else {
+                LastRun(runs.firstOrNull())
+            }
+        }
         item { Text(stringResource(R.string.recent_runs), style = MaterialTheme.typography.titleMedium) }
         items(runs.take(MOST_RECENT_RUNS_SHOWN), key = { it.run.id }) { shownRun ->
             RecentRunRow(shownRun, onDelete = { onDeleteRun(shownRun.run) })
@@ -112,22 +127,52 @@ private fun PlayerChoice(players: List<Player>, selectedPlayerId: Long?, onSelec
 }
 
 @Composable
+private fun CurrentRun(live: ReceivedReading, playerName: String?) {
+    RunCard(stringResource(R.string.current_run)) {
+        RunNumbers(runningTimeMsOf(live), live.reading.volumeMl, playerName)
+    }
+}
+
+@Composable
 private fun LastRun(lastRun: ShownRun?) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.last_run), style = MaterialTheme.typography.titleMedium)
-            if (lastRun == null) {
-                Text(stringResource(R.string.no_runs_yet))
-                return@Column
-            }
-            Text(
-                stringResource(R.string.seconds, secondsTextOf(lastRun.run.durationMs)),
-                style = MaterialTheme.typography.displayLarge,
-            )
-            Text(stringResource(R.string.millilitres, lastRun.run.volumeMl), style = MaterialTheme.typography.titleLarge)
-            Text(lastRun.playerName ?: stringResource(R.string.run_without_player))
+    RunCard(stringResource(R.string.last_run)) {
+        if (lastRun == null) {
+            Text(stringResource(R.string.no_runs_yet))
+        } else {
+            RunNumbers(lastRun.run.durationMs, lastRun.run.volumeMl, lastRun.playerName)
         }
     }
+}
+
+@Composable
+private fun RunCard(title: String, content: @Composable () -> Unit) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            content()
+        }
+    }
+}
+
+@Composable
+private fun RunNumbers(durationMs: Long, volumeMl: Int, playerName: String?) {
+    Text(
+        stringResource(R.string.seconds, secondsTextOf(durationMs)),
+        style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = DIGITS_OF_EQUAL_WIDTH),
+    )
+    Text(stringResource(R.string.millilitres, volumeMl), style = MaterialTheme.typography.titleLarge)
+    Text(playerName ?: stringResource(R.string.run_without_player))
+}
+
+@Composable
+private fun runningTimeMsOf(live: ReceivedReading): Long {
+    val runningTimeMs by produceState(live.reading.timeMs, live) {
+        value = live.shownTimeMsAt(SystemClock.elapsedRealtime())
+        while (live.reading.phase == RunPhase.FLOWING) {
+            withFrameMillis { value = live.shownTimeMsAt(SystemClock.elapsedRealtime()) }
+        }
+    }
+    return runningTimeMs
 }
 
 @Composable

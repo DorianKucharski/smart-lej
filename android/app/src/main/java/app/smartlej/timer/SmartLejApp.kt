@@ -7,6 +7,7 @@ import app.smartlej.timer.data.Run
 import app.smartlej.timer.data.SmartLejDao
 import app.smartlej.timer.data.SmartLejDatabase
 import app.smartlej.timer.domain.payloadNameOf
+import app.smartlej.timer.link.LinkChannel
 import app.smartlej.timer.link.SmartLejLink
 import app.smartlej.timer.link.TimerResult
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +16,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
+private const val NAME_OF_NO_PLAYER = ""
+
 class SmartLejApp : Application() {
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -22,7 +25,10 @@ class SmartLejApp : Application() {
     val smartLejDao: SmartLejDao by lazy {
         Room.databaseBuilder(this, SmartLejDatabase::class.java, "smart-lej.db").build().smartLejDao()
     }
-    val link: SmartLejLink by lazy { SmartLejLink(this) }
+    val link: SmartLejLink by lazy {
+        SmartLejLink(this, requiredChannel = LinkChannel.RESULTS, optionalChannel = LinkChannel.LIVE)
+            .apply { showPlayerOnDevice(NAME_OF_NO_PLAYER) }
+    }
     val selectedPlayerId = MutableStateFlow<Long?>(null)
 
     override fun onCreate() {
