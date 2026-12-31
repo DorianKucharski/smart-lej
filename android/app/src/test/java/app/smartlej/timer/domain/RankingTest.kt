@@ -23,10 +23,4 @@ class RankingTest {
 
         assertEquals(listOf(RankingRow("Ala", 4800, 400, 1)), rankingOf(runs))
     }
-
-    @Test
-    fun timeIsShownWithHundredthsCutLikeOnTheDevice() {
-        assertEquals("4.82", secondsTextOf(4829))
-        assertEquals("12.05", secondsTextOf(12050))
-    }
 }

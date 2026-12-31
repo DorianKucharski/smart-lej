@@ -20,9 +20,3 @@ fun rankingOf(runs: List<RankedRun>): List<RankingRow> =
             RankingRow(playerName, bestRun.durationMs, bestRun.volumeMl, runsOfPlayer.size)
         }
         .sortedBy { it.bestDurationMs }
-
-fun secondsTextOf(durationMs: Long): String {
-    val wholeSeconds = durationMs / 1000
-    val hundredths = durationMs % 1000 / 10
-    return "$wholeSeconds.${hundredths.toString().padStart(2, '0')}"
-}
