@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Beer Bong</string>
+    <string name="app_name">SmartLej</string>
     <string name="tab_drink">Drink</string>
     <string name="tab_players">Players</string>
     <string name="tab_ranking">Ranking</string>
     <string name="link_bluetooth_off">Bluetooth is off</string>
-    <string name="link_searching">Looking for the beer bong</string>
-    <string name="link_connected">Connected to the beer bong</string>
+    <string name="link_searching">Looking for SmartLej</string>
+    <string name="link_connected">Connected to SmartLej</string>
     <string name="turn_bluetooth_on">Turn Bluetooth on</string>
-    <string name="permission_explanation">The app needs Bluetooth to find the beer bong and to receive the results.</string>
+    <string name="permission_explanation">The app needs Bluetooth to find SmartLej and to receive the results.</string>
     <string name="allow_bluetooth">Allow Bluetooth</string>
     <string name="who_drinks_now">Who drinks now</string>
     <string name="nobody">Nobody</string>
@@ -23,7 +23,7 @@
     <string name="cancel">Cancel</string>
     <string name="new_player_name">Name of the new player</string>
     <string name="add_player">Add</string>
-    <string name="name_is_taken">This name is the same as another one in its first 12 bytes. The beer bong cannot tell them apart.</string>
+    <string name="name_is_taken">This name is the same as another one in its first 12 bytes. SmartLej cannot tell them apart.</string>
     <string name="delete_player_title">Delete %1$s?</string>
     <string name="delete_player_text">All runs of this player are deleted too.</string>
     <string name="ranking_rule">Best time of each player, from runs of at least %1$d ml.</string>

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "beer-bong-timer"
+rootProject.name = "smart-lej"
 include(":app")

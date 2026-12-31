@@ -1,13 +1,13 @@
 {
   "page": {
     "page_language": "en",
-    "page_title": "Beer bong timer build",
-    "page_search_description": "Build drawings and a step by step guide for a hobby beer bong timer: a flow sensor, an ESP32 board, a display and a battery in a sealed box screwed onto the sensor. The page shows a wiring diagram, scale drawings and an A4 sheet of 1:1 templates for drilling the box. It also covers the seals, charging through two contacts and the build in seven stages. It looks like a technical drawing sheet, also known as an assembly guide or drilling templates.",
-    "top_text_01": "Electronic beer bong · build drawings · 2026-12-30",
-    "top_heading_01": "How the timer goes together",
+    "page_title": "SmartLej build guide",
+    "page_search_description": "Build drawings and a step by step guide for SmartLej, a hobby beer bong timer: a flow sensor, an ESP32 board, a display and a battery in a sealed box screwed onto the sensor. The page shows a wiring diagram, scale drawings and an A4 sheet of 1:1 templates for drilling the box. It also covers the seals, charging through two contacts and the build in seven stages. It looks like a technical drawing sheet, also known as an assembly guide or drilling templates.",
+    "top_text_01": "SmartLej · build drawings · 2026-12-30",
+    "top_heading_01": "How SmartLej goes together",
     "top_text_02": "Every part sits in the base of the box. The lid is glued and screwed to the flow sensor, and only the sensor cable passes through it. The box has no open charging port: it charges through two screw contacts in the lower end wall. The drawings show the 5 V version, because in the test the flow sensor did not work at about 2.6 V. The step-up converter makes 5 V for it, and the level converter brings its pulses down to 3.3 V. All dimensions are in millimetres.",
     "device_heading_01": "The finished device",
-    "device_figure_alt_01": "Front view of the beer bong: funnel, hose and the box with the display window. The flow sensor and its two brass connectors sit behind the box and are drawn dashed. The slide switch and two charging contacts are at the lower end of the box. Below it come a short hose piece and the valve.",
+    "device_figure_alt_01": "Front view of SmartLej: funnel, hose and the box with the display window. The flow sensor and its two brass connectors sit behind the box and are drawn dashed. The slide switch and two charging contacts are at the lower end of the box. Below it come a short hose piece and the valve.",
     "device_caption_01": "<b>Figure 1.</b> Front view. The box is drawn to scale. The flow sensor and its connectors are behind the box, so they are drawn dashed and only close to their real size. The funnel and the hose above the box are shortened.",
     "device_item_01": "The box is the Kradex Z76, 110 x 60 x 28 mm. It sits on the flow sensor, so it adds no length to the stiff part of the hose.",
     "device_item_02": "The flow sensor and the two brass connectors are one fixed module. The threads are sealed with PTFE tape, and the flat sides of the two nuts are lined up.",

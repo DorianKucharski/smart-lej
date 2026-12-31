@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "app.beerbong.timer"
+    namespace = "app.smartlej.timer"
 
     compileSdk {
         version = release(37) {
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.beerbong.timer"
+        applicationId = "app.smartlej.timer"
         minSdk = 33
         targetSdk = 37
         versionCode = 1

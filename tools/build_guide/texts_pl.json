@@ -1,13 +1,13 @@
 {
   "page": {
     "page_language": "pl",
-    "page_title": "Budowa stopera do beer bonga",
-    "page_search_description": "Rysunki montażowe i instrukcja krok po kroku hobbystycznego stopera do beer bonga: czujnik przepływu, płytka ESP32, wyświetlacz i akumulator w szczelnej obudowie przykręconej do czujnika. Strona pokazuje schemat połączeń, rysunki w skali i arkusz A4 z szablonami 1:1 do wiercenia obudowy. Opisuje też uszczelnienie, ładowanie przez dwa styki i budowę w siedmiu etapach. Wygląda jak arkusz rysunku technicznego, inne nazwy to instrukcja montażu i szablony wiercenia.",
-    "top_text_01": "Elektroniczny beer bong · rysunki montażowe · 2026-12-30",
-    "top_heading_01": "Jak złożyć stoper",
+    "page_title": "Budowa SmartLeja",
+    "page_search_description": "Rysunki montażowe i instrukcja krok po kroku SmartLeja, czyli hobbystycznego stopera do beer bonga: czujnik przepływu, płytka ESP32, wyświetlacz i akumulator w szczelnej obudowie przykręconej do czujnika. Strona pokazuje schemat połączeń, rysunki w skali i arkusz A4 z szablonami 1:1 do wiercenia obudowy. Opisuje też uszczelnienie, ładowanie przez dwa styki i budowę w siedmiu etapach. Wygląda jak arkusz rysunku technicznego, inne nazwy to instrukcja montażu i szablony wiercenia.",
+    "top_text_01": "SmartLej · rysunki montażowe · 2026-12-30",
+    "top_heading_01": "Jak złożyć SmartLeja",
     "top_text_02": "Wszystkie części siedzą w korpusie, czyli w głębszej części obudowy. Wieko jest przyklejone i przykręcone do czujnika przepływu, a przechodzi przez nie tylko kabel czujnika. Obudowa nie ma otwartego gniazda ładowania. Akumulator ładuje się przez dwa styki śrubowe w dolnej ściance czołowej. Rysunki pokazują wersję 5 V, bo w teście czujnik przepływu nie działał przy około 2,6 V. Przetwornica step-up robi dla niego 5 V, a konwerter poziomów obniża jego impulsy do 3,3 V. Wszystkie wymiary są w milimetrach.",
     "device_heading_01": "Gotowe urządzenie",
-    "device_figure_alt_01": "Widok beer bonga z przodu. Od góry: lejek, wąż i obudowa z okienkiem wyświetlacza. Czujnik przepływu i dwie złączki mosiężne są za obudową i są narysowane linią przerywaną. Na dolnym końcu obudowy są przełącznik suwakowy i dwa styki ładowania. Niżej jest krótki kawałek węża i zawór.",
+    "device_figure_alt_01": "Widok SmartLeja z przodu. Od góry: lejek, wąż i obudowa z okienkiem wyświetlacza. Czujnik przepływu i dwie złączki mosiężne są za obudową i są narysowane linią przerywaną. Na dolnym końcu obudowy są przełącznik suwakowy i dwa styki ładowania. Niżej jest krótki kawałek węża i zawór.",
     "device_caption_01": "<b>Rysunek 1.</b> Widok z przodu. Obudowa jest narysowana w skali. Czujnik przepływu i złączki są za obudową, więc są narysowane linią przerywaną, w wymiarach bliskich rzeczywistym. Lejek i wąż nad obudową są skrócone.",
     "device_item_01": "Obudowa to Kradex Z76, 110 x 60 x 28 mm. Siedzi na czujniku przepływu, więc nie wydłuża sztywnej części węża.",
     "device_item_02": "Czujnik przepływu i dwie złączki mosiężne to jeden stały moduł. Gwinty są uszczelnione taśmą PTFE, a płaskie boki obu nakrętek są ustawione równo.",
