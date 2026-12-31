@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartLej</string>
+    <string name="link_bluetooth_off">Bluetooth is off</string>
+    <string name="link_searching">Looking for SmartLej</string>
+    <string name="link_connected">Connected to SmartLej</string>
+    <string name="permission_explanation">The app needs Bluetooth to find SmartLej.</string>
+    <string name="allow_bluetooth">Allow</string>
+    <string name="ready">Ready</string>
+    <string name="current_run">Now</string>
+    <string name="last_run">Last run</string>
+    <string name="millilitres">%1$d ml</string>
+</resources>

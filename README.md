@@ -1,6 +1,6 @@
 # SmartLej
 
-SmartLej is a timer for a beer bong, which is a funnel with a hose and a valve at the end. It measures the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players.
+SmartLej is a timer for a beer bong, which is a funnel with a hose and a valve at the end. It measures the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players. A second app shows the time and the volume live on a watch.
 
 Status on 2026-12-30: the device is built and works. Two other AI models reviewed the design in three rounds before that. The confirmed points are already in the documents. The list of them and the decisions still open are in [docs/decisions.md](docs/decisions.md).
 
@@ -51,7 +51,7 @@ The sensor gives 318 pulses per litre, so the device also knows the volume. A me
 - [docs/build-templates-a4.pdf](docs/build-templates-a4.pdf) - one A4 sheet of 1:1 templates for the window, the holes in the lower end wall, the lid and the place of each part. Print it at 100 % and measure the two check rulers
 - [docs/build-templates-a4.pl.pdf](docs/build-templates-a4.pl.pdf) - the same sheet in Polish
 - [tools/build_guide](tools/build_guide) - the script, the page template and one file of texts per language (`texts_en.json`, `texts_pl.json`) that make the drawings. After a change run `python3 tools/build_guide/build_guide.py tools/build_guide/build_guide_template.html tools/build_guide/texts_en.json docs/build-guide.html`, and the same command with `texts_pl.json` and `docs/build-guide.pl.html` for the Polish page. Then make the template sheets with `tools/build_guide/print_templates.sh docs/build-guide.html docs/build-templates-a4.pdf` and the same for the Polish page. This script needs Google Chrome.
-- [docs/firmware-and-app.md](docs/firmware-and-app.md) - firmware logic, Bluetooth interface, the Android app and how to build both
+- [docs/firmware-and-app.md](docs/firmware-and-app.md) - firmware logic, Bluetooth interface, the Android apps and how to build everything
 - [firmware/smart_lej](firmware/smart_lej) - Arduino sketch for the XIAO ESP32-C3
-- [android](android) - Android app in Kotlin
+- [android](android) - Android apps for the phone and the watch, in Kotlin
 - [docs/decisions.md](docs/decisions.md) - decisions, review results, rejected variants and open risks

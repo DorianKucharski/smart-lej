@@ -122,15 +122,19 @@ Over USB the firmware prints the time of every pulse and every finished run at 1
 
 The firmware does not read the battery level yet.
 
-## Android app
+## Android apps
 
-The app is in `android`. It is written in Kotlin with Jetpack Compose, keeps its data in a local Room database and talks to the device with the Bluetooth classes of Android, without an extra library.
+There are two apps in `android`: one for the phone in `app` and one for a watch in `wear`. Both use the same Bluetooth code from `link`.
+
+### Phone
+
+The phone app is written in Kotlin with Jetpack Compose, keeps its data in a local Room database and talks to the device with the Bluetooth classes of Android, without an extra library.
 
 It is built for one phone, a Google Pixel 11 Pro. It compiles against Android 37.2 and targets API level 37. The lowest supported level is API 33, because the app uses the Bluetooth calls added there.
 
 What it does:
 
-- Drink tab: the state of the connection, the choice of who drinks now, the last run in large digits and the 20 most recent runs. A run can be deleted, for example after a spill. The screen stays on while this tab is open.
+- Drink tab: the state of the connection, the choice of who drinks now, the last run in large digits and the 20 most recent runs. During a run the large digits show the running time and the volume. A run can be deleted, for example after a spill. The screen stays on while this tab is open.
 - Players tab: add and delete players. Deleting a player deletes the runs of this player too.
 - Ranking tab: the best time of each player, fastest first. Only runs of at least 400 ml count, so a short sip cannot win. The limit is our choice and is one constant in the code.
 
@@ -139,10 +143,23 @@ How it works with the device:
 - The app asks once for the Bluetooth permission. Then it scans for the service of the device, connects and turns on notifications, as described above. After a lost connection it scans again.
 - It connects only while it is on the screen. Runs made while the phone is locked wait in the device and arrive when the app is opened again.
 - When a player is chosen, the app writes the name to the device, cut to 12 bytes the same way the device cuts it. A result is saved to the player whose cut name is equal to the name in the result. For this reason the app does not accept two players whose names are equal in their first 12 bytes.
+- The running time and the volume come from the `live` characteristic. With older firmware, which does not have it, the app works as before and shows only finished runs.
 - A result with no name, or with a name of a deleted player, is saved without a player. It shows in the recent runs and not in the ranking.
 - The time of a run in the database is the time when the phone received it. For a run that waited in the device this is later than the real time.
 
-The texts in the app are in English.
+### Watch
+
+The watch app is made for a Google Pixel Watch and needs Wear OS 4 or newer. It connects straight to the device, so the phone does not have to be near.
+
+- It shows the time and the volume during a run, and the last run after it.
+- It vibrates once when a run starts and twice when the device saves the run. A dropped run gives no vibration.
+- The screen stays on for 5 minutes after the last run or after the app is opened. Then the watch turns it off as usual, which also closes the connection.
+- It does not save anything and does not take results from the phone. Players and the ranking are only on the phone.
+- It needs firmware with the `live` characteristic. With older firmware it keeps looking for the device.
+
+### Building
+
+The texts in both apps are in English.
 
 Building, from the `android` folder, with a JDK from version 17 and the Android SDK (platform 37.2) in `ANDROID_HOME`:
 
@@ -151,15 +168,30 @@ Building, from the `android` folder, with a JDK from version 17 and the Android 
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+The watch app is installed over Wi-Fi. The watch and the computer must be in the same network:
+
+1. On the watch open Settings, System, About, Versions and tap the build number 7 times.
+2. In Settings, Developer options turn on ADB debugging and Wireless debugging.
+3. In Wireless debugging choose Pair new device. Use the address and the code from this screen in `adb pair`.
+4. Go back one screen. Use the address from there in `adb connect`, because its port is different.
+
+```
+adb pair <address from the pairing screen>
+adb connect <address from the Wireless debugging screen>
+adb -s <the same address as in connect> install -r wear/build/outputs/apk/debug/wear-debug.apk
+```
+
+Turn off Wireless debugging after the install, because it uses the battery.
+
 A build for a release needs the signing key of the owner, which is not in the repository. Set `SMART_LEJ_KEYSTORE_FILE` to the path of the key file and `SMART_LEJ_KEYSTORE_PASSWORD` to its password:
 
 ```
 ./gradlew assembleRelease
 ```
 
-The file is `app/build/outputs/apk/release/app-release.apk`. Without the two variables the build gives an unsigned file, which a phone does not install. Every release must have the same key, because the phone does not accept an update with another one.
+The files are `app/build/outputs/apk/release/app-release.apk` and `wear/build/outputs/apk/release/wear-release.apk`. Without the two variables the build gives unsigned files, which a phone and a watch do not install. Every release must have the same key, because Android does not accept an update with another one.
 
-Android Studio can open the `android` folder as well. Versions used: Android Gradle plugin 9.5.3, Kotlin 2.5.0, Gradle 9.9.4, Compose BOM 2026.12.00, Room 2.8.5.
+Android Studio can open the `android` folder as well. Versions used: Android Gradle plugin 9.5.3, Kotlin 2.5.0, Gradle 9.9.4, Compose BOM 2026.12.00, Wear Compose 1.7.2, Room 2.8.5.
 
 The first test of the Bluetooth interface can still use the ready nRF Connect app, to see the raw bytes.
 
