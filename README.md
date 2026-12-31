@@ -55,3 +55,7 @@ The sensor gives 318 pulses per litre, so the device also knows the volume. A me
 - [firmware/smart_lej](firmware/smart_lej) - Arduino sketch for the XIAO ESP32-C3
 - [android](android) - Android apps for the phone and the watch, in Kotlin
 - [docs/decisions.md](docs/decisions.md) - decisions, review results, rejected variants and open risks
+
+## License
+
+SmartLej is available under the MIT license, see [LICENSE](LICENSE).
