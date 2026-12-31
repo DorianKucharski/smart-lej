@@ -4,6 +4,7 @@
     <string name="tab_drink">Drink</string>
     <string name="tab_players">Players</string>
     <string name="tab_ranking">Ranking</string>
+    <string name="tab_about">About</string>
     <string name="link_bluetooth_off">Bluetooth is off</string>
     <string name="link_searching">Looking for SmartLej</string>
     <string name="link_connected">Connected to SmartLej</string>
@@ -33,4 +34,9 @@
         <item quantity="one">%1$d run</item>
         <item quantity="other">%1$d runs</item>
     </plurals>
+    <string name="about_explanation">SmartLej measures how fast you drink from a beer bong. You can build one yourself: the drawings, the parts list and the code are public.</string>
+    <string name="open_build_guide">How to build SmartLej</string>
+    <string name="open_repository">Project on GitHub</string>
+    <string name="build_guide_address" translatable="false">https://doriankucharski.github.io/smart-lej/build-guide.html</string>
+    <string name="repository_address" translatable="false">https://github.com/DorianKucharski/smart-lej</string>
 </resources>

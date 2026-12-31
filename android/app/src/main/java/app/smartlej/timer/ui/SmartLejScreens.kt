@@ -23,9 +23,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.smartlej.timer.R
 
-private val TAB_TITLES = listOf(R.string.tab_drink, R.string.tab_players, R.string.tab_ranking)
+private val TAB_TITLES = listOf(R.string.tab_drink, R.string.tab_players, R.string.tab_ranking, R.string.tab_about)
 private const val DRINK_TAB = 0
 private const val PLAYERS_TAB = 1
+private const val RANKING_TAB = 2
 
 @Composable
 fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel = viewModel()) {
@@ -60,7 +61,8 @@ fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel 
                     onAddPlayer = viewModel::addPlayer,
                     onDeletePlayer = viewModel::deletePlayer,
                 )
-                else -> RankingScreen(ranking)
+                RANKING_TAB -> RankingScreen(ranking)
+                else -> AboutScreen()
             }
         }
     }
