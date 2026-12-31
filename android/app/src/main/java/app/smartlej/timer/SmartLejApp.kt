@@ -7,6 +7,9 @@ import app.smartlej.timer.data.Run
 import app.smartlej.timer.data.SmartLejDao
 import app.smartlej.timer.data.SmartLejDatabase
 import app.smartlej.timer.domain.payloadNameOf
+import app.smartlej.timer.health.HealthConnect
+import app.smartlej.timer.health.HealthSharing
+import app.smartlej.timer.health.beerIntakeOf
 import app.smartlej.timer.link.LinkChannel
 import app.smartlej.timer.link.SmartLejLink
 import app.smartlej.timer.link.TimerResult
@@ -30,11 +33,21 @@ class SmartLejApp : Application() {
             .apply { showPlayerOnDevice(NAME_OF_NO_PLAYER) }
     }
     val selectedPlayerId = MutableStateFlow<Long?>(null)
+    val healthConnect: HealthConnect by lazy { HealthConnect(this) }
+    val healthSharing: HealthSharing by lazy { HealthSharing(this) }
 
     override fun onCreate() {
         super.onCreate()
         appScope.launch {
-            link.results.collect { result -> smartLejDao.addRun(runOf(result, smartLejDao.playersNow(), System.currentTimeMillis())) }
+            link.results.collect { result -> keep(runOf(result, smartLejDao.playersNow(), System.currentTimeMillis())) }
+        }
+    }
+
+    private suspend fun keep(run: Run) {
+        val keptRun = run.copy(id = smartLejDao.addRun(run))
+        val runIsOfSharedPlayer = keptRun.playerId != null && keptRun.playerId == healthSharing.sharedPlayerId.value
+        if (runIsOfSharedPlayer) {
+            healthConnect.add(beerIntakeOf(keptRun))
         }
     }
 }

@@ -29,7 +29,12 @@ import app.smartlej.timer.domain.NameProblem
 import app.smartlej.timer.domain.problemOfNewPlayerName
 
 @Composable
-fun PlayersScreen(players: List<Player>, onAddPlayer: (String) -> Unit, onDeletePlayer: (Player) -> Unit) {
+fun PlayersScreen(
+    players: List<Player>,
+    onAddPlayer: (String) -> Unit,
+    onDeletePlayer: (Player) -> Unit,
+    sectionBelowPlayers: @Composable () -> Unit,
+) {
     var playerToDelete by remember { mutableStateOf<Player?>(null) }
 
     LazyColumn(
@@ -47,6 +52,7 @@ fun PlayersScreen(players: List<Player>, onAddPlayer: (String) -> Unit, onDelete
                 TextButton(onClick = { playerToDelete = player }) { Text(stringResource(R.string.delete)) }
             }
         }
+        item { sectionBelowPlayers() }
     }
 
     playerToDelete?.let { player ->

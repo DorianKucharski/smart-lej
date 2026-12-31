@@ -11,6 +11,8 @@ import app.smartlej.timer.domain.RankingRow
 import app.smartlej.timer.domain.cleanedPlayerName
 import app.smartlej.timer.domain.payloadNameOf
 import app.smartlej.timer.domain.rankingOf
+import app.smartlej.timer.health.HealthConnect
+import app.smartlej.timer.health.healthKeyOf
 import app.smartlej.timer.link.LinkState
 import app.smartlej.timer.link.ReceivedReading
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,6 +36,8 @@ class SmartLejViewModel(application: Application) : AndroidViewModel(application
     val linkState: StateFlow<LinkState> = smartLejApp.link.state
     val live: StateFlow<ReceivedReading?> = smartLejApp.link.live
     val selectedPlayerId: StateFlow<Long?> = smartLejApp.selectedPlayerId.asStateFlow()
+    val healthConnect: HealthConnect = smartLejApp.healthConnect
+    val sharedPlayerId: StateFlow<Long?> = smartLejApp.healthSharing.sharedPlayerId
 
     val players: StateFlow<List<Player>> =
         smartLejDao.players().stateIn(viewModelScope, whileScreenIsShown, emptyList())
@@ -51,6 +55,8 @@ class SmartLejViewModel(application: Application) : AndroidViewModel(application
         smartLejApp.link.showPlayerOnDevice(payloadName)
     }
 
+    fun sharePlayerWithHealth(player: Player?) = smartLejApp.healthSharing.sharePlayer(player?.id)
+
     fun addPlayer(typedName: String) {
         viewModelScope.launch { smartLejDao.addPlayer(Player(name = cleanedPlayerName(typedName))) }
     }
@@ -60,11 +66,22 @@ class SmartLejViewModel(application: Application) : AndroidViewModel(application
         if (playerIsSelected) {
             selectPlayer(null)
         }
-        viewModelScope.launch { smartLejDao.deletePlayerWithRuns(player.id) }
+        val playerIsShared = sharedPlayerId.value == player.id
+        if (playerIsShared) {
+            sharePlayerWithHealth(null)
+        }
+        viewModelScope.launch {
+            val deletedRuns = smartLejDao.runsOfPlayerNow(player.id)
+            smartLejDao.deletePlayerWithRuns(player.id)
+            healthConnect.remove(deletedRuns.map(::healthKeyOf))
+        }
     }
 
     fun deleteRun(run: Run) {
-        viewModelScope.launch { smartLejDao.deleteRun(run.id) }
+        viewModelScope.launch {
+            smartLejDao.deleteRun(run.id)
+            healthConnect.remove(listOf(healthKeyOf(run)))
+        }
     }
 }
 
