@@ -2,6 +2,7 @@
 #include <deque>
 #include <string>
 
+#include "LiveReading.h"
 #include "PulseCapture.h"
 #include "ResultLink.h"
 #include "ResultPayload.h"
@@ -20,6 +21,8 @@ std::deque<smartlej::MeasuredRun> runsKeptForPhone;
 smartlej::MeasuredRun lastMeasuredRun{0, 0, 0, ""};
 std::string playerOfOpenRun;
 uint32_t lastSendMs = 0;
+smartlej::LiveReading sentReading{smartlej::RunPhase::Ready, 0, 0, 0};
+uint32_t readingSentAtMs = 0;
 smartlej::ScreenContent drawnContent{false, 0, 0, "", false, 0};
 bool screenWasDrawn = false;
 
@@ -52,7 +55,7 @@ void closeRunAfterQuietTime(uint32_t nowMs) {
   }
   const uint16_t runNumber = lastMeasuredRun.number + 1;
   lastMeasuredRun = smartlej::MeasuredRun{runNumber, outcome.keptRun.durationMs,
-                                      static_cast<uint16_t>(outcome.keptRun.volumeMl), playerOfOpenRun};
+                                          static_cast<uint16_t>(outcome.keptRun.volumeMl), playerOfOpenRun};
   keepRunForPhone(lastMeasuredRun);
   smartlej::soundSignal(smartlej::Signal::RunWasKept, nowMs);
   Serial.printf("run %u %lu ms %u ml\n", static_cast<unsigned>(lastMeasuredRun.number),
@@ -69,16 +72,33 @@ void sendOldestKeptRunToPhone(uint32_t nowMs) {
   lastSendMs = nowMs;
 }
 
-smartlej::ScreenContent contentToShowAt(uint32_t nowMs) {
-  const bool deviceIsReady = smartlej::phaseAt(detector, nowMs) == smartlej::RunPhase::Ready;
-  const uint32_t shownTimeMs = deviceIsReady ? lastMeasuredRun.durationMs : smartlej::shownRunTimeMs(detector, nowMs);
-  const std::string shownPlayer = deviceIsReady ? smartlej::playerSetByPhone() : playerOfOpenRun;
-  return smartlej::ScreenContent{deviceIsReady, shownTimeMs, lastMeasuredRun.volumeMl, shownPlayer,
-                             smartlej::phoneIsConnected(), static_cast<uint8_t>(runsKeptForPhone.size())};
+smartlej::LiveReading liveReadingAt(uint32_t nowMs) {
+  const smartlej::RunPhase phase = smartlej::phaseAt(detector, nowMs);
+  if (phase == smartlej::RunPhase::Ready) {
+    return smartlej::LiveReading{phase, lastMeasuredRun.durationMs, lastMeasuredRun.volumeMl, lastMeasuredRun.number};
+  }
+  return smartlej::LiveReading{phase, smartlej::shownRunTimeMs(detector, nowMs),
+                               static_cast<uint16_t>(smartlej::countedVolumeMl(detector)), lastMeasuredRun.number};
 }
 
-void redrawScreenWhenContentChanged(uint32_t nowMs) {
-  const smartlej::ScreenContent content = contentToShowAt(nowMs);
+void sendLiveReadingWhenDue(const smartlej::LiveReading& reading, uint32_t nowMs) {
+  if (!smartlej::nextReadingIsDue(sentReading, readingSentAtMs, reading, nowMs)) {
+    return;
+  }
+  smartlej::notifyListenersOfLiveReading(reading);
+  sentReading = reading;
+  readingSentAtMs = nowMs;
+}
+
+smartlej::ScreenContent contentToShow(const smartlej::LiveReading& reading) {
+  const bool deviceIsReady = reading.phase == smartlej::RunPhase::Ready;
+  const std::string shownPlayer = deviceIsReady ? smartlej::playerSetByPhone() : playerOfOpenRun;
+  return smartlej::ScreenContent{deviceIsReady, reading.timeMs, reading.volumeMl, shownPlayer,
+                                 smartlej::phoneListensForResults(), static_cast<uint8_t>(runsKeptForPhone.size())};
+}
+
+void redrawScreenWhenContentChanged(const smartlej::LiveReading& reading) {
+  const smartlej::ScreenContent content = contentToShow(reading);
   const bool contentIsAlreadyDrawn = screenWasDrawn && content == drawnContent;
   if (contentIsAlreadyDrawn) {
     return;
@@ -106,6 +126,8 @@ void loop() {
   closeRunAfterQuietTime(nowMs);
   smartlej::driveSignalBuzzer(nowMs);
   sendOldestKeptRunToPhone(nowMs);
-  redrawScreenWhenContentChanged(nowMs);
+  const smartlej::LiveReading reading = liveReadingAt(nowMs);
+  sendLiveReadingWhenDue(reading, nowMs);
+  redrawScreenWhenContentChanged(reading);
   delay(1);
 }

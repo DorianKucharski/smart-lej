@@ -17,7 +17,7 @@ When no run is going on, the display shows READY next to the last result. The va
 After the start, a later series counts if it has at least 9 pulses, which is 25 ml. This limit is a compromise. A lower limit lets the rest that drains from the funnel after the run add seconds to the result. A higher limit cuts off the real end of a run when foam stops the flow for a moment.
 
 1. Start: the first pulse of the first series of at least 18 pulses.
-2. During the flow the display shows the running time.
+2. During the flow the display shows the running time and the volume.
 3. When the gap between pulses gets longer than 150 ms, the display freezes at the last pulse before the gap. Single late pulses from the turbine slowing down or from the last drops do not make the result longer.
 4. End: 3 seconds without a new series that counts. The result is the time from the first pulse of the first series to the last pulse of the last series that counts.
 5. If the flow comes back within those 3 seconds with a series of at least 9 pulses, the timer goes on and the pause counts into the result.
@@ -58,9 +58,9 @@ There is no button and no pairing mode. The device is a Bluetooth Low Energy per
 4. When the connection is lost, the device advertises again and the app connects again by itself.
 5. Runs measured without a phone wait in the device. It keeps the last 20 and sends them, oldest first, when a phone connects and turns on notifications. They are kept in working memory only, so they are lost when the device is switched off.
 
-The display shows `BT` when a phone is connected. Without a phone it shows `no BT`, or `kept 3` when three runs wait for a phone.
+The display shows `BT` when a phone is connected and waits for results. A watch alone does not count, because it does not save the results. Without a phone it shows `no BT`, or `kept 3` when three runs wait for a phone.
 
-Two limits follow from this. Any phone in range with the app can connect, because there is no pairing. Only one phone is served at a time.
+Two limits follow from this. Any phone in range with the app can connect, because there is no pairing. Up to three devices can be connected at once, for example a phone and a watch.
 
 ### Service
 
@@ -70,6 +70,7 @@ Service identifier: `7b1d0001-5c3a-4e2b-9f6a-2d8c41e0b7a5`
 |---|---|---|---|
 | result | `7b1d0002-5c3a-4e2b-9f6a-2d8c41e0b7a5` | read, notify | one finished run |
 | player | `7b1d0003-5c3a-4e2b-9f6a-2d8c41e0b7a5` | read, write | name of the player in UTF-8, shown on the display |
+| live | `7b1d0004-5c3a-4e2b-9f6a-2d8c41e0b7a5` | read, notify | the time and the volume at this moment |
 
 Bytes of the result, numbers with the lowest byte first:
 
@@ -83,6 +84,17 @@ Bytes of the result, numbers with the lowest byte first:
 The result is at most 20 bytes, so it fits one notification without any setting on the phone. For this reason the device cuts the player name to 12 bytes, between two characters. Letters with Polish marks take 2 bytes each.
 
 The device keeps the player from the start of the run and sends it back with the result. This way a change of the player during the run cannot move the result to the wrong person.
+
+Bytes of the live reading, numbers with the lowest byte first:
+
+| Bytes | Content |
+|---|---|
+| 0 | state: 0 ready, 1 the liquid flows, 2 the flow stopped and the device waits for the end of the run |
+| 1-4 | time in milliseconds |
+| 5-6 | volume in millilitres |
+| 7-8 | number of the last saved run |
+
+During a run the device sends the live reading 10 times per second, and when it is ready once per second. When the state changes, it sends the reading at once. In the ready state the time and the volume are from the last saved run, so a device that only shows the numbers does not need the result characteristic. The run starts after 57 ml, so the first reading of a run comes a moment after the flow starts, with the right time.
 
 A run is removed from the device when it is sent. The device does not wait for a confirmation from the app, so a run sent in the moment the connection breaks can be lost.
 
@@ -102,7 +114,7 @@ arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 firmware/smar
 The measurement rules, the result bytes and the sound patterns have tests that run on a computer:
 
 ```
-g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/smart_lej/RunDetector.cpp firmware/smart_lej/ResultPayload.cpp firmware/smart_lej/SignalPattern.cpp
+g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/smart_lej/RunDetector.cpp firmware/smart_lej/ResultPayload.cpp firmware/smart_lej/LiveReading.cpp firmware/smart_lej/PayloadBytes.cpp firmware/smart_lej/SignalPattern.cpp
 /tmp/host_tests
 ```
 

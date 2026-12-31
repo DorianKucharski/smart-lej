@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <string>
 
+#include "../smart_lej/LiveReading.h"
 #include "../smart_lej/ResultPayload.h"
 #include "../smart_lej/RunDetector.h"
 #include "../smart_lej/SignalPattern.h"
@@ -118,6 +119,40 @@ void playerNameIsCutBetweenUtf8Characters() {
   assert(playerNameThatFitsPayload(elevenLettersThenTwoByteLetter) == "Abcdefghijk");
 }
 
+void volumeGrowsDuringRun() {
+  const RunDetectorState atStart = afterSeries(detectorWithoutRun(), 1000, 18);
+  const RunDetectorState later = afterSeries(detectorWithoutRun(), 1000, 159);
+  assert(countedVolumeMl(atStart) == 56);
+  assert(countedVolumeMl(later) == 500);
+}
+
+void livePayloadIsLittleEndianAndNineBytesLong() {
+  const std::string payload = livePayloadOf(LiveReading{RunPhase::Flowing, 4820, 500, 0x0102});
+  const std::string expected("\x01\xD4\x12\x00\x00\xF4\x01\x02\x01", 9);
+  assert(payload == expected);
+}
+
+void readingInRunIsDueTenTimesPerSecond() {
+  const LiveReading sent{RunPhase::Flowing, 1000, 100, 3};
+  const LiveReading current{RunPhase::Flowing, 1099, 110, 3};
+  assert(!nextReadingIsDue(sent, 5000, current, 5099));
+  assert(nextReadingIsDue(sent, 5000, current, 5100));
+}
+
+void readingWhenReadyIsDueOncePerSecond() {
+  const LiveReading reading{RunPhase::Ready, 4820, 500, 3};
+  assert(!nextReadingIsDue(reading, 5000, reading, 5999));
+  assert(nextReadingIsDue(reading, 5000, reading, 6000));
+}
+
+void changeOfPhaseOrKeptRunIsSentAtOnce() {
+  const LiveReading ready{RunPhase::Ready, 4820, 500, 3};
+  const LiveReading flowing{RunPhase::Flowing, 180, 56, 3};
+  const LiveReading nextKeptRun{RunPhase::Ready, 5100, 510, 4};
+  assert(nextReadingIsDue(ready, 5000, flowing, 5001));
+  assert(nextReadingIsDue(ready, 5000, nextKeptRun, 5001));
+}
+
 void readySignalIsOneShortBeep() {
   const StartedSignal started{Signal::DeviceIsReady, 1000};
   assert(buzzerSoundsAt(started, 1000));
@@ -172,10 +207,15 @@ int main() {
   payloadIsLittleEndianHeaderThenPlayer();
   payloadNeverExceedsTwentyBytes();
   playerNameIsCutBetweenUtf8Characters();
+  volumeGrowsDuringRun();
+  livePayloadIsLittleEndianAndNineBytesLong();
+  readingInRunIsDueTenTimesPerSecond();
+  readingWhenReadyIsDueOncePerSecond();
+  changeOfPhaseOrKeptRunIsSentAtOnce();
   readySignalIsOneShortBeep();
   startSignalIsOneLongBeep();
   keptRunSignalIsTwoBeepsWithGap();
   signalSurvivesWrapOfMillisecondClock();
-  std::puts("18 host tests passed");
+  std::puts("23 host tests passed");
   return 0;
 }
