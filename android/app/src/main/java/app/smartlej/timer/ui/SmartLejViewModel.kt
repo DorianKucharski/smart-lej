@@ -33,6 +33,7 @@ class SmartLejViewModel(application: Application) : AndroidViewModel(application
 
     val linkState: StateFlow<LinkState> = smartLejApp.link.state
     val live: StateFlow<ReceivedReading?> = smartLejApp.link.live
+    val choiceHasReachedDevice: StateFlow<Boolean> = smartLejApp.link.deviceHasWantedPlayer
     val selectedPlayerId: StateFlow<Long?> = smartLejApp.selectedPlayerId.asStateFlow()
 
     val players: StateFlow<List<Player>> =

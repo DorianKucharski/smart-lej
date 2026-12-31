@@ -34,6 +34,7 @@ fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel 
     val linkState by viewModel.linkState.collectAsStateWithLifecycle()
     val live by viewModel.live.collectAsStateWithLifecycle()
     val players by viewModel.players.collectAsStateWithLifecycle()
+    val choiceHasReachedDevice by viewModel.choiceHasReachedDevice.collectAsStateWithLifecycle()
     val runs by viewModel.runs.collectAsStateWithLifecycle()
     val ranking by viewModel.ranking.collectAsStateWithLifecycle()
     val selectedPlayerId by viewModel.selectedPlayerId.collectAsStateWithLifecycle()
@@ -51,6 +52,7 @@ fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel 
                     live = live,
                     players = players,
                     selectedPlayerId = selectedPlayerId,
+                    choiceHasReachedDevice = choiceHasReachedDevice,
                     runs = runs,
                     onTurnBluetoothOn = onTurnBluetoothOn,
                     onSelectPlayer = viewModel::selectPlayer,

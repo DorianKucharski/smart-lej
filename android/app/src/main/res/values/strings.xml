@@ -13,6 +13,8 @@
     <string name="allow_bluetooth">Allow Bluetooth</string>
     <string name="who_drinks_now">Who drinks now</string>
     <string name="nobody">Nobody</string>
+    <string name="choice_is_on_device">SmartLej has this choice.</string>
+    <string name="choice_is_not_on_device">SmartLej does not have this choice yet.</string>
     <string name="no_players_yet">Add players in the Players tab.</string>
     <string name="current_run">Now</string>
     <string name="last_run">Last run</string>

@@ -45,6 +45,7 @@ fun DrinkScreen(
     live: ReceivedReading?,
     players: List<Player>,
     selectedPlayerId: Long?,
+    choiceHasReachedDevice: Boolean,
     runs: List<ShownRun>,
     onTurnBluetoothOn: () -> Unit,
     onSelectPlayer: (Player?) -> Unit,
@@ -56,7 +57,7 @@ fun DrinkScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item { LinkStatus(linkState, onTurnBluetoothOn) }
-        item { PlayerChoice(players, selectedPlayerId, onSelectPlayer) }
+        item { PlayerChoice(players, selectedPlayerId, choiceHasReachedDevice, onSelectPlayer) }
         item {
             val runIsOpen = live != null && live.reading.runIsOpen
             if (runIsOpen) {
@@ -102,7 +103,12 @@ private fun LinkStatus(linkState: LinkState, onTurnBluetoothOn: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PlayerChoice(players: List<Player>, selectedPlayerId: Long?, onSelectPlayer: (Player?) -> Unit) {
+private fun PlayerChoice(
+    players: List<Player>,
+    selectedPlayerId: Long?,
+    choiceHasReachedDevice: Boolean,
+    onSelectPlayer: (Player?) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.who_drinks_now), style = MaterialTheme.typography.titleMedium)
         if (players.isEmpty()) {
@@ -123,6 +129,8 @@ private fun PlayerChoice(players: List<Player>, selectedPlayerId: Long?, onSelec
                 )
             }
         }
+        val deliveryText = if (choiceHasReachedDevice) R.string.choice_is_on_device else R.string.choice_is_not_on_device
+        Text(stringResource(deliveryText), style = MaterialTheme.typography.bodySmall)
     }
 }
 
