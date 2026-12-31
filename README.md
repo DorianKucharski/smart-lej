@@ -1,8 +1,8 @@
-# Electronic beer bong
+# SmartLej
 
-A beer bong is a funnel with a hose and a valve at the end. This project adds electronics that measure the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players.
+SmartLej is a timer for a beer bong, which is a funnel with a hose and a valve at the end. It measures the drinking time. A flow sensor in the hose detects when the beer starts and stops flowing. A small display shows the time. The device sends each result over Bluetooth to an Android app with a list of players.
 
-Status on 2026-12-23: design, firmware and Android app. The parts were ordered and have arrived, and nothing was built yet. The owner tried the parts by hand, and the box moved from the hose onto the flow sensor. The firmware and the app compile and their tests pass on a computer, but they never ran on the real board or on a phone. Two other AI models reviewed the design in three rounds. The confirmed points are already in the documents. The list of them and the decisions still open are in [docs/decisions.md](docs/decisions.md).
+Status on 2026-12-30: the device is built and works. Two other AI models reviewed the design in three rounds before that. The confirmed points are already in the documents. The list of them and the decisions still open are in [docs/decisions.md](docs/decisions.md).
 
 ## How it works
 
@@ -27,7 +27,7 @@ The electronics are in one sealed box of 110 x 60 x 28 mm that sits on the flow 
 - small slide switch for power
 - 5 V step-up converter and logic level converter for the flow sensor
 
-The last two parts are needed only if the sensor does not work at 3.3 V. A short test decides it before soldering. The test is in [docs/wiring.md](docs/wiring.md).
+The last two parts are there because the sensor gave no pulses at about 2.6 V. The test and its result are in [docs/wiring.md](docs/wiring.md).
 
 Beer runs over the box, so every part sits in the base, behind a silicone gasket. The lid is glued and screwed to the flow sensor, and the base comes off with four screws. The display looks out through a sealed window. The box has no open charging port. Two screws in the lower end wall are the charging contacts, and a USB cable with two clips goes on them. By our estimate one charge lasts about 20 hours of use.
 
@@ -52,6 +52,6 @@ The sensor gives 318 pulses per litre, so the device also knows the volume. A me
 - [docs/build-templates-a4.pl.pdf](docs/build-templates-a4.pl.pdf) - the same sheet in Polish
 - [tools/build_guide](tools/build_guide) - the script, the page template and one file of texts per language (`texts_en.json`, `texts_pl.json`) that make the drawings. After a change run `python3 tools/build_guide/build_guide.py tools/build_guide/build_guide_template.html tools/build_guide/texts_en.json docs/build-guide.html`, and the same command with `texts_pl.json` and `docs/build-guide.pl.html` for the Polish page. Then make the template sheets with `tools/build_guide/print_templates.sh docs/build-guide.html docs/build-templates-a4.pdf` and the same for the Polish page. This script needs Google Chrome.
 - [docs/firmware-and-app.md](docs/firmware-and-app.md) - firmware logic, Bluetooth interface, the Android app and how to build both
-- [firmware/beer_bong_timer](firmware/beer_bong_timer) - Arduino sketch for the XIAO ESP32-C3
+- [firmware/smart_lej](firmware/smart_lej) - Arduino sketch for the XIAO ESP32-C3
 - [android](android) - Android app in Kotlin
 - [docs/decisions.md](docs/decisions.md) - decisions, review results, rejected variants and open risks

@@ -11,11 +11,11 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <application
-        android:name=".BongApp"
+        android:name=".SmartLejApp"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.BeerBong">
+        android:theme="@style/Theme.SmartLej">
         <activity
             android:name=".MainActivity"
             android:exported="true">

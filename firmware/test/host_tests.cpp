@@ -2,11 +2,11 @@
 #include <cstdio>
 #include <string>
 
-#include "../beer_bong_timer/ResultPayload.h"
-#include "../beer_bong_timer/RunDetector.h"
-#include "../beer_bong_timer/SignalPattern.h"
+#include "../smart_lej/ResultPayload.h"
+#include "../smart_lej/RunDetector.h"
+#include "../smart_lej/SignalPattern.h"
 
-using namespace bong;
+using namespace smartlej;
 
 namespace {
 

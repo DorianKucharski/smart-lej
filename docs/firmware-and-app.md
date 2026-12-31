@@ -1,6 +1,6 @@
 # Firmware and app
 
-The firmware is written and is in `firmware/beer_bong_timer`. It was compiled and its measurement logic passes tests on a computer, but it never ran on the real board. The Android app is written and is in `android`. It builds and its tests pass, but it never ran on a phone or against the real device.
+The firmware is written and is in `firmware/smart_lej`. It runs on the real device, and its measurement logic passes tests on a computer. The Android app is written and is in `android`. It builds and its tests pass.
 
 ## Measurement logic
 
@@ -95,14 +95,14 @@ With the Arduino command line tool, from the repository root:
 ```
 arduino-cli core install esp32:esp32
 arduino-cli lib install U8g2
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware/beer_bong_timer
-arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 firmware/beer_bong_timer
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware/smart_lej
+arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 firmware/smart_lej
 ```
 
 The measurement rules, the result bytes and the sound patterns have tests that run on a computer:
 
 ```
-g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/beer_bong_timer/RunDetector.cpp firmware/beer_bong_timer/ResultPayload.cpp firmware/beer_bong_timer/SignalPattern.cpp
+g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/smart_lej/RunDetector.cpp firmware/smart_lej/ResultPayload.cpp firmware/smart_lej/SignalPattern.cpp
 /tmp/host_tests
 ```
 
