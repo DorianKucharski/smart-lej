@@ -36,6 +36,7 @@ fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel 
     val players by viewModel.players.collectAsStateWithLifecycle()
     val runs by viewModel.runs.collectAsStateWithLifecycle()
     val ranking by viewModel.ranking.collectAsStateWithLifecycle()
+    val sharedPlayerId by viewModel.sharedPlayerId.collectAsStateWithLifecycle()
     val selectedPlayerId by viewModel.selectedPlayerId.collectAsStateWithLifecycle()
 
     Scaffold { insets ->
@@ -60,7 +61,11 @@ fun SmartLejScreens(onTurnBluetoothOn: () -> Unit, viewModel: SmartLejViewModel 
                     players = players,
                     onAddPlayer = viewModel::addPlayer,
                     onDeletePlayer = viewModel::deletePlayer,
-                )
+                ) {
+                    if (viewModel.healthConnect.storesBeers) {
+                        HealthSection(viewModel.healthConnect, players, sharedPlayerId, viewModel::sharePlayerWithHealth)
+                    }
+                }
                 RANKING_TAB -> RankingScreen(ranking)
                 else -> AboutScreen()
             }

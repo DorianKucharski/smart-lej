@@ -19,6 +19,9 @@ interface SmartLejDao {
     @Query("SELECT * FROM run ORDER BY receivedAtEpochMs DESC, id DESC")
     fun runsNewestFirst(): Flow<List<Run>>
 
+    @Query("SELECT * FROM run WHERE playerId = :playerId")
+    suspend fun runsOfPlayerNow(playerId: Long): List<Run>
+
     @Insert
     suspend fun addPlayer(player: Player)
 
@@ -26,7 +29,7 @@ interface SmartLejDao {
     suspend fun deletePlayerWithRuns(playerId: Long)
 
     @Insert
-    suspend fun addRun(run: Run)
+    suspend fun addRun(run: Run): Long
 
     @Query("DELETE FROM run WHERE id = :runId")
     suspend fun deleteRun(runId: Long)

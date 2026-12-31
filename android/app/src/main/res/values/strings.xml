@@ -34,6 +34,17 @@
         <item quantity="one">%1$d run</item>
         <item quantity="other">%1$d runs</item>
     </plurals>
+    <string name="google_health">Google Health</string>
+    <string name="health_is_off">Off. No runs are written to Google Health.</string>
+    <string name="health_is_on">New runs of %1$s are written to Health Connect, and Google Health reads the calories from there.</string>
+    <string name="set_up_health">Set up</string>
+    <string name="health_choice_title">Whose Google Health is on this phone?</string>
+    <string name="health_nobody">Nobody, turn it off</string>
+    <string name="health_explanation">This does not change who drinks now. You choose that in the Drink tab. Every run counts as a beer with %1$s%% alcohol and %2$s kcal per 100 ml.</string>
+    <string name="health_is_not_allowed">SmartLej is not allowed to write to Health Connect, so the runs do not get there. You can allow it in the app settings, under Permissions.</string>
+    <string name="open_app_settings">Open app settings</string>
+    <string name="health_privacy_title">SmartLej and your health data</string>
+    <string name="health_privacy_text">SmartLej writes the time, the volume, the calories and the alcohol of your runs to Health Connect on this phone. It does this only for the player that you choose in the Players tab. When you delete a run in SmartLej, it is deleted from Health Connect too, as long as SmartLej is allowed to write there.\n\nSmartLej does not read any health data and does not send anything to the internet.</string>
     <string name="about_explanation">SmartLej measures how fast you drink from a beer bong. You can build one yourself: the drawings, the parts list and the code are public.</string>
     <string name="open_build_guide">How to build SmartLej</string>
     <string name="open_repository">Project on GitHub</string>

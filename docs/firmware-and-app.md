@@ -136,6 +136,7 @@ What it does:
 
 - Drink tab: the state of the connection, the choice of who drinks now, the last run in large digits and the 20 most recent runs. During a run the large digits show the running time and the volume. A run can be deleted, for example after a spill. The screen stays on while this tab is open.
 - Players tab: add and delete players. Deleting a player deletes the runs of this player too.
+- Google Health section in the Players tab: the Set up button opens a list where you choose which player is the owner of the phone. This does not change who drinks now. The section shows only on Android 17 and newer. See below.
 - Ranking tab: the best time of each player, fastest first. Only runs of at least 400 ml count, so a short sip cannot win. The limit is our choice and is one constant in the code.
 - About tab: links to the build guide and to this repository. They open in the browser.
 
@@ -147,6 +148,16 @@ How it works with the device:
 - The running time and the volume come from the `live` characteristic. With older firmware, which does not have it, the app works as before and shows only finished runs.
 - A result with no name, or with a name of a deleted player, is saved without a player. It shows in the recent runs and not in the ranking.
 - The time of a run in the database is the time when the phone received it. For a run that waited in the device this is later than the real time.
+
+How it works with Google Health:
+
+- The app writes to Health Connect, the store for health data that is built into Android. Google Health reads from it when the sync with Health Connect is on in Google Health. No extra library is needed.
+- Only runs that arrive after the player was chosen are written. A run that waited in the device counts too, with the time when the phone received it. Runs of other players and runs without a player stay in SmartLej.
+- One run gives two records: a meal called "Beer" with the calories, and an alcohol record with the volume. The [help page of Google Health](https://support.google.com/googlehealth/answer/14506680), read on 2026-12-31, lists nutrition among the data it reads and does not mention alcohol. So for now the alcohol shows only in Health Connect.
+- SmartLej does not know what is in the funnel. It counts every run as a beer with 5% alcohol and 43 kcal per 100 ml. Both numbers are our estimate for a light beer and are constants in the code.
+- Deleting a run or a player in SmartLej deletes the records from Health Connect too. This needs the same permission as writing. Without it the records stay and can be deleted in the Health Connect settings.
+- When Health Connect refuses a write or a delete, the app writes this to the system log and does not try again.
+- The app asks only for the permission to write these two records. It does not read health data.
 
 ### Watch
 
