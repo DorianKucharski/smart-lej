@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val releaseKeystoreFile = providers.environmentVariable("SMART_LEJ_KEYSTORE_FILE")
+val releaseKeystorePassword = providers.environmentVariable("SMART_LEJ_KEYSTORE_PASSWORD")
+val releaseCanBeSigned = releaseKeystoreFile.isPresent && releaseKeystorePassword.isPresent
+
 android {
     namespace = "app.smartlej.timer"
 
@@ -17,8 +21,18 @@ android {
         applicationId = "app.smartlej.timer"
         minSdk = 33
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    if (releaseCanBeSigned) {
+        val smartLejSigning = signingConfigs.create("release") {
+            storeFile = file(releaseKeystoreFile.get())
+            storePassword = releaseKeystorePassword.get()
+            keyAlias = "smart-lej"
+            keyPassword = releaseKeystorePassword.get()
+        }
+        buildTypes.getByName("release").signingConfig = smartLejSigning
     }
 
     buildFeatures {

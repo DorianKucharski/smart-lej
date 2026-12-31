@@ -139,6 +139,14 @@ Building, from the `android` folder, with a JDK from version 17 and the Android 
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+A build for a release needs the signing key of the owner, which is not in the repository. Set `SMART_LEJ_KEYSTORE_FILE` to the path of the key file and `SMART_LEJ_KEYSTORE_PASSWORD` to its password:
+
+```
+./gradlew assembleRelease
+```
+
+The file is `app/build/outputs/apk/release/app-release.apk`. Without the two variables the build gives an unsigned file, which a phone does not install. Every release must have the same key, because the phone does not accept an update with another one.
+
 Android Studio can open the `android` folder as well. Versions used: Android Gradle plugin 9.5.3, Kotlin 2.5.0, Gradle 9.9.4, Compose BOM 2026.12.00, Room 2.8.5.
 
 The first test of the Bluetooth interface can still use the ready nRF Connect app, to see the raw bytes.
