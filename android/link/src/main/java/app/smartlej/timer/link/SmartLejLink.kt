@@ -8,6 +8,7 @@ import android.bluetooth.BluetoothGattCharacteristic
 import android.bluetooth.BluetoothGattDescriptor
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
+import android.bluetooth.BluetoothStatusCodes
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
@@ -36,6 +37,8 @@ private val TIMER_SERVICE: UUID = UUID.fromString("7b1d0001-5c3a-4e2b-9f6a-2d8c4
 private val PLAYER_CHARACTERISTIC: UUID = UUID.fromString("7b1d0003-5c3a-4e2b-9f6a-2d8c41e0b7a5")
 private val SUBSCRIPTION_DESCRIPTOR: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
 private const val RESULTS_WAITING_FOR_COLLECTOR = 64
+private const val LONGEST_WAIT_FOR_PLAYER_ANSWER_MS = 3000L
+private const val PAUSE_BEFORE_NEXT_PLAYER_WRITE_MS = 500L
 
 @SuppressLint("MissingPermission")
 class SmartLejLink(
@@ -49,6 +52,7 @@ class SmartLejLink(
     private val linkState = MutableStateFlow(LinkState.SEARCHING)
     private val receivedResults = MutableSharedFlow<TimerResult>(extraBufferCapacity = RESULTS_WAITING_FOR_COLLECTOR)
     private val liveReading = MutableStateFlow<ReceivedReading?>(null)
+    private val wantedPlayerIsOnDevice = MutableStateFlow(false)
 
     private var linkIsWanted = false
     private var scanIsRunning = false
@@ -56,11 +60,14 @@ class SmartLejLink(
     private var characteristicsToSubscribe = emptyList<BluetoothGattCharacteristic>()
     private var wantedPlayerName: String? = null
     private var playerNameOnDevice: String? = null
-    private var playerWriteIsInFlight = false
+    private var playerNameInFlight: String? = null
+    private val reconnectAfterUnansweredWrite = Runnable { openGatt?.disconnect() }
+    private val writeWantedPlayerAgain = Runnable { writeWantedPlayerWhenPossible() }
 
     val state: StateFlow<LinkState> = linkState.asStateFlow()
     val results: SharedFlow<TimerResult> = receivedResults.asSharedFlow()
     val live: StateFlow<ReceivedReading?> = liveReading.asStateFlow()
+    val deviceHasWantedPlayer: StateFlow<Boolean> = wantedPlayerIsOnDevice.asStateFlow()
 
     fun start() {
         linkIsWanted = true
@@ -76,6 +83,7 @@ class SmartLejLink(
 
     fun showPlayerOnDevice(payloadName: String) {
         wantedPlayerName = payloadName
+        comparePlayerOnDeviceWithWanted()
         writeWantedPlayerWhenPossible()
     }
 
@@ -113,8 +121,15 @@ class SmartLejLink(
         openGatt = null
         liveReading.value = null
         characteristicsToSubscribe = emptyList()
+        mainThread.removeCallbacks(reconnectAfterUnansweredWrite)
+        mainThread.removeCallbacks(writeWantedPlayerAgain)
+        playerNameInFlight = null
         playerNameOnDevice = null
-        playerWriteIsInFlight = false
+        comparePlayerOnDeviceWithWanted()
+    }
+
+    private fun comparePlayerOnDeviceWithWanted() {
+        wantedPlayerIsOnDevice.value = playerNameOnDevice != null && playerNameOnDevice == wantedPlayerName
     }
 
     private fun searchAgainAfterLoss(lostGatt: BluetoothGatt) {
@@ -150,27 +165,46 @@ class SmartLejLink(
             return
         }
         gatt.setCharacteristicNotification(characteristic, true)
-        gatt.writeDescriptor(subscription, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+        val requestStatus = gatt.writeDescriptor(subscription, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
+        if (requestStatus != BluetoothStatusCodes.SUCCESS) {
+            gatt.disconnect()
+        }
     }
 
     private fun writeWantedPlayerWhenPossible() {
         val gatt = openGatt
         val nameBeingWritten = wantedPlayerName
         val linkIsReady = linkState.value == LinkState.CONNECTED
+        val anotherWriteIsInFlight = playerNameInFlight != null
         val deviceShowsWantedPlayer = playerNameOnDevice == nameBeingWritten
-        if (gatt == null || nameBeingWritten == null || !linkIsReady || playerWriteIsInFlight || deviceShowsWantedPlayer) {
+        if (gatt == null || nameBeingWritten == null || !linkIsReady || anotherWriteIsInFlight || deviceShowsWantedPlayer) {
             return
         }
         val playerCharacteristic = gatt.getService(TIMER_SERVICE)?.getCharacteristic(PLAYER_CHARACTERISTIC) ?: return
-        val writeStatus = gatt.writeCharacteristic(
+        val requestStatus = gatt.writeCharacteristic(
             playerCharacteristic,
             nameBeingWritten.toByteArray(Charsets.UTF_8),
             BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT,
         )
-        if (writeStatus == BluetoothGatt.GATT_SUCCESS) {
-            playerWriteIsInFlight = true
-            playerNameOnDevice = nameBeingWritten
+        if (requestStatus == BluetoothStatusCodes.SUCCESS) {
+            playerNameInFlight = nameBeingWritten
+            mainThread.postDelayed(reconnectAfterUnansweredWrite, LONGEST_WAIT_FOR_PLAYER_ANSWER_MS)
+        } else {
+            writeWantedPlayerAfterPause()
         }
+    }
+
+    private fun writeWantedPlayerAfterPause() {
+        mainThread.removeCallbacks(writeWantedPlayerAgain)
+        mainThread.postDelayed(writeWantedPlayerAgain, PAUSE_BEFORE_NEXT_PLAYER_WRITE_MS)
+    }
+
+    private fun finishPlayerWrite(deviceTookName: Boolean) {
+        mainThread.removeCallbacks(reconnectAfterUnansweredWrite)
+        playerNameOnDevice = if (deviceTookName) playerNameInFlight else null
+        playerNameInFlight = null
+        comparePlayerOnDeviceWithWanted()
+        if (deviceTookName) writeWantedPlayerWhenPossible() else writeWantedPlayerAfterPause()
     }
 
     private fun showReading(reading: LiveReading) {
@@ -217,12 +251,7 @@ class SmartLejLink(
         }
 
         override fun onCharacteristicWrite(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
-            playerWriteIsInFlight = false
-            val writeFailed = status != BluetoothGatt.GATT_SUCCESS
-            if (writeFailed) {
-                playerNameOnDevice = null
-            }
-            writeWantedPlayerWhenPossible()
+            finishPlayerWrite(deviceTookName = status == BluetoothGatt.GATT_SUCCESS)
         }
 
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {

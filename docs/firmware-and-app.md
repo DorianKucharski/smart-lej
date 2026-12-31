@@ -145,6 +145,7 @@ How it works with the device:
 - The app asks once for the Bluetooth permission. Then it scans for the service of the device, connects and turns on notifications, as described above. After a lost connection it scans again.
 - It connects only while it is on the screen. Runs made while the phone is locked wait in the device and arrive when the app is opened again.
 - When a player is chosen, the app writes the name to the device, cut to 12 bytes the same way the device cuts it. A result is saved to the player whose cut name is equal to the name in the result. For this reason the app does not accept two players whose names are equal in their first 12 bytes.
+- The device has to confirm each written name. When the write is refused, the app writes again after 0.5 seconds. When there is no answer for 3 seconds, the app drops the connection, connects again and writes the name again. A line below the names says whether the device has the choice.
 - The running time and the volume come from the `live` characteristic. With older firmware, which does not have it, the app works as before and shows only finished runs.
 - A result with no name, or with a name of a deleted player, is saved without a player. It shows in the recent runs and not in the ranking.
 - The time of a run in the database is the time when the phone received it. For a run that waited in the device this is later than the real time.
