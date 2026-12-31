@@ -16,8 +16,6 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelUuid
-import app.smartlej.timer.domain.TimerResult
-import app.smartlej.timer.domain.timerResultOf
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

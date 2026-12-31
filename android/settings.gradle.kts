@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "smart-lej"
-include(":app")
+include(":app", ":link")

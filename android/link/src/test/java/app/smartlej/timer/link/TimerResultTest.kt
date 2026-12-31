@@ -1,4 +1,4 @@
-package app.smartlej.timer.domain
+package app.smartlej.timer.link
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

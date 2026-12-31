@@ -2,13 +2,13 @@ package app.smartlej.timer
 
 import android.app.Application
 import androidx.room.Room
-import app.smartlej.timer.data.SmartLejDao
-import app.smartlej.timer.data.SmartLejDatabase
 import app.smartlej.timer.data.Player
 import app.smartlej.timer.data.Run
-import app.smartlej.timer.domain.TimerResult
+import app.smartlej.timer.data.SmartLejDao
+import app.smartlej.timer.data.SmartLejDatabase
 import app.smartlej.timer.domain.payloadNameOf
 import app.smartlej.timer.link.SmartLejLink
+import app.smartlej.timer.link.TimerResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

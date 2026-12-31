@@ -1,4 +1,4 @@
-package app.smartlej.timer.domain
+package app.smartlej.timer.link
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

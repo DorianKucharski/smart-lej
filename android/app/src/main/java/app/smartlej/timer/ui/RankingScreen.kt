@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import app.smartlej.timer.R
 import app.smartlej.timer.domain.RankingRow
 import app.smartlej.timer.domain.SMALLEST_RANKED_VOLUME_ML
-import app.smartlej.timer.domain.secondsTextOf
+import app.smartlej.timer.link.secondsTextOf
 
 @Composable
 fun RankingScreen(ranking: List<RankingRow>) {
