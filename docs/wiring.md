@@ -211,6 +211,35 @@ A louder way needs one small NPN transistor, for example a BC547, and a 1 kOhm r
 
 A voltage regulator like the 7805 cannot replace the transistor. It is not a switch, and it needs about 7 V at its input to make 5 V.
 
+## Bierstick version
+
+This version times a Bierstick with two limit switches. It has no flow sensor, no step-up converter and no level converter. The battery, the power switch, the display, the buzzer and the charging contacts are connected as above.
+
+Use small switches with a lever and three pins: C, NO and NC. NO closes when the lever is pressed. NC stays free.
+
+| From | To |
+|---|---|
+| Start switch, pin C | ground |
+| Start switch, pin NO | XIAO D3 |
+| End switch, pin C | ground |
+| End switch, pin NO | XIAO D7 |
+
+No resistors are needed, because the firmware turns on the pull-ups inside the XIAO. D2 stays free for the optional battery level. D6 is not used, because the XIAO sends its boot messages on it and a pressed switch would short it to ground.
+
+### Where the switches go
+
+The Bierstick has an outer tube with the mouthpiece at one end and a collar at the other end. The plunger is a thinner tube that slides through the collar and has a round end plate outside. We know this from the drawings in the [design patent D593,801](https://patents.google.com/patent/USD593801S1/en) and from one photo. We did not measure a real one.
+
+Both switches sit on the collar, outside the tube. So no switch touches the beer inside, and no wire goes to the moving part.
+
+1. End switch: its lever points to the end plate. The plate presses it when the plunger is fully in. Set it so that it clicks just before the plate touches the collar, so the collar takes the force and not the switch.
+2. Start switch: its roller touches the side of the plunger. Pull the plunger fully out and put a narrow ring of tape on it, right under the roller. The ring presses the lever only in this position.
+3. The ring must pass through the collar when the plunger goes in. We do not know how wide the gap is, so try it first with one layer of tape. If the ring does not fit, leave it out. Tie a thin cord between the end plate and the lever, just long enough to pull the lever when the plunger is fully out.
+
+Test the switches before you glue them. Connect the XIAO over USB, open the serial monitor at 115200 baud and move the plunger slowly. Fully out must print `switch start pressed`, and fully in must print `switch end pressed`. A full run must print one line that starts with `run`.
+
+The switches are not sealed. Solder the wires, cover the pins with heat shrink tube and put the switches on the side of the collar that stays up. Take them off or keep them dry when you wash the tube.
+
 ## Things to watch
 
 - The battery pads on the back of the XIAO are small. Use thin wire and fix it with a drop of glue, so a pull on the wire does not tear the pad off.

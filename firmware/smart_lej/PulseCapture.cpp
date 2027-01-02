@@ -31,7 +31,7 @@ void IRAM_ATTR storeTimeOfSensorPulse() {
 }
 
 void startPulseCapture() {
-  pinMode(sensorPulsePin, INPUT);
+  pinMode(sensorPulsePin, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(sensorPulsePin), storeTimeOfSensorPulse, FALLING);
 }
 
