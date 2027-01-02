@@ -48,7 +48,7 @@ void drawTime(uint32_t timeMs) {
 void drawBottomLine(const ScreenContent& content) {
   display.setFont(u8g2_font_6x13_te);
   if (content.deviceIsReady) {
-    display.drawStr(0, bottomLineBaselineY, "READY");
+    display.drawStr(0, bottomLineBaselineY, content.stickIsLoaded ? "GO" : "READY");
   }
   char volumeText[12];
   snprintf(volumeText, sizeof(volumeText), "%lu ml", static_cast<unsigned long>(content.shownVolumeMl));

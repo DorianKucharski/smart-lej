@@ -66,6 +66,14 @@ These were not checked in any shop and are not in the totals. Any DIY store has 
 
 - an active buzzer for 5 V, through-hole, about 12 mm wide: gives the sounds described in [wiring.md](wiring.md). The owner had one, so it was not bought and is not in the totals.
 
+## Limit switches for the Bierstick version
+
+Not ordered yet. The page was read on 2027-01-02 and marked the part as in stock. This version does not need parts 1, 4 and 5 from the Botland list and nothing from Castorama.
+
+| Part | Price | Link |
+|---|---|---|
+| Small limit switch with a roller WK625, 20 x 15 x 6 mm without the lever, pins C, NO and NC, pack of 5, two are used | 11.90 | https://botland.com.pl/czujniki-krancowe/919-wylacznik-czujnik-krancowy-mini-z-rolka-wk625-5szt-5904422372958.html |
+
 ## Other ways to charge with the box closed
 
 Not ordered, and not needed with the screw contacts. Both pages were read on 2026-12-23 and marked the part as in stock. All ways are compared in [decisions.md](decisions.md).

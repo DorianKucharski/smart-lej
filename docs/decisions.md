@@ -131,6 +131,16 @@ What follows from the answers:
 
 Three things are not known. They are the size of the cover screws, the hold of epoxy on the sensor plastic and the side of the cable exit. If no longer screws can be found, the fallback is epoxy and one strap around the box and the sensor, beside the window.
 
+## Bierstick version, added on 2027-01-02
+
+The owner asked for a version with limit switches for a Bierstick.
+
+- One firmware serves both devices, without a build setting. A device has either the flow sensor or the switches, and the inputs that are not connected stay quiet.
+- The Bluetooth interface is the same, so the apps did not change. Runs from the funnel and from the Bierstick go to one ranking in the app.
+- Two switches are used and not one. A single switch at the end cannot tell when the run started.
+- The volume is a fixed 500 ml, because the switches only see the position of the plunger.
+- Not confirmed: the gap between the plunger and the collar, how well the switches hold on the collar and how they stand the beer. The version was not built yet.
+
 ## Rejected variants
 
 Prices are from the shop pages on 2026-12-21.

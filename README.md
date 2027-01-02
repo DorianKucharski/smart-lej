@@ -42,6 +42,16 @@ There is no button. The device works like this:
 
 The sensor gives 318 pulses per litre, so the device also knows the volume. A measurement below 100 ml is dropped as dripping.
 
+## Bierstick version
+
+The same firmware also times a Bierstick, which is a big syringe for beer. You press its end against a wall, and the outer tube slides over the plunger. Two limit switches replace the flow sensor:
+
+1. Pull the plunger all the way out and fill the tube. The start switch is pressed, the device beeps and the display shows GO.
+2. The time starts when the plunger leaves the start switch.
+3. The time ends when the plunger is fully in and presses the end switch.
+
+The switches do not measure the volume, so each run is saved as 500 ml. The phone and watch apps work without changes. The firmware passed its tests on a computer, but nobody has tried it with real switches on a Bierstick yet. The wiring and the places of the switches are in [docs/wiring.md](docs/wiring.md#bierstick-version).
+
 ## Documents
 
 - [docs/parts.md](docs/parts.md) - parts list with links, prices and availability

@@ -6,6 +6,7 @@
 #include "../smart_lej/ResultPayload.h"
 #include "../smart_lej/RunDetector.h"
 #include "../smart_lej/SignalPattern.h"
+#include "../smart_lej/StickDetector.h"
 
 using namespace smartlej;
 
@@ -190,6 +191,104 @@ void signalSurvivesWrapOfMillisecondClock() {
   assert(signalIsOverAt(started, threeHundredMsLater));
 }
 
+StickState afterPress(const StickState& state, StickSwitch pressedSwitch, uint32_t timeMs) {
+  return afterSwitchChange(afterStickTime(state, timeMs).state, SwitchChange{pressedSwitch, true, timeMs});
+}
+
+StickState afterRelease(const StickState& state, StickSwitch releasedSwitch, uint32_t timeMs) {
+  return afterSwitchChange(afterStickTime(state, timeMs).state, SwitchChange{releasedSwitch, false, timeMs});
+}
+
+StickState stickLoadedAt1500() {
+  return afterStickTime(afterPress(stickWithoutRun(), StickSwitch::PlungerAtStart, 1000), 1500).state;
+}
+
+StickState stickRunningSince2000() {
+  return afterRelease(stickLoadedAt1500(), StickSwitch::PlungerAtStart, 2000);
+}
+
+void stickIsLoadedAfterHalfSecondAtStart() {
+  const StickState pressed = afterPress(stickWithoutRun(), StickSwitch::PlungerAtStart, 1000);
+  assert(afterStickTime(pressed, 1499).state.stage == StickStage::NotLoaded);
+  assert(afterStickTime(pressed, 1500).state.stage == StickStage::Loaded);
+}
+
+void plungerThatLeavesStartTooEarlyDoesNotStartRun() {
+  const StickState pressed = afterPress(stickWithoutRun(), StickSwitch::PlungerAtStart, 1000);
+  assert(afterRelease(pressed, StickSwitch::PlungerAtStart, 1400).stage == StickStage::NotLoaded);
+}
+
+void stickRunLastsFromLeavingStartToFirstTouchOfEnd() {
+  const StickState atEnd = afterPress(stickRunningSince2000(), StickSwitch::PlungerAtEnd, 4820);
+  assert(!afterStickTime(atEnd, 4849).keptRun);
+  const StickOutcome outcome = afterStickTime(atEnd, 4850);
+  assert(outcome.keptRun->durationMs == 2820);
+  assert(outcome.keptRun->volumeMl == stickPortionMl);
+  assert(outcome.state.stage == StickStage::NotLoaded);
+}
+
+void stickRunIsKeptOnlyOnce() {
+  const StickState atEnd = afterPress(stickRunningSince2000(), StickSwitch::PlungerAtEnd, 4820);
+  const StickState finished = afterStickTime(atEnd, 4850).state;
+  assert(!afterStickTime(finished, 4900).keptRun);
+}
+
+void bounceOfStartSwitchDoesNotMoveStartOfRun() {
+  const StickState bounced = afterPress(stickRunningSince2000(), StickSwitch::PlungerAtStart, 2004);
+  const StickState running = afterRelease(bounced, StickSwitch::PlungerAtStart, 2007);
+  assert(running.stage == StickStage::Running);
+  assert(running.runStartMs == 2000);
+}
+
+void plungerBackAtStartCancelsRunAndNextMoveStartsNewOne() {
+  const StickState back = afterPress(stickRunningSince2000(), StickSwitch::PlungerAtStart, 2200);
+  assert(afterStickTime(back, 2230).state.stage == StickStage::Loaded);
+  const StickState runningAgain = afterRelease(back, StickSwitch::PlungerAtStart, 3000);
+  assert(runningAgain.stage == StickStage::Running);
+  assert(runningAgain.runStartMs == 3000);
+}
+
+void spikeOnEndSwitchDoesNotFinishRun() {
+  const StickState spiked = afterPress(stickRunningSince2000(), StickSwitch::PlungerAtEnd, 2500);
+  const StickState running = afterRelease(spiked, StickSwitch::PlungerAtEnd, 2503);
+  assert(afterStickTime(running, 2600).state.stage == StickStage::Running);
+  assert(!afterStickTime(running, 2600).keptRun);
+}
+
+void stickRunShorterThanThreeTenthsOfSecondIsDropped() {
+  const StickState atEnd = afterPress(stickRunningSince2000(), StickSwitch::PlungerAtEnd, 2299);
+  const StickOutcome outcome = afterStickTime(atEnd, 2400);
+  assert(!outcome.keptRun);
+  assert(outcome.state.stage == StickStage::NotLoaded);
+}
+
+void stickRunWithoutEndIsDroppedAfterOneMinute() {
+  assert(afterStickTime(stickRunningSince2000(), 61999).state.stage == StickStage::Running);
+  const StickOutcome outcome = afterStickTime(stickRunningSince2000(), 62000);
+  assert(outcome.state.stage == StickStage::NotLoaded);
+  assert(!outcome.keptRun);
+}
+
+void stickWithBothSwitchesPressedIsNotLoaded() {
+  const StickState bothPressed = afterPress(stickLoadedAt1500(), StickSwitch::PlungerAtEnd, 1600);
+  assert(afterStickTime(bothPressed, 1601).state.stage == StickStage::NotLoaded);
+  const StickState startReleased = afterRelease(bothPressed, StickSwitch::PlungerAtStart, 1700);
+  assert(startReleased.stage == StickStage::NotLoaded);
+}
+
+void deviceWithoutStickSwitchesNeverOpensStickRun() {
+  assert(afterStickTime(stickWithoutRun(), 1000000).state.stage == StickStage::NotLoaded);
+}
+
+void stickRunSurvivesWrapOfMillisecondClock() {
+  const uint32_t pressMs = 0xFFFFF000u;
+  const StickState pressed = afterPress(stickWithoutRun(), StickSwitch::PlungerAtStart, pressMs);
+  const StickState loaded = afterStickTime(pressed, pressMs + 500).state;
+  const StickState running = afterRelease(loaded, StickSwitch::PlungerAtStart, 0xFFFFFF00u);
+  const StickState atEnd = afterPress(running, StickSwitch::PlungerAtEnd, 0xFFFFFF00u + 3000);
+  assert(afterStickTime(atEnd, 0xFFFFFF00u + 3030).keptRun->durationMs == 3000);
+}
+
 }
 
 int main() {
@@ -216,6 +315,18 @@ int main() {
   startSignalIsOneLongBeep();
   keptRunSignalIsTwoBeepsWithGap();
   signalSurvivesWrapOfMillisecondClock();
-  std::puts("23 host tests passed");
+  stickIsLoadedAfterHalfSecondAtStart();
+  plungerThatLeavesStartTooEarlyDoesNotStartRun();
+  stickRunLastsFromLeavingStartToFirstTouchOfEnd();
+  stickRunIsKeptOnlyOnce();
+  bounceOfStartSwitchDoesNotMoveStartOfRun();
+  plungerBackAtStartCancelsRunAndNextMoveStartsNewOne();
+  spikeOnEndSwitchDoesNotFinishRun();
+  stickRunShorterThanThreeTenthsOfSecondIsDropped();
+  stickRunWithoutEndIsDroppedAfterOneMinute();
+  stickWithBothSwitchesPressedIsNotLoaded();
+  deviceWithoutStickSwitchesNeverOpensStickRun();
+  stickRunSurvivesWrapOfMillisecondClock();
+  std::puts("35 host tests passed");
   return 0;
 }

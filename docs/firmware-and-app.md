@@ -32,6 +32,27 @@ Three limits follow from these rules. A flow slower than 1.3 l/min is not counte
 
 At 15 l/min the sensor gives about 80 pulses per second, so the time resolution is about 13 ms.
 
+## Measurement logic of the Bierstick version
+
+One firmware serves both versions. It reads the flow sensor and the two limit switches all the time, and a device has only one of them connected. Inputs without a part stay quiet, because the pins have pull-ups.
+
+The start switch is pressed when the plunger is fully out. The end switch is pressed when the plunger is fully in.
+
+1. The stick counts as loaded when the start switch is pressed for 0.5 seconds and the end switch is free. The device gives the ready beep and the display shows GO.
+2. The run starts at the moment the plunger leaves the start switch.
+3. The run ends when the end switch is pressed and stays pressed for 30 ms. The 30 ms are not in the result. They only filter out a knock on the switch.
+4. If the plunger comes back to the start switch for 30 ms, the run is cancelled and the stick is loaded again. So a small move while you fill the tube does no harm.
+5. A run below 0.3 seconds is dropped as a mistake. A run that does not reach the end within 60 seconds is dropped too.
+6. The next run needs the plunger fully out again.
+
+The contacts of a switch bounce for a few milliseconds, so the result can be off by about that much.
+
+Each run is saved with 500 ml, because the switches cannot measure the volume. Fill the tube with one 0.5 l beer. For another portion change `stickPortionMl` in `StickDetector.h`. The app ranks only runs of at least 400 ml.
+
+The Bierstick holds up to 24 US ounces, which is about 710 ml, by a [product page](https://thegadgetflow.com/product/revolutionary-drinking-device/). With 0.5 l inside, the first part of the move pushes out air. This time is in the result.
+
+The limits of 0.5 seconds, 30 ms, 0.3 seconds and 60 seconds are our own choice. They were not tuned on real runs.
+
 ## Sounds
 
 The buzzer on pin D10 gives three signals.
@@ -39,10 +60,11 @@ The buzzer on pin D10 gives three signals.
 | When | Sound |
 |---|---|
 | The device is ready after power on | one short beep of 60 ms |
+| The Bierstick is loaded, so the run can start | one short beep of 60 ms |
 | The timer started | one long beep of 200 ms |
 | A run ended and its result was kept | two beeps of 120 ms with a gap of 120 ms |
 
-The start beep comes when the first series reaches 18 pulses, so about 0.2 seconds after the real start at full flow. The two beeps come 3 seconds after the last flow, when the result is final. A dropped run gives no sound.
+With the flow sensor the start beep comes when the first series reaches 18 pulses, so about 0.2 seconds after the real start at full flow. The two beeps come 3 seconds after the last flow, when the result is final. With the limit switches both signals come at once. A dropped run gives no end signal.
 
 The buzzer has its own generator, so the firmware only switches the pin on and off. The wiring is in [wiring.md](wiring.md).
 
@@ -114,11 +136,11 @@ arduino-cli upload --fqbn esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 firmware/smar
 The measurement rules, the result bytes and the sound patterns have tests that run on a computer:
 
 ```
-g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/smart_lej/RunDetector.cpp firmware/smart_lej/ResultPayload.cpp firmware/smart_lej/LiveReading.cpp firmware/smart_lej/PayloadBytes.cpp firmware/smart_lej/SignalPattern.cpp
+g++ -std=c++17 -o /tmp/host_tests firmware/test/host_tests.cpp firmware/smart_lej/RunDetector.cpp firmware/smart_lej/ResultPayload.cpp firmware/smart_lej/LiveReading.cpp firmware/smart_lej/PayloadBytes.cpp firmware/smart_lej/SignalPattern.cpp firmware/smart_lej/StickDetector.cpp
 /tmp/host_tests
 ```
 
-Over USB the firmware prints the time of every pulse and every finished run at 115200 baud. This is the test log for tuning the limits.
+Over USB the firmware prints the time of every pulse, every change of a limit switch and every finished run at 115200 baud. This is the test log for tuning the limits.
 
 The firmware does not read the battery level yet.
 
